@@ -103,43 +103,98 @@ def patch(img: np.ndarray, px: float, py: float, size: int) -> np.ndarray | None
     return img[y0:y1, x0:x1]
 
 
+# Explicit pinned torchvision RAFT weight enum for cross-version reproducibility
+# (avoids silent behavior changes if torchvision updates Raft_Large_Weights.DEFAULT).
+RAFT_WEIGHTS_NAME = "C_T_SKHT_V2"
+DEFAULT_RAFT_BATCH_SIZE = 8
+
+
+def _raft_weights():
+    from torchvision.models.optical_flow import Raft_Large_Weights
+
+    return getattr(Raft_Large_Weights, RAFT_WEIGHTS_NAME)
+
+
 @functools.lru_cache(maxsize=4)
 def _raft(device: str = "cuda"):
-    from torchvision.models.optical_flow import raft_large, Raft_Large_Weights
+    from torchvision.models.optical_flow import raft_large
 
     dev = _resolve_device(device)
-    model = raft_large(weights=Raft_Large_Weights.DEFAULT, progress=False).to(dev).eval()
+    model = raft_large(weights=_raft_weights(), progress=False).to(dev).eval()
     return model
 
 
 @functools.lru_cache(maxsize=1)
 def _raft_tf():
-    from torchvision.models.optical_flow import Raft_Large_Weights
+    return _raft_weights().transforms()
 
-    return Raft_Large_Weights.DEFAULT.transforms()
+
+def _raft_dims(h0: int, w0: int, max_side: int) -> tuple[int, int]:
+    scale = min(1.0, max_side / max(h0, w0))
+    hh = max(128, int(round(h0 * scale / 8) * 8))
+    ww = max(128, int(round(w0 * scale / 8) * 8))
+    return hh, ww
+
+
+@torch.no_grad()
+def raft_flow_batch(
+    pairs: list[tuple[np.ndarray, np.ndarray]],
+    device: str = "cuda",
+    max_side: int = 640,
+    batch_size: int = DEFAULT_RAFT_BATCH_SIZE,
+) -> list[np.ndarray]:
+    """Batched dense flow (H, W, 2) for a list of (prev, nxt) BGR uint8 frame pairs.
+
+    Preserves exact numerical equivalence with single-pair inference while amortizing
+    kernel launch and GPU utilization across ``batch_size`` pairs (safely handling
+    partial trailing batches and heterogeneous pair resolutions).
+    """
+    if not pairs:
+        return []
+    dev = _resolve_device(device)
+    bs = max(1, int(batch_size))
+    tf = _raft_tf()
+    model = _raft(dev)
+
+    results: list[np.ndarray | None] = [None] * len(pairs)
+    # Process contiguous runs that share identical (h0, w0) in batches of size <= bs.
+    idx = 0
+    total = len(pairs)
+    while idx < total:
+        h0, w0 = pairs[idx][0].shape[:2]
+        hh, ww = _raft_dims(h0, w0, max_side)
+        run_end = idx + 1
+        while run_end < total and (run_end - idx) < bs:
+            nh, nw = pairs[run_end][0].shape[:2]
+            if nh != h0 or nw != w0:
+                break
+            run_end += 1
+
+        batch_a = []
+        batch_b = []
+        for k in range(idx, run_end):
+            prev, nxt = pairs[k]
+            a = cv2.resize(prev, (ww, hh), interpolation=cv2.INTER_AREA)
+            b = cv2.resize(nxt, (ww, hh), interpolation=cv2.INTER_AREA)
+            batch_a.append(torch.from_numpy(a[:, :, ::-1].copy()).permute(2, 0, 1).float() / 255.0)
+            batch_b.append(torch.from_numpy(b[:, :, ::-1].copy()).permute(2, 0, 1).float() / 255.0)
+
+        ta, tb = tf(torch.stack(batch_a, dim=0), torch.stack(batch_b, dim=0))
+        flows = model(ta.to(dev), tb.to(dev))
+        flow_batch = flows[-1].permute(0, 2, 3, 1).cpu().numpy()
+        scale_xy = np.array([w0 / ww, h0 / hh], dtype=np.float32)
+        for offset, k in enumerate(range(idx, run_end)):
+            flow = flow_batch[offset] * scale_xy
+            results[k] = cv2.resize(flow, (w0, h0), interpolation=cv2.INTER_LINEAR)
+        idx = run_end
+
+    return [r for r in results if r is not None]
 
 
 @torch.no_grad()
 def raft_flow(prev: np.ndarray, nxt: np.ndarray, device: str = "cuda", max_side: int = 640) -> np.ndarray:
     """Dense flow (H, W, 2) from prev to nxt (pixel units), in the resolution of prev."""
-    dev = _resolve_device(device)
-    h0, w0 = prev.shape[:2]
-    scale = min(1.0, max_side / max(h0, w0))
-    hh = max(128, int(round(h0 * scale / 8) * 8))
-    ww = max(128, int(round(w0 * scale / 8) * 8))
-    a = cv2.resize(prev, (ww, hh), interpolation=cv2.INTER_AREA)
-    b = cv2.resize(nxt, (ww, hh), interpolation=cv2.INTER_AREA)
-    tf = _raft_tf()
-    ta, tb = tf(
-        torch.from_numpy(a[:, :, ::-1].copy()).permute(2, 0, 1).unsqueeze(0).float() / 255.0,
-        torch.from_numpy(b[:, :, ::-1].copy()).permute(2, 0, 1).unsqueeze(0).float() / 255.0,
-    )
-    model = _raft(dev)
-    flows = model(ta.to(dev), tb.to(dev))
-    flow = flows[-1][0].permute(1, 2, 0).cpu().numpy()
-    # rescale to original resolution
-    flow = flow * np.array([w0 / ww, h0 / hh], dtype=np.float32)
-    return cv2.resize(flow, (w0, h0), interpolation=cv2.INTER_LINEAR)
+    return raft_flow_batch([(prev, nxt)], device=device, max_side=max_side, batch_size=1)[0]
 
 
 def flow_polar(flow: np.ndarray, mask: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:

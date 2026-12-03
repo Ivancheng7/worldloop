@@ -1,101 +1,109 @@
-# WorldLoop Case Set v0.2 — dataset card
+# WorldLoop Case Sets v0.3 — dataset card
 
 ## What it is
 
-25 reproducible evaluation cases for interactive world models. Each case is
+Reproducible closed-loop evaluation case sets for interactive world models built from
+a **24-scene CC0 panorama bank** (`data/panos/panos.json`). Each case ships with:
 
-* one `1280×720` start frame rendered from a CC0 panorama,
-* a chunk-level action script (yaw/pitch commands in 2 s multiples; case durations 4 s–18 s),
-* the analytic pose timeline and per-frame ground-truth flow,
-* three probe regions (world directions) for object permanence.
+* one `1280×720` start frame rendered from a 4096×2048 CC0 equirectangular panorama,
+* a chunk-level action script (yaw/pitch commands in 2 s multiples; durations 4 s–18 s),
+* an exact analytic pose timeline and per-frame ground-truth optical flow,
+* three salient probe regions (world directions) for object permanence,
+* scene metadata tags (`pano_slug`, `split`, `environment`, `setting`).
 
-No model output is included: the case set is the *input* to the benchmark and is
-identical for every model.
+No model output is included: the case set is the deterministic *input* to the benchmark.
 
-## Composition
+## Case Sets Overview
+
+WorldLoop v0.3 preserves the locked v0.2 manifests (`cases/`, `cases_ood/`) untouched
+and introduces expanded **v0.3** manifests with 20 core scenes, vertical pitch control
+(`pitch_ud`), expanded long-horizon `drift`, and 8 counterfactual groups for tight
+stratified bootstrap confidence intervals.
+
+### v0.3 Core Set (`cases_v03/cases.json` — 20 scenes, 110 cases)
 
 | protocol | n | duration | purpose |
 |---|---|---|---|
-| `loop360` | 6 | 6 s | full turn, revisit the start view |
-| `occlusion` | 6 | 6 s | 120° look-away (probes off-screen 4 s) |
-| `null_action` | 6 | 4 s | static world, motion floor |
-| `counterfactual` | 6 (2 groups × 3 branches) | 6 s | left / right / no-op from one start |
-| `drift` | 1 | 18 s | three consecutive loops |
-| **total** | **25** | 150 s of video | |
+| `loop360` | 20 | 6 s | full 360° yaw loop, revisit start view |
+| `occlusion` | 20 | 6 s | 120° look-away (probes off-screen 4 s) |
+| `pitch_ud` | 20 | 4 s | 60° vertical pitch up & down revisit + pitch switch latency |
+| `null_action` | 20 | 4 s | static world, motion & drift floor |
+| `drift` | 6 | 18 s | three consecutive 360° loops across diverse indoor/outdoor scenes |
+| `counterfactual` | 24 (8 groups × 3 branches) | 6 s | left / right / no-op from shared 2 s prefix |
+| **total** | **110** | **652 s of video** | |
 
-## Scenes
+### v0.3 Holdout OOD Set (`cases_v03_ood/cases.json` — 4 scenes, 24 cases)
 
-Ten CC0 panoramas from [Poly Haven](https://polyhaven.com), downscaled to
-`4096×2048` equirect: `abandoned_bakery`, `empty_warehouse_01`,
-`small_empty_room_1`, `small_empty_room_2`, `brown_photostudio_02`,
-`studio_small_03`, `hotel_room`, `lebombo`, `venice_sunset`,
-`modern_buildings` (10 downloaded, 6 used for the core protocols; the rest are
-reserved for the OOD split).
+| protocol | n | duration | purpose |
+|---|---|---|---|
+| `loop360` | 4 | 6 s | full 360° yaw loop on new outdoor/night/foliage OOD scenes |
+| `occlusion` | 4 | 6 s | 120° look-away |
+| `pitch_ud` | 4 | 4 s | 60° vertical pitch up & down |
+| `null_action` | 4 | 4 s | static world motion floor |
+| `drift` | 2 | 18 s | long-horizon drift on forest & night skyline |
+| `counterfactual` | 6 (2 groups × 3 branches) | 6 s | daylight canal bridge & night street triplets |
+| **total** | **24** | **152 s of video** | |
 
-The start heading of each scene is `i × 47° mod 360°`, so cases differ in what is
-in front of the camera without any cherry-picking.
+### Legacy v0.2 Locked Sets (preserved unchanged)
+
+* `cases/cases.json`: 6 scenes, **25 cases** (6 `loop360`, 6 `occlusion`, 6 `null_action`, 1 `drift`, 2×3 `counterfactual`).
+* `cases_ood/cases.json`: 4 scenes, **15 cases** (4 `loop360`, 4 `occlusion`, 4 `null_action`, 1×3 `counterfactual`, 0 `drift`).
+
+## 24-Scene Panorama Bank (`data/panos/panos.json`)
+
+All 24 panoramas are CC0 from [Poly Haven](https://polyhaven.com), downscaled to `4096×2048`:
+
+* **Original Core (6 indoor, `split: "core"`):** `abandoned_bakery`, `empty_warehouse_01`,
+  `small_empty_room_1`, `small_empty_room_2`, `brown_photostudio_02`, `studio_small_03`
+* **Original OOD (2 indoor + 2 outdoor, `split: "ood"`):** `hotel_room`, `lebombo`,
+  `venice_sunset`, `modern_buildings`
+* **v0.3 Core Expansion (8 indoor + 2 outdoor, `split: "v03_core"`):** `subway_entrance`,
+  `leadenhall_market`, `small_cathedral`, `hall_of_mammals`, `carpentry_shop_02`,
+  `parking_garage`, `warm_restaurant`, `kiara_interior`, `braustuble_alley`, `quattro_canti`
+* **v0.3 Holdout OOD (4 outdoor daylight/foliage/night, `split: "v03_ood"`):**
+  `san_giuseppe_bridge`, `epping_forest_01`, `shanghai_bund`, `cobblestone_street_night`
+
+`cases_v03` uses all 20 scenes from `core` + `ood` + `v03_core` (16 indoor, 4 outdoor),
+and `cases_v03_ood` holds out the 4 `v03_ood` scenes (canal bridge, forest canopy, night
+urban skyline, night cobblestone street). The start heading of scene `i` is
+`i × 47° mod 360°` at eye level (`start_pitch = 0`).
 
 ## Files
 
 ```
-cases/
-  cases.json            # everything: segments, poses, probes, tags
-  start/<case_id>.png   # the conditioned first frame (1280x720)
-```
-
-`cases.json` entry:
-
-```json
-{
-  "case_id": "abandoned_bakery__loop360",
-  "protocol": "loop360",
-  "pano": "data/panos/abandoned_bakery.jpg",
-  "start_yaw": 0.0, "start_pitch": 0.0, "fov": 1.2217,
-  "width": 1280, "height": 720, "fps": 8.0,
-  "segments": [{"action": "turn_right", "seconds": 2.0, "tag": "loop"}, ...],
-  "probes": [{"lon": ..., "lat": ..., "size": 96, "ref_px": 880.0, "ref_py": 400.0}, ...]
-}
+cases_v03/
+  cases.json            # version "0.3.0": segments, poses, probes, tags
+  start/<case_id>.png   # conditioned first frames (1280x720)
+cases_v03_ood/
+  cases.json
+  start/<case_id>.png
 ```
 
 ## Regenerating
 
 ```bash
-python scripts/fetch_panos.py --out data/panos --n 10
+# v0.3 expanded core (20 scenes, 110 cases -> cases_v03/)
+python -m worldloop.cli gen-cases --preset v0.3
+
+# v0.3 holdout OOD (4 scenes, 24 cases -> cases_v03_ood/)
+python -m worldloop.cli gen-cases --preset v0.3-ood
+
+# Legacy v0.2 default (6 scenes, 25 cases -> cases/)
 python -m worldloop.cli gen-cases --n-panos 6 --out cases \
-    --protocols loop360 occlusion null_action --cf-scenes 2
+    --protocols loop360 occlusion null_action --cf-scenes 2 --drift-scenes 1
 ```
 
-Generation is deterministic: same panoramas + same code ⇒ byte-identical
-`cases.json` and start frames (JPEG encoding aside).
-
-## Splits and leakage
-
-There is no train/test split because nothing is trained. The un-used panoramas
-(`hotel_room`, `lebombo`, `venice_sunset`, `modern_buildings`) form an optional
-**OOD split** (`cases_ood/cases.json`, 15 cases) — scenes with different lighting
-(night sky, outdoor sunset) that stress the model's prior rather than its memory.
-
-| protocol | n | note |
-|---|---|---|
-| `loop360` | 4 | one per OOD scene |
-| `occlusion` | 4 | one per OOD scene |
-| `null_action` | 4 | one per OOD scene |
-| `counterfactual` | 3 | one group (`hotel_room`), not two |
-| `drift` | 0 | not in the OOD split — its absence changes the Static floor |
-
-The OOD split is deliberately *not* a stratified copy of the core set: it has no
-`drift` case and only one counterfactual group, so per-protocol group scores are
-not directly comparable across splits. `docs/RESULTS.md` §OOD calibration reports
-the two calibration instruments on it and what that means for reading OOD numbers.
+Generation is deterministic: same panoramas + same code ⇒ identical `cases.json` and
+start frames.
 
 ## Licence
 
-Panoramas are CC0 (Poly Haven). Start frames and scripts are derived works
-released under CC0 as well. Code: Apache-2.0.
+Panoramas are CC0 (Poly Haven). Start frames and scripts are derived works released
+under CC0. Code: Apache-2.0.
 
 ## Known issues
 
-* `small_empty_room_1` resolves to a near-featureless wall in some headings; probe
-  selection still finds gradient edges but the case is visually plain.
-* Rotation-only motion: no translation, no physics.
-* 8 fps timeline; models trained at 16 fps are temporally subsampled by the runner.
+* `small_empty_room_1` resolves to a low-texture wall in some headings; probe selection
+  still finds gradient edges, and v0.3's 20-scene average dilutes single-scene variance.
+* Rotation-only motion: no translation, no object physics.
+* 8 fps timeline; 16 fps models are resampled cleanly onto the case grid.

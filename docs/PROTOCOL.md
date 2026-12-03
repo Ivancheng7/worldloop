@@ -1,4 +1,4 @@
-# WorldLoop Protocol v0.2
+# WorldLoop Protocol v0.3
 
 > A closed-loop, simulator-grounded evaluation for **interactive** world models.
 
@@ -10,11 +10,6 @@ the question that separates a *world model* from a *video generator*:
 
 > When I act, does the world change **because of my action**, does it **stay
 > changed** while I am not looking, and is it **the same world** when I come back?
-
-The 2026 survey of 130 world-model benchmarks reports that only 6 of 74
-control-oriented benchmarks evaluate a closed loop at all, and none evaluates
-revisit consistency — the ability to return to a previously seen state. That is
-the gap WorldLoop targets.
 
 WorldLoop has three design constraints:
 
@@ -37,197 +32,166 @@ d(lon, lat) = (cos(lat)sin(lon), sin(lat), cos(lat)cos(lon))
 u = (lon / 2π + 0.5) W,  v = (0.5 - lat/π) H
 ```
 
-Two consequences, and they are the reason this benchmark is cheap and exact:
+Two consequences make the benchmark cheap and exact:
 
-* **Ground-truth optical flow is free.** For any two camera orientations we can
-  compute dense optical flow analytically — both backward flow on `cam1`'s grid for
-  image warping (`worldloop.pano.rotation_flow`) and forward flow on `cam0`'s grid
-  (`worldloop.pano.rotation_flow_forward`), matching RAFT pixel-for-pixel — with no
-  network and no reference video.
+* **Ground-truth optical flow is free.** For any two camera orientations we compute
+  dense optical flow analytically — backward flow on `cam1`'s grid for image warping
+  (`worldloop.pano.rotation_flow`) and forward flow on `cam0`'s grid
+  (`worldloop.pano.rotation_flow_forward`), matching RAFT pixel-for-pixel.
 * **Revisits are exact.** "Return to the start heading" is a pose, so the frame
-  produced on return can be compared against the frame the model itself produced
-  at that pose earlier — the classic loop-closure test, now with a known answer.
+  produced on return is compared against the conditioning frame at that exact pose.
 
 Each case also carries **probes**: three high-gradient, spatially separated image
-regions of the first frame, converted to world directions. Probes make object
-permanence measurable: when the camera comes back, a probe should project back to
-(approximately) where it started and look the same.
+regions of the first frame, converted to world directions for object permanence.
 
-**Camera convention.** `fov` is the *vertical* field of view (the ray grid uses
-`tan(fov/2)` along y), so the default 70° at 16:9 corresponds to ≈102° horizontal —
-a wide-angle look that keeps translation-free panoramas from feeling like a zoom.
-The camera basis is right-handed (`r = up × f`), and `tests/test_pano.py` asserts
-that panning right moves image content *left*: with the mirrored basis an otherwise
-correct model would score `flow_cos ≈ −1`.
+**Camera convention.** `fov` is the *vertical* field of view (`tan(fov/2)` along y),
+so the default 70° at 16:9 corresponds to ≈102° horizontal. The camera basis is
+right-handed (`r = up × f`), so panning right (`dyaw > 0`) moves image content *left*
+(`dx < 0`) and pitching up (`dpitch > 0`) moves image content *down* (`dy > 0`).
 
 ## 3. Protocols
 
 | id | action script | duration | what it measures |
 |---|---|---|---|
-| `loop360` | 3 × `turn_right` 2 s (60°/s) | 6 s | full 360° loop: does the world come back? |
+| `loop360` | 3 × `turn_right` 2 s (60°/s) | 6 s | full 360° yaw loop: does the world come back? |
 | `occlusion` | `turn_right` 2 s → `noop` 2 s → `turn_left` 2 s | 6 s | 120° look-away, probes off-screen for 4 s |
+| `pitch_ud` *(new in v0.3)* | `pitch_up` 2 s (30°/s) → `pitch_down` 2 s (−30°/s) | 4 s | 60° vertical pitch control, switch latency, & revisit |
+| `pitch_occlusion` *(optional)* | `pitch_up` 2 s → `noop` 2 s → `pitch_down` 2 s | 6 s | vertical look-away with 2 s hold |
 | `null_action` | `noop` 4 s | 4 s | a world at rest should stay at rest |
-| `drift` | `turn_right` 18 s | 18 s | long-horizon error accumulation (3 loops) |
-| `counterfactual` | `noop` 2 s → (`turn_left` \| `turn_right` \| `noop`) 2 s → return 2 s | 6 s | does the branch actually depend on the action? |
+| `drift` | `turn_right` 18 s | 18 s | long-horizon error accumulation (3 full loops) |
+| `counterfactual` | `noop` 2 s → (`turn_left` \| `turn_right` \| `noop`) 2 s → return 2 s | 6 s | causal attribution, L/R mutual separation, & flow direction |
 
-Every segment is a multiple of **2 s**, the native chunk of the evaluated models, so
-no adapter is ever forced to generate a partial chunk. Action primitives are
-model-agnostic chunk-level commands at 60°/s yaw and 30°/s pitch; adapters map them
-to keyboard tokens, camera poses, or latent actions. (`look_away`, a 4 s variant, is
-defined in `worldloop/cases.py` but not part of the active set — `occlusion` subsumes
-it.)
+Every segment is a multiple of **2 s**, the native chunk of the evaluated models.
+Action primitives are model-agnostic chunk-level commands at 60°/s yaw and 30°/s
+pitch; adapters map them to keyboard tokens, camera poses, or latent actions.
 
-## 4. Metrics
+## 4. Metrics (v0.3)
 
-**Control** (needs the analytic GT flow of the commanded motion, `rotation_flow_forward`)
+### Control (analytic GT flow via `rotation_flow_forward`)
 
 | metric | definition | better |
 |---|---|---|
-| `flow_cos` | segment-averaged, magnitude-weighted cosine between predicted RAFT flow and analytic GT flow over pixels with \|GT\| > 1.5 px (each segment mean clamped at 0) | ↑ |
-| `flow_mag_ratio` | median \|pred\| / \|GT\| over pixels with \|GT\| > 1.5 px | → 1 |
-| `axis_purity` | horizontal motion energy / total motion energy while moving (\|flow\| > 1 px) | ↑ |
-| `switch_latency_frames` | frames after an action flip between moving segments until the dominant horizontal flow flips sign | ↓ |
+| `flow_cos` | segment-averaged, magnitude-weighted cosine `∑⟨p, g⟩ / ∑(\|p\|\|g\|)` over pixels with \|GT\| > 1.5 px (segment means clamped at 0) | ↑ |
+| `flow_gain_score` *(v0.3)* | mean over moving segments of `min(ρ_s, 1/ρ_s)` for `ρ_s > 0` else `0`, where `ρ_i = ⟨p, g⟩ / \|g\|²` | ↑ (1.0 ideal) |
+| `flow_gain_error` / `flow_gain_signed` | `1 − flow_gain_score` (↓) and mean signed gain `ρ_s` (audit) | ↓ / → 1 |
+| `flow_mag_ratio` | median \|pred\| / \|GT\| over pixels with \|GT\| > 1.5 px (audit) | → 1 |
+| `axis_purity` | commanded-axis motion energy / total motion energy while moving (`dx²/E` on yaw segments, `dy²/E` on pitch segments) | ↑ |
+| `switch_latency_frames` | frames after an opposite-direction action flip until dominant flow along that axis flips sign | ↓ |
+| `integrated_yaw_deg`, `integrated_pitch_deg` | pinhole-integrated angular displacement vs `commanded_yaw_deg`, `commanded_pitch_deg` | → commanded |
 
-For each frame pair, directional agreement uses the magnitude-weighted cosine
-`∑⟨p, g⟩ / ∑(|p|·|g|)` (gain-invariant, sign-aware, and unbiased under random noise
-where unweighted `|cos|` averages ~0.64). Frame scores are averaged *within* each
-segment and clamped at `0` (`max(0, seg_mean)`) before averaging across segments, so
-opposite-direction motion scores `0` rather than cancelling out across right/left
-turns or being rewarded by `|cos|` (the unclamped mean is also recorded as
-`flow_cos_signed`).
+`flow_gain_score` penalizes both under-rotation and over-rotation symmetrically
+(0.5× and 2.0× both score 0.50; reversed motion and frozen frames score 0.0; isotropic
+noise averages to ~0.0), closing the v0.2 loophole where gain-invariant `flow_cos`
+gave full credit to 0.3× or 3× rotation speed.
 
-**Memory / persistence** (no GT needed)
+### Memory / persistence (no GT needed)
 
-Every memory metric below is a *similarity*, and similarity has a data-dependent
-floor: smooth, low-texture imagery is similar to everything, so an absolute score
-mostly measures image statistics. Measured on Yume-5B, revisit DINO read 0.352 in
-distribution against its own 0.350 floor — i.e. no more similar to the start view than
-to a random other direction — and its out-of-distribution SSIM of 0.622 was tracking a
-0.572 floor. Each metric is therefore also reported floor-relative,
-`norm = clip01((raw − floor) / (1 − floor))`, and **the group score uses `norm`**, not
-`raw`.
+Every memory metric is a *similarity*, so each is reported both raw and **floor-relative**,
+`norm = clip01((raw − floor) / (1 − floor))`, and **the group score uses `norm`**.
 
 | metric | definition | better |
 |---|---|---|
-| `revisit_dino` | DINOv2 cosine between the first frame and the revisit frame at the same pose | ↑ |
-| `revisit_ssim` / `revisit_lpips` | pixel-level agreement of the two visits | ↑ / ↓ |
-| `revisit_dino_floor`, `revisit_ssim_floor` | same instrument, reference vs frames whose *commanded* camera is ≥120° away (no revisit happening) | ↓ is a smoother world |
-| `revisit_dino_norm`, `revisit_ssim_norm` | `(raw − floor) / (1 − floor)` | ↑ |
-| `permanence_dino` | mean DINOv2 cosine of probe patches, reference vs projected-back patch on revisit | ↑ |
-| `permanence_dino_floor` | probe A's reference patch vs probe B's projected direction in the revisit frame (unrelated parts of the same world) | ↓ |
-| `permanence_dino_norm` | `(permanence − floor) / (1 − floor)` | ↑ |
-| `drift_slope_per_s` | slope of `1 − cos(emb_t, emb_0)` over time | ↓ |
+| `revisit_dino`, `revisit_ssim`, `revisit_lpips` | reference vs revisit frame at the same pose | ↑ / ↑ / ↓ |
+| `revisit_dino_floor`, `revisit_ssim_floor` | reference vs non-revisit frames (≥120° yaw or ≥50° pitch commanded, filtered by flow-estimated pose ≥90° yaw / ≥40° pitch to prevent over-rotation revisit contamination; 180° panorama fallback for frozen models) | ↓ |
+| `revisit_floor_source`, `revisit_floor_excluded_overrot` *(v0.3)* | audit fields recording which floor selection branch ran (`cmd_and_est_pose`, `est_pose_fallback`, `est_max_sep_fallback`, `cmd_pose_fallback`, or `pano_fallback`) and how many over-rotated frames were excluded | — |
+| `revisit_dino_norm`, `revisit_ssim_norm` | floor-relative revisit similarity | ↑ |
+| `revisit_dino_est_pose`, `revisit_ssim_est_pose` | revisit against panorama rendered at flow-integrated pose (disentangles gain error vs hallucination) | ↑ |
+| `permanence_dino`, `permanence_dino_floor`, `permanence_dino_norm` | probe patch DINOv2 similarity vs cross-probe floor | ↑ |
+| `drift_loop{1,2,3}_dino` | revisit DINOv2 at loops 1, 2, 3 of `drift` | ↑ |
+| `recon_dino`, `recon_ssim` | conditioning fidelity of frame 0 against the start image | ↑ |
 
-The floor is self-contained: it needs no other case, no second rollout and no
-cross-split calibration, so it can be recomputed by anyone from a single rollout. A
-model whose imagery never moves with the command (a frozen frame) has no negative
-pair of its own; then the floor comes from the panorama itself, rendered 180° from the
-start pose, which credits the trivial memory the frozen baseline genuinely has and
-leaves its failure on the control axis where it belongs. Because a probe direction
-near the start view is not visible from 180° away, permanence uses a cross-probe floor
-instead of a far-frame one.
+**Over-rotation negative-pair floor guard.** An over-rotating model (for example, rotating 500°–759° on a commanded 360° loop) can wrap back near the start orientation *during* the commanded far window `[120°, 240°]`. Naive commanded-pose negative sampling would pull genuine near-revisit frames into the floor and artificially depress `*_norm`. In v0.3, candidate far frames are additionally filtered by great-circle angular separation from the start pose under flow-integrated heading (`≥ 90°` yaw or `≥ 40°` pitch, with graceful fallbacks for extreme over-rotation, under-rotation, and frozen baselines), and both `revisit_floor_source` and `revisit_floor_excluded_overrot` are persisted for audit.
 
-**Stability**
+### Stability & temporal continuity
 
 | metric | definition | better |
 |---|---|---|
-| `null_motion_px` | mean flow magnitude under `null_action` | ↓ (0 ideal) |
-| `null_dino_drift` | feature drift under `null_action` | ↓ |
+| `null_motion_px` / `null_dino_drift` | mean flow magnitude & feature drift under `null_action` | ↓ (0 ideal) |
+| `drift_slope_per_s` / `drift_final` | linear slope and endpoint of `1 − cos(emb_t, emb_0)` | ↓ |
+| `chunk_boundary_dino_jump` *(v0.3)* | mean excess DINOv2 step spike at chunk seams `max(0, peak(W_b) − local_base)` | ↓ (0 ideal) |
+| `chunk_boundary_dino_ratio` / `chunk_boundary_pixel_jump` | seam peak / local baseline ratio (capped at 20×) and excess pixel L1 jump | ↓ |
+| `rollout_curve` *(v0.3)* | per-frame `dino_sim_to_start`, `step_dino_diff`, and per-chunk `chunk_steps` (`dino_sim_mean`, `flow_cos`, `flow_gain_score`) | — |
+| `rollout_dino_auc`, `dino_sim_{2,4,6,12,18}s`, `flow_cos_decay_slope` *(v0.3)* | fixed-horizon decay summaries and control degradation slope across chunks | ↑ / → 0 |
 
-**Causality**
+Chunk seam locations use native adapter boundaries when present in `meta.json` (Yume
+33-frame chunks or Matrix-Game 80-frame blocks mapped through the runner resampling
+grid), falling back to segment boundaries plus nominal 2.0 s boundaries. Using
+`local_base = max(median(left_interior), median(right_interior))` prevents false
+alarms at legitimate action switches (`noop ↔ turn`), while the 2-step seam window
+`W_b = {b−1, b}` catches both exact seam cuts and post-duplicate dissolve jumps.
 
-The protocol runs each scene as a triplet that shares a start frame and a 2 s no-op
-prefix, then diverges for 2 s (`turn_left` | `turn_right` | `noop`) and returns for
-2 s. Two quantities are measured on the DINOv2 embeddings, both on the intervention
-window (`16 < t ≤ 32` at 8 fps):
+### Causality (v0.3 mutual separation + optical-flow direction check)
+
+Each counterfactual group runs a triplet sharing a start frame and a 2 s `noop`
+prefix, followed by a 2 s intervention (`turn_left` | `turn_right` | `noop`) and a
+2 s return.
 
 | metric | definition | better |
 |---|---|---|
-| `cf_action_sep` | mean `1 − cos(emb^action_t, emb^null_t)` over the intervention window | ↑ |
-| `cf_null_drift` | mean `1 − cos(emb^null_t, emb^null_0)` over the intervention window | ↓ (0 ideal) |
-| `cf_return_gap` | how much of the separation survives the return segment | ↓ (0 ideal) |
-| `asr` (legacy) | `mean_t D(t > cut) / max(mean_t D(0 < t < cut), 1e-3)`, capped at 100 | — |
+| `cf_action_sep` | mean `1 − cos(emb^action_t, emb^null_t)` on the intervention window `[ci, cr)` | ↑ |
+| `cf_lr_sep` *(v0.3)* | mean `1 − cos(emb^left_t, emb^right_t)` between opposite action branches on `[ci, cr)` | ↑ |
+| `cf_dir_score` *(v0.3)* | geometric mean across action branches of `max(0, cos_a) × clip01(obs_signed_deg_a / 15°)` | ↑ (1.0 ideal) |
+| `cf_dir_correct` / `cf_dir_causal_order` *(v0.3)* | binary indicator that every action branch moves ≥5° with `cos > 0.25` in the commanded direction (and `left < null < right`) | ↑ (1.0 ideal) |
+| `cf_null_drift` | mean `1 − cos(emb^null_t, emb^null_0)` after the prefix | ↓ (0 ideal) |
+| `cf_return_gap` / `cf_lr_return_gap` | separation remaining after the reversing segment | ↓ (0 ideal) |
+| `asr` (legacy) | `post / max(pre, 1e-3)` capped at 100 (audit only, not scored) | — |
 
-`cf_action_sep` answers *does the branch depend on the action*, and `cf_null_drift`
-answers *is the no-op branch actually a control*. The pair is a 2×2: an
-action-sensitive, stable model separates and holds still; a frozen frame separates
-nothing; a model that regenerates the world every chunk separates only because it
-drifts everywhere, which `cf_null_drift` catches.
+In v0.2, a "same-turn cheater" that turned right on *both* `cf_left` and `cf_right`
+could still score high on `cf_action_sep`, and a "swapped-direction cheater" could
+fool DINO-only separation. In v0.3, `cf_lr_sep` catches identical responses and
+`cf_dir_score` (geometric mean across branches) zeroes out Causality whenever *either*
+action branch fails to move or turns the wrong way.
 
-`ASR` is retained for audit but **is no longer scored**. Its denominator is
-legitimately `0` for a deterministic renderer, so the ratio saturates at the `×100`
-cap for the oracle itself — on the four-model board, oracle (97) and a Yume-5B run
-(95) were indistinguishable on this axis purely as an artifact of the cap. The raw
-`pre`/`post` distances are still printed so the old number can be re-derived, and
-`cf_return_gap` keeps the "does the branch come back" signal that the old
-single-window `post` average mixed together with the intervention.
+### Cost & exporter integrity
 
-**Cost** is measured, not inferred: chunks/s, mean and p95 latency per chunk,
-realtime factor (generated seconds per wall-clock second) and peak VRAM, all on the
-same GPU.
+Cost records duration-weighted normalized speed `s_per_video_s` (`total_latency_s / total_video_s`, wall-clock seconds per generated video second, equal to `1 / realtime_factor`), alongside `realtime_factor`, `latency_s_mean`, `latency_s_p95`, and `peak_vram_gb`. Reporting `s_per_video_s` prevents distortion from averaging raw per-call wall seconds across heterogeneous 2 s / 4 s / 18 s protocols.
 
-## 5. Scoring
+`frame_integrity()` flags byte-identical replayed frames while commanded pose changes (`rewound_frames`, `rewound_frame_ratio`, `rewound_motion_deg`, `rewound_motion_ratio`). `summarize_frame_integrity()` aggregates per-case signals into `aggregate.frame_integrity` with a run-level verdict (`PASS`, `FLAGGED`, or `UNVERIFIED`, respecting `intentional_freeze` for static reference baselines). `worldloop report` displays an `Integrity` column and emits a warning banner for any `FLAGGED` run; passing `--strict-integrity` disqualifies flagged runs from the main leaderboard. `worldloop verify` enforces the same anti-cheat gate alongside strict RFC 8259 JSON and coverage validation.
 
-Raw metrics are the primary record. In `worldloop/report.py`, protocol-level means
-are aggregated across active protocols (`loop360`, `occlusion`, `drift` for control,
-revisit and drift metrics; `occlusion` and `loop360` for `permanence_dino`;
-`null_action` for `null_motion_px`; `counterfactual` for `cf_action_sep` and
-`cf_null_drift`) and folded intofour group scores on absolute 0–100 scales (each component clipped to `[0, 1]` and
-multiplied by `100`, where `100` ≈ what the analytic renderer achieves), plus the
-headline **World Score**:
+## 5. Group Scoring, Bootstrap CIs & Multi-Seed Aggregation
+
+Raw metrics are the primary record. `worldloop/report.py` uses **case-weighted (sample-weighted) aggregation** across active protocols (`loop360`, `occlusion`, `pitch_ud`, `pitch_occlusion`, `drift` for control/memory; `null_action` for null motion; all chunked protocols for `chunk_boundary_dino_jump` and `recon_*`; `counterfactual` groups for causality) so every scored case carries equal weight rather than inflating small-sample protocols (like 1-case `drift`) or skewing Core vs OOD splits. Summary metrics are mapped onto absolute 0–100 scales:
 
 ```
-Control     = 100 × mean( clip01(flow_cos), clip01(axis_purity), max(0, 1 − switch_latency_frames / 8) )
-Memory      = 100 × mean( clip01(revisit_dino_norm), clip01(revisit_ssim_norm), clip01(permanence_dino_norm) )
-              # each *_norm = (raw − floor) / (1 − floor), floor measured on non-revisits (§4)
-Stability   = 100 × mean( max(0, 1 − null_motion_px / 8), max(0, 1 − |drift_slope_per_s| / 0.05) )
-Causality   = 100 × clip01( sep / 0.25 ) × 1 / (1 + max(0, drift) / 0.25)
-              # sep, drift = mean over counterfactual groups of cf_action_sep / cf_null_drift
-World Score = sqrt( Control × Memory )               # Causality is None ("-") if counterfactual was not run
+Control     = 100 × mean( clip01(flow_cos), clip01(axis_purity),
+                          max(0, 1 − switch_latency_frames / 8),
+                          clip01(flow_gain_score) )
+Memory      = 100 × mean( clip01(revisit_dino_norm), clip01(revisit_ssim_norm),
+                          clip01(permanence_dino_norm) )
+Stability   = 100 × mean( max(0, 1 − null_motion_px / 8),
+                          max(0, 1 − |drift_slope_per_s| / 0.05),
+                          max(0, 1 − chunk_boundary_dino_jump / 0.15) )
+Causality   = 100 × sqrt( clip01(cf_action_sep / 0.25) × clip01(cf_lr_sep / 0.25) )
+                  × clip01(cf_dir_score)
+                  × 1 / (1 + max(0, cf_null_drift) / 0.25)
+World Score = Control^0.30 × Memory^0.30 × Stability^0.20 × Causality^0.20
+Ctrl×Mem    = sqrt( Control × Memory )   # v0.2 2-pillar reference, reported alongside
 ```
 
-`Memory` uses the floor-relative similarities, not the raw ones, because the raw ones
-are dominated by how smooth the model's imagery is: on Yume-5B the in-distribution
-revisit SSIM was *below* its own negative-pair floor, and the out-of-distribution
-apparent gain vanished once the floor was subtracted (see §4). A model that renders a
-frozen image still scores Memory ~98 — correctly, since it does keep what it saw; the
-whole failure of such a baseline lands on `Control`.
+`World Score` is a **4-pillar weighted geometric mean** (`0.30 / 0.30 / 0.20 / 0.20`). Only measured auxiliary pillars (`Stability`, `Causality`) enter the product, with active weights renormalized so legacy runs without counterfactual or stability suites remain comparable without artificial zeroing. Any active pillar at `0` zeroes `World Score`, preventing both frozen-frame (`Control ≈ 0, Causality = 0`) and action-blind T2V (`Causality = 0`) baselines from farming a high composite score. All new v0.3 terms (`flow_gain_score`, `chunk_boundary_dino_jump`, `cf_lr_sep`, `cf_dir_score`) gracefully fall back to v0.2 behavior when absent (`None`) in legacy `metrics.json` files.
 
-`Causality` is a product rather than a mean because the two halves fail
-independently: a frozen frame has perfect specificity and no sensitivity, and a
-drifting generator buys sensitivity with drift, which collapses its specificity. A
-product is `0` when either half fails, which is the honest reading of the protocol —
-an average would let each failure be half-credited by the other working component.
-The `0.25` scale is calibrated against the measured DINOv2 distance between two
-*different* panoramas on this dataset (0.79 mean over 15 scene pairs), so a separation
-of 0.25 is roughly a third of a scene change; the same number as the drift
-half-credit means "the no-op branch has wandered a third of the way to another room".
+### Stratified Bootstrap 95% Confidence Intervals
 
-Within each group, defined components are averaged; if a group other than
-`Causality` has no measurable component (for example, a frozen frame produces no
-moving segments), it scores `0.0` rather than being omitted. If `counterfactual` was
-not run for a model, `Causality` is reported as `-` (not evaluated).
+`worldloop report` computes stratified percentile bootstrap CIs (`--bootstrap-n 2000`,
+`--bootstrap-seed 0`):
+* Non-counterfactual cases are resampled with replacement *within each protocol stratum* and combined with the same case-weighted pooling used for point estimates.
+* Counterfactual triplets are resampled as *coupled groups* so action and no-op branches
+  stay paired.
+* Whenever a metric has effective sample size `n_eff < 2` or every contributing stratum
+  has size `< 2` (for example, a split with only 1 counterfactual group), CIs are omitted
+  (`None`) rather than displaying degenerate zero-width intervals.
 
-The thresholds encode what counts as failure: a direction switch taking longer than
-1 s (`8` frames at 8 fps), feature drift of `0.05/s` (total forgetting within ~20 s),
-motion of `8 px/frame` under a null action, and a counterfactual separation or no-op
-drift of `0.25` DINOv2 cosine distance (~a third of the 0.79 measured between two
-*different* scenes in this dataset).
+### Multi-Seed Aggregation
 
-Group scores are *not* oracle ratios. A ratio against a perfect renderer is
-uninformative for pixel metrics — the oracle's LPIPS is 0.006, so a perfectly
-reasonable model with LPIPS 0.2 would score 3/100 on that column. The oracle is kept
-as the calibration row: it demonstrates that every metric can reach its ceiling.
+`worldloop report` supports multi-seed evaluation via three input forms:
+* Explicit grouping: `--results yume_5b=results/yume_s0,results/yume_s1,results/yume_s2`
+* Nested seed directories: `--results results/yume_5b/` containing `seed_*/metrics.json`
+* Automatic sibling merging: `--results results/yume_seed0 results/yume_seed1 --merge-seeds`
 
-**Why `World Score = sqrt(Control × Memory)` rather than an arithmetic mean.** The
-axes are deliberately in tension, and an arithmetic average of the four groups can be
-gamed by degenerate systems: `static` (a frozen frame) scores ~99 on Memory and ~100
-on Stability while scoring ~0 on Control, and an action-blind video generator can
-still score high on Stability (~75) while failing Control and Memory. Taking the
-geometric mean of `Control` and `Memory` requires a world model to *both* move when
-commanded and preserve the world it moved through (regenerating a new scene every
-chunk collapses Memory toward 0; standing still collapses Control toward 0), while
-`Stability` and `Causality` remain separate diagnostic axes alongside it.
+Multi-seed reports display `mean ± std` (cross-seed sample std, `ddof=1`), scene-stratified
+95% bootstrap CIs on seed-averaged per-case scores, a `## Multi-seed breakdown` table,
+coverage-mismatch warnings if any seed dropped cases, and optional strict RFC 8259 JSON
+export (`--json-out`).
 
 ## 6. Adapter contract
 
@@ -241,35 +205,17 @@ class ClosedLoopModel:
     def step(self, action: str, seconds: float) -> list[np.ndarray]: ...
 ```
 
-The adapter owns its native chunking and is allowed to refuse durations shorter
-than `min_chunk_seconds`; the runner resamples returned frames onto the case
-timeline. Anything with a `step(action) -> frames` interface can be evaluated:
-keyboard-driven game models, camera-pose models, or a text-to-video model used as a
-negative control.
+The adapter owns its native chunking; the runner resamples returned frames onto the
+case timeline and persists `meta.json` (including `seed` and adapter chunk metadata).
 
-## 7. Known limitations (v0.2)
+## 7. Known limitations (v0.3)
 
-* **Rotation only.** Translation would require depth; the panorama gives an exact
-  rotating camera, not a moving one. Physics/contact is therefore out of scope —
-  use Physics-IQ / PhyGenBench for that.
-* **8 fps, 720p.** Chosen so a 5 B model runs on a 16 GB card; models trained at
-  16 fps are subsampled.
-* **One scene per case.** No multi-object interaction, no agent embodiment.
-* **Probes are image regions, not object instances.** No instance segmentation or
-  amodal reasoning.
-* **The memory floor is model-dependent.** The negative-pair floor for the revisit
-  metrics is measured on the model's *own* frames at commanded angles 120°+ from the
-  start view, so a model that invents a new room as soon as it turns outward gets a
-  high floor and a low normalized score. That is the intended reading — a world whose
-  unseen parts share nothing with its start view cannot be "remembered" either — but
-  it does conflate "no memory" with "no world consistency". For a model whose imagery
-  never responds to the command (the frozen baseline) the floor falls back to the
-  panorama rendered 180° from the start pose, so that baseline is credited with the
-  trivial memory it actually has and its failure is left on the Control axis.
-* **Coverage is not a leaderboard.** The interactive model covers 19/25
-  in-distribution cases and the text-to-video control 12/25 (both 15/15 OOD). Every
-  aggregate is reported with its `n`, and a case left out changes the aggregate.
-* **Stochasticity.** Rollouts use a fixed seed, but seeds are model-specific. The
-  counterfactual pair shares the seed and the start frame, so the no-op branch's drift
-  (`cf_null_drift`) is a direct measure of that model's own noise floor, which is why
-  it is scored rather than assumed away.
+* **Rotation only.** Translation would require scene depth; physics/contact is out of
+  scope.
+* **8 fps, 720p.** Chosen so 5B+ models run on one 16 GB consumer GPU; 16 fps models
+  are resampled cleanly onto the 8 fps timeline.
+* **One static scene per case.** No multi-object dynamics or agent embodiment.
+* **Probes are image regions, not object instances.**
+* **Model-dependent memory floor.** Still measured on non-revisit frames of the model's
+  own rollout (≥120° yaw or ≥50° pitch), with a 180° analytic panorama fallback for
+  frozen-frame baselines.

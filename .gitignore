@@ -11,13 +11,17 @@ results/*
 !results/*/
 results/*/*
 !results/*/metrics.json
+!results/leaderboard_v03.json
+_tmp/
 scratch/
 outputs/
 outputs_yume/
 logs/
+*.log
 pano_test/
 .venv/
 .venv_*/
+.pytest_cache/
 __pycache__/
 *.pyc
 *.egg-info/
@@ -26,8 +30,19 @@ dist/
 third_party/
 .ego/
 
+# secrets & local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
 # keep the case sets (deterministic benchmark inputs)
 !cases/
 !cases/**
 !cases_ood/
 !cases_ood/**
+!cases_v03/
+!cases_v03/**
+!cases_v03_ood/
+!cases_v03_ood/**

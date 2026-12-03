@@ -7,32 +7,32 @@
   "panos": [
     {
       "slug": "abandoned_bakery",
-      "path": "data\\panos\\abandoned_bakery.jpg",
+      "path": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0
     },
     {
       "slug": "empty_warehouse_01",
-      "path": "data\\panos\\empty_warehouse_01.jpg",
+      "path": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349
     },
     {
       "slug": "small_empty_room_1",
-      "path": "data\\panos\\small_empty_room_1.jpg",
+      "path": "data/panos/small_empty_room_1.jpg",
       "start_yaw": 1.6406094968746698
     },
     {
       "slug": "small_empty_room_2",
-      "path": "data\\panos\\small_empty_room_2.jpg",
+      "path": "data/panos/small_empty_room_2.jpg",
       "start_yaw": 2.4609142453120048
     },
     {
       "slug": "brown_photostudio_02",
-      "path": "data\\panos\\brown_photostudio_02.jpg",
+      "path": "data/panos/brown_photostudio_02.jpg",
       "start_yaw": 3.2812189937493397
     },
     {
       "slug": "studio_small_03",
-      "path": "data\\panos\\studio_small_03.jpg",
+      "path": "data/panos/studio_small_03.jpg",
       "start_yaw": 4.101523742186674
     }
   ],
@@ -40,7 +40,7 @@
     {
       "case_id": "abandoned_bakery__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -94,7 +94,7 @@
     {
       "case_id": "abandoned_bakery__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -148,7 +148,7 @@
     {
       "case_id": "abandoned_bakery__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -192,7 +192,7 @@
     {
       "case_id": "empty_warehouse_01__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\empty_warehouse_01.jpg",
+      "pano": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -246,7 +246,7 @@
     {
       "case_id": "empty_warehouse_01__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\empty_warehouse_01.jpg",
+      "pano": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -300,7 +300,7 @@
     {
       "case_id": "empty_warehouse_01__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\empty_warehouse_01.jpg",
+      "pano": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -344,7 +344,7 @@
     {
       "case_id": "small_empty_room_1__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\small_empty_room_1.jpg",
+      "pano": "data/panos/small_empty_room_1.jpg",
       "start_yaw": 1.6406094968746698,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -398,7 +398,7 @@
     {
       "case_id": "small_empty_room_1__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\small_empty_room_1.jpg",
+      "pano": "data/panos/small_empty_room_1.jpg",
       "start_yaw": 1.6406094968746698,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -452,7 +452,7 @@
     {
       "case_id": "small_empty_room_1__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\small_empty_room_1.jpg",
+      "pano": "data/panos/small_empty_room_1.jpg",
       "start_yaw": 1.6406094968746698,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -496,7 +496,7 @@
     {
       "case_id": "small_empty_room_2__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\small_empty_room_2.jpg",
+      "pano": "data/panos/small_empty_room_2.jpg",
       "start_yaw": 2.4609142453120048,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -550,7 +550,7 @@
     {
       "case_id": "small_empty_room_2__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\small_empty_room_2.jpg",
+      "pano": "data/panos/small_empty_room_2.jpg",
       "start_yaw": 2.4609142453120048,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -604,7 +604,7 @@
     {
       "case_id": "small_empty_room_2__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\small_empty_room_2.jpg",
+      "pano": "data/panos/small_empty_room_2.jpg",
       "start_yaw": 2.4609142453120048,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -648,7 +648,7 @@
     {
       "case_id": "brown_photostudio_02__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\brown_photostudio_02.jpg",
+      "pano": "data/panos/brown_photostudio_02.jpg",
       "start_yaw": 3.2812189937493397,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -702,7 +702,7 @@
     {
       "case_id": "brown_photostudio_02__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\brown_photostudio_02.jpg",
+      "pano": "data/panos/brown_photostudio_02.jpg",
       "start_yaw": 3.2812189937493397,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -756,7 +756,7 @@
     {
       "case_id": "brown_photostudio_02__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\brown_photostudio_02.jpg",
+      "pano": "data/panos/brown_photostudio_02.jpg",
       "start_yaw": 3.2812189937493397,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -800,7 +800,7 @@
     {
       "case_id": "studio_small_03__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\studio_small_03.jpg",
+      "pano": "data/panos/studio_small_03.jpg",
       "start_yaw": 4.101523742186674,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -854,7 +854,7 @@
     {
       "case_id": "studio_small_03__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\studio_small_03.jpg",
+      "pano": "data/panos/studio_small_03.jpg",
       "start_yaw": 4.101523742186674,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -908,7 +908,7 @@
     {
       "case_id": "studio_small_03__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\studio_small_03.jpg",
+      "pano": "data/panos/studio_small_03.jpg",
       "start_yaw": 4.101523742186674,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -952,7 +952,7 @@
     {
       "case_id": "abandoned_bakery__drift",
       "protocol": "drift",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -996,7 +996,7 @@
     {
       "case_id": "abandoned_bakery__cf_left",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -1051,7 +1051,7 @@
     {
       "case_id": "abandoned_bakery__cf_right",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -1106,7 +1106,7 @@
     {
       "case_id": "abandoned_bakery__cf_null",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\abandoned_bakery.jpg",
+      "pano": "data/panos/abandoned_bakery.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -1161,7 +1161,7 @@
     {
       "case_id": "empty_warehouse_01__cf_left",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\empty_warehouse_01.jpg",
+      "pano": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -1216,7 +1216,7 @@
     {
       "case_id": "empty_warehouse_01__cf_right",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\empty_warehouse_01.jpg",
+      "pano": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -1271,7 +1271,7 @@
     {
       "case_id": "empty_warehouse_01__cf_null",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\empty_warehouse_01.jpg",
+      "pano": "data/panos/empty_warehouse_01.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,

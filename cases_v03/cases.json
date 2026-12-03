@@ -1,0 +1,6105 @@
+{
+  "version": "0.3.0",
+  "width": 1280,
+  "height": 720,
+  "fps": 8.0,
+  "n_cases": 110,
+  "panos": [
+    {
+      "slug": "abandoned_bakery",
+      "path": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "split": "core",
+      "environment": "indoor",
+      "setting": "abandoned_industrial"
+    },
+    {
+      "slug": "empty_warehouse_01",
+      "path": "data/panos/empty_warehouse_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "split": "core",
+      "environment": "indoor",
+      "setting": "warehouse"
+    },
+    {
+      "slug": "small_empty_room_1",
+      "path": "data/panos/small_empty_room_1.jpg",
+      "start_yaw": 1.6406094968746698,
+      "split": "core",
+      "environment": "indoor",
+      "setting": "office_room"
+    },
+    {
+      "slug": "small_empty_room_2",
+      "path": "data/panos/small_empty_room_2.jpg",
+      "start_yaw": 2.4609142453120048,
+      "split": "core",
+      "environment": "indoor",
+      "setting": "office_room"
+    },
+    {
+      "slug": "brown_photostudio_02",
+      "path": "data/panos/brown_photostudio_02.jpg",
+      "start_yaw": 3.2812189937493397,
+      "split": "core",
+      "environment": "indoor",
+      "setting": "studio_loft"
+    },
+    {
+      "slug": "studio_small_03",
+      "path": "data/panos/studio_small_03.jpg",
+      "start_yaw": 4.101523742186674,
+      "split": "core",
+      "environment": "indoor",
+      "setting": "photo_studio"
+    },
+    {
+      "slug": "hotel_room",
+      "path": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "split": "ood",
+      "environment": "indoor",
+      "setting": "hotel_bedroom"
+    },
+    {
+      "slug": "lebombo",
+      "path": "data/panos/lebombo.jpg",
+      "start_yaw": 5.742133239061344,
+      "split": "ood",
+      "environment": "indoor",
+      "setting": "modern_house"
+    },
+    {
+      "slug": "venice_sunset",
+      "path": "data/panos/venice_sunset.jpg",
+      "start_yaw": 0.2792526803190927,
+      "split": "ood",
+      "environment": "outdoor",
+      "setting": "waterfront_town"
+    },
+    {
+      "slug": "modern_buildings",
+      "path": "data/panos/modern_buildings.jpg",
+      "start_yaw": 1.0995574287564276,
+      "split": "ood",
+      "environment": "outdoor",
+      "setting": "urban_riverside"
+    },
+    {
+      "slug": "subway_entrance",
+      "path": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "corridor_transit"
+    },
+    {
+      "slug": "leadenhall_market",
+      "path": "data/panos/leadenhall_market.jpg",
+      "start_yaw": 2.7401669256310974,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "victorian_arcade_hall"
+    },
+    {
+      "slug": "small_cathedral",
+      "path": "data/panos/small_cathedral.jpg",
+      "start_yaw": 3.5604716740684323,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "cathedral_church"
+    },
+    {
+      "slug": "hall_of_mammals",
+      "path": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "natural_history_museum"
+    },
+    {
+      "slug": "carpentry_shop_02",
+      "path": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "woodworking_workshop"
+    },
+    {
+      "slug": "parking_garage",
+      "path": "data/panos/parking_garage.jpg",
+      "start_yaw": 6.021385919380437,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "underground_garage"
+    },
+    {
+      "slug": "warm_restaurant",
+      "path": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "restaurant_dining_hall"
+    },
+    {
+      "slug": "kiara_interior",
+      "path": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "kitchen_lounge"
+    },
+    {
+      "slug": "braustuble_alley",
+      "path": "data/panos/braustuble_alley.jpg",
+      "start_yaw": 2.199114857512855,
+      "split": "v03_core",
+      "environment": "outdoor",
+      "setting": "historic_urban_alley"
+    },
+    {
+      "slug": "quattro_canti",
+      "path": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "split": "v03_core",
+      "environment": "outdoor",
+      "setting": "baroque_urban_plaza"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "abandoned_bakery__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial"
+      }
+    },
+    {
+      "case_id": "empty_warehouse_01__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/empty_warehouse_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.5194884910647917,
+          "lat": 0.13205115753154628,
+          "size": 96,
+          "ref_px": 480.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 0.6366483825097619,
+          "lat": 0.4420578188886547,
+          "size": 96,
+          "ref_px": 544.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": 1.0058406061070804,
+          "lat": -0.07726726773645617,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "empty_warehouse_01",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "warehouse"
+      }
+    },
+    {
+      "case_id": "empty_warehouse_01__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/empty_warehouse_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.5194884910647917,
+          "lat": 0.13205115753154628,
+          "size": 96,
+          "ref_px": 480.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 0.6366483825097619,
+          "lat": 0.4420578188886547,
+          "size": 96,
+          "ref_px": 544.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": 1.0058406061070804,
+          "lat": -0.07726726773645617,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "empty_warehouse_01",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "warehouse"
+      }
+    },
+    {
+      "case_id": "empty_warehouse_01__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/empty_warehouse_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.5194884910647917,
+          "lat": 0.13205115753154628,
+          "size": 96,
+          "ref_px": 480.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 0.6366483825097619,
+          "lat": 0.4420578188886547,
+          "size": 96,
+          "ref_px": 544.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": 1.0058406061070804,
+          "lat": -0.07726726773645617,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "empty_warehouse_01",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "warehouse"
+      }
+    },
+    {
+      "case_id": "empty_warehouse_01__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/empty_warehouse_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.5194884910647917,
+          "lat": 0.13205115753154628,
+          "size": 96,
+          "ref_px": 480.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 0.6366483825097619,
+          "lat": 0.4420578188886547,
+          "size": 96,
+          "ref_px": 544.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": 1.0058406061070804,
+          "lat": -0.07726726773645617,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "empty_warehouse_01",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "warehouse"
+      }
+    },
+    {
+      "case_id": "small_empty_room_1__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/small_empty_room_1.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.9243925344155,
+          "lat": 0.28473721559564424,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 0.9243925344155001,
+          "lat": -0.3075528040265553,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 576.0
+        },
+        {
+          "lon": 2.262482375103895,
+          "lat": -0.3522295825119815,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 592.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_1",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_1__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/small_empty_room_1.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.9243925344155,
+          "lat": 0.28473721559564424,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 0.9243925344155001,
+          "lat": -0.3075528040265553,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 576.0
+        },
+        {
+          "lon": 2.262482375103895,
+          "lat": -0.3522295825119815,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 592.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_1",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_1__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/small_empty_room_1.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.9243925344155,
+          "lat": 0.28473721559564424,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 0.9243925344155001,
+          "lat": -0.3075528040265553,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 576.0
+        },
+        {
+          "lon": 2.262482375103895,
+          "lat": -0.3522295825119815,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 592.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_1",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_1__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/small_empty_room_1.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.9243925344155,
+          "lat": 0.28473721559564424,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 0.9243925344155001,
+          "lat": -0.3075528040265553,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 576.0
+        },
+        {
+          "lon": 2.262482375103895,
+          "lat": -0.3522295825119815,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 592.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_1",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_2__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/small_empty_room_2.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.050846138084248,
+          "lat": 0.31632985067090214,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 3.0827871235412303,
+          "lat": -0.23657150487080736,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": 2.64645010298175,
+          "lat": -0.28366357963184974,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 512.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_2",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_2__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/small_empty_room_2.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.050846138084248,
+          "lat": 0.31632985067090214,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 3.0827871235412303,
+          "lat": -0.23657150487080736,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": 2.64645010298175,
+          "lat": -0.28366357963184974,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 512.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_2",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_2__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/small_empty_room_2.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.050846138084248,
+          "lat": 0.31632985067090214,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 3.0827871235412303,
+          "lat": -0.23657150487080736,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": 2.64645010298175,
+          "lat": -0.28366357963184974,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 512.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_2",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "small_empty_room_2__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/small_empty_room_2.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.050846138084248,
+          "lat": 0.31632985067090214,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 3.0827871235412303,
+          "lat": -0.23657150487080736,
+          "size": 96,
+          "ref_px": 1008.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": 2.64645010298175,
+          "lat": -0.28366357963184974,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 512.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_empty_room_2",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "office_room"
+      }
+    },
+    {
+      "case_id": "brown_photostudio_02__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/brown_photostudio_02.jpg",
+      "start_yaw": 3.2812189937493397,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.482989074528967,
+          "lat": 0.11823392722003977,
+          "size": 96,
+          "ref_px": 112.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -2.8771644755941925,
+          "lat": -0.19900450696863822,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": 2.871150886521583,
+          "lat": -0.07211725357980205,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "brown_photostudio_02",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "studio_loft"
+      }
+    },
+    {
+      "case_id": "brown_photostudio_02__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/brown_photostudio_02.jpg",
+      "start_yaw": 3.2812189937493397,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.482989074528967,
+          "lat": 0.11823392722003977,
+          "size": 96,
+          "ref_px": 112.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -2.8771644755941925,
+          "lat": -0.19900450696863822,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": 2.871150886521583,
+          "lat": -0.07211725357980205,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "brown_photostudio_02",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "studio_loft"
+      }
+    },
+    {
+      "case_id": "brown_photostudio_02__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/brown_photostudio_02.jpg",
+      "start_yaw": 3.2812189937493397,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.482989074528967,
+          "lat": 0.11823392722003977,
+          "size": 96,
+          "ref_px": 112.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -2.8771644755941925,
+          "lat": -0.19900450696863822,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": 2.871150886521583,
+          "lat": -0.07211725357980205,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "brown_photostudio_02",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "studio_loft"
+      }
+    },
+    {
+      "case_id": "brown_photostudio_02__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/brown_photostudio_02.jpg",
+      "start_yaw": 3.2812189937493397,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.482989074528967,
+          "lat": 0.11823392722003977,
+          "size": 96,
+          "ref_px": 112.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -2.8771644755941925,
+          "lat": -0.19900450696863822,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": 2.871150886521583,
+          "lat": -0.07211725357980205,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 400.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "brown_photostudio_02",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "studio_loft"
+      }
+    },
+    {
+      "case_id": "studio_small_03__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/studio_small_03.jpg",
+      "start_yaw": 4.101523742186674,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.9644922642819025,
+          "lat": 0.20593641937627769,
+          "size": 96,
+          "ref_px": 128.0,
+          "ref_py": 208.0
+        },
+        {
+          "lon": -2.2737885329045837,
+          "lat": 0.34147542666734715,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": -2.8422422990796288,
+          "lat": 0.38455044901679103,
+          "size": 96,
+          "ref_px": 240.0,
+          "ref_py": 96.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "studio_small_03",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "photo_studio"
+      }
+    },
+    {
+      "case_id": "studio_small_03__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/studio_small_03.jpg",
+      "start_yaw": 4.101523742186674,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.9644922642819025,
+          "lat": 0.20593641937627769,
+          "size": 96,
+          "ref_px": 128.0,
+          "ref_py": 208.0
+        },
+        {
+          "lon": -2.2737885329045837,
+          "lat": 0.34147542666734715,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": -2.8422422990796288,
+          "lat": 0.38455044901679103,
+          "size": 96,
+          "ref_px": 240.0,
+          "ref_py": 96.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "studio_small_03",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "photo_studio"
+      }
+    },
+    {
+      "case_id": "studio_small_03__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/studio_small_03.jpg",
+      "start_yaw": 4.101523742186674,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.9644922642819025,
+          "lat": 0.20593641937627769,
+          "size": 96,
+          "ref_px": 128.0,
+          "ref_py": 208.0
+        },
+        {
+          "lon": -2.2737885329045837,
+          "lat": 0.34147542666734715,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": -2.8422422990796288,
+          "lat": 0.38455044901679103,
+          "size": 96,
+          "ref_px": 240.0,
+          "ref_py": 96.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "studio_small_03",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "photo_studio"
+      }
+    },
+    {
+      "case_id": "studio_small_03__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/studio_small_03.jpg",
+      "start_yaw": 4.101523742186674,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.9644922642819025,
+          "lat": 0.20593641937627769,
+          "size": 96,
+          "ref_px": 128.0,
+          "ref_py": 208.0
+        },
+        {
+          "lon": -2.2737885329045837,
+          "lat": 0.34147542666734715,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": -2.8422422990796288,
+          "lat": 0.38455044901679103,
+          "size": 96,
+          "ref_px": 240.0,
+          "ref_py": 96.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "studio_small_03",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "photo_studio"
+      }
+    },
+    {
+      "case_id": "hotel_room__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom"
+      }
+    },
+    {
+      "case_id": "hotel_room__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom"
+      }
+    },
+    {
+      "case_id": "hotel_room__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom"
+      }
+    },
+    {
+      "case_id": "hotel_room__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom"
+      }
+    },
+    {
+      "case_id": "lebombo__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/lebombo.jpg",
+      "start_yaw": 5.742133239061344,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.016380887006534058,
+          "lat": 0.26973367039368934,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.6331790360299139,
+          "lat": 0.16787267777808246,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -1.1407373310730191,
+          "lat": -0.09047104931151657,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 416.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "lebombo",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "modern_house"
+      }
+    },
+    {
+      "case_id": "lebombo__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/lebombo.jpg",
+      "start_yaw": 5.742133239061344,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.016380887006534058,
+          "lat": 0.26973367039368934,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.6331790360299139,
+          "lat": 0.16787267777808246,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -1.1407373310730191,
+          "lat": -0.09047104931151657,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 416.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "lebombo",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "modern_house"
+      }
+    },
+    {
+      "case_id": "lebombo__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/lebombo.jpg",
+      "start_yaw": 5.742133239061344,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.016380887006534058,
+          "lat": 0.26973367039368934,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.6331790360299139,
+          "lat": 0.16787267777808246,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -1.1407373310730191,
+          "lat": -0.09047104931151657,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 416.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "lebombo",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "modern_house"
+      }
+    },
+    {
+      "case_id": "lebombo__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/lebombo.jpg",
+      "start_yaw": 5.742133239061344,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.016380887006534058,
+          "lat": 0.26973367039368934,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.6331790360299139,
+          "lat": 0.16787267777808246,
+          "size": 96,
+          "ref_px": 592.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": -1.1407373310730191,
+          "lat": -0.09047104931151657,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 416.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "lebombo",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "modern_house"
+      }
+    },
+    {
+      "case_id": "venice_sunset__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/venice_sunset.jpg",
+      "start_yaw": 0.2792526803190927,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2180610110705063,
+          "lat": -0.2298037480830947,
+          "size": 96,
+          "ref_px": 608.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": 0.7666254731655372,
+          "lat": -0.15093538432243184,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 448.0
+        },
+        {
+          "lon": 0.9601226264855461,
+          "lat": -0.24935898242415921,
+          "size": 96,
+          "ref_px": 1056.0,
+          "ref_py": 528.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "venice_sunset",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "waterfront_town"
+      }
+    },
+    {
+      "case_id": "venice_sunset__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/venice_sunset.jpg",
+      "start_yaw": 0.2792526803190927,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2180610110705063,
+          "lat": -0.2298037480830947,
+          "size": 96,
+          "ref_px": 608.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": 0.7666254731655372,
+          "lat": -0.15093538432243184,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 448.0
+        },
+        {
+          "lon": 0.9601226264855461,
+          "lat": -0.24935898242415921,
+          "size": 96,
+          "ref_px": 1056.0,
+          "ref_py": 528.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "venice_sunset",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "waterfront_town"
+      }
+    },
+    {
+      "case_id": "venice_sunset__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/venice_sunset.jpg",
+      "start_yaw": 0.2792526803190927,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2180610110705063,
+          "lat": -0.2298037480830947,
+          "size": 96,
+          "ref_px": 608.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": 0.7666254731655372,
+          "lat": -0.15093538432243184,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 448.0
+        },
+        {
+          "lon": 0.9601226264855461,
+          "lat": -0.24935898242415921,
+          "size": 96,
+          "ref_px": 1056.0,
+          "ref_py": 528.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "venice_sunset",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "waterfront_town"
+      }
+    },
+    {
+      "case_id": "venice_sunset__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/venice_sunset.jpg",
+      "start_yaw": 0.2792526803190927,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2180610110705063,
+          "lat": -0.2298037480830947,
+          "size": 96,
+          "ref_px": 608.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": 0.7666254731655372,
+          "lat": -0.15093538432243184,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 448.0
+        },
+        {
+          "lon": 0.9601226264855461,
+          "lat": -0.24935898242415921,
+          "size": 96,
+          "ref_px": 1056.0,
+          "ref_py": 528.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "venice_sunset",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "waterfront_town"
+      }
+    },
+    {
+      "case_id": "modern_buildings__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/modern_buildings.jpg",
+      "start_yaw": 1.0995574287564276,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8273737446442645,
+          "lat": 0.33111580429560716,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 1.1316392630449335,
+          "lat": 0.04565272924972106,
+          "size": 96,
+          "ref_px": 656.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 1.7005669685587,
+          "lat": 0.3097347027487705,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 160.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "modern_buildings",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "urban_riverside"
+      }
+    },
+    {
+      "case_id": "modern_buildings__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/modern_buildings.jpg",
+      "start_yaw": 1.0995574287564276,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8273737446442645,
+          "lat": 0.33111580429560716,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 1.1316392630449335,
+          "lat": 0.04565272924972106,
+          "size": 96,
+          "ref_px": 656.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 1.7005669685587,
+          "lat": 0.3097347027487705,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 160.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "modern_buildings",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "urban_riverside"
+      }
+    },
+    {
+      "case_id": "modern_buildings__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/modern_buildings.jpg",
+      "start_yaw": 1.0995574287564276,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8273737446442645,
+          "lat": 0.33111580429560716,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 1.1316392630449335,
+          "lat": 0.04565272924972106,
+          "size": 96,
+          "ref_px": 656.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 1.7005669685587,
+          "lat": 0.3097347027487705,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 160.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "modern_buildings",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "urban_riverside"
+      }
+    },
+    {
+      "case_id": "modern_buildings__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/modern_buildings.jpg",
+      "start_yaw": 1.0995574287564276,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8273737446442645,
+          "lat": 0.33111580429560716,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 1.1316392630449335,
+          "lat": 0.04565272924972106,
+          "size": 96,
+          "ref_px": 656.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 1.7005669685587,
+          "lat": 0.3097347027487705,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 160.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "modern_buildings",
+        "split": "ood",
+        "environment": "outdoor",
+        "setting": "urban_riverside"
+      }
+    },
+    {
+      "case_id": "subway_entrance__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit"
+      }
+    },
+    {
+      "case_id": "subway_entrance__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit"
+      }
+    },
+    {
+      "case_id": "subway_entrance__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit"
+      }
+    },
+    {
+      "case_id": "subway_entrance__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit"
+      }
+    },
+    {
+      "case_id": "leadenhall_market__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/leadenhall_market.jpg",
+      "start_yaw": 2.7401669256310974,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.7100282297903435,
+          "lat": 0.4484737518624272,
+          "size": 96,
+          "ref_px": 624.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": -2.963486536007935,
+          "lat": 0.012205165450662766,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 352.0
+        },
+        {
+          "lon": 3.042756465554864,
+          "lat": -0.04545670739492744,
+          "size": 96,
+          "ref_px": 800.0,
+          "ref_py": 384.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "leadenhall_market",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "victorian_arcade_hall"
+      }
+    },
+    {
+      "case_id": "leadenhall_market__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/leadenhall_market.jpg",
+      "start_yaw": 2.7401669256310974,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.7100282297903435,
+          "lat": 0.4484737518624272,
+          "size": 96,
+          "ref_px": 624.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": -2.963486536007935,
+          "lat": 0.012205165450662766,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 352.0
+        },
+        {
+          "lon": 3.042756465554864,
+          "lat": -0.04545670739492744,
+          "size": 96,
+          "ref_px": 800.0,
+          "ref_py": 384.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "leadenhall_market",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "victorian_arcade_hall"
+      }
+    },
+    {
+      "case_id": "leadenhall_market__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/leadenhall_market.jpg",
+      "start_yaw": 2.7401669256310974,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.7100282297903435,
+          "lat": 0.4484737518624272,
+          "size": 96,
+          "ref_px": 624.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": -2.963486536007935,
+          "lat": 0.012205165450662766,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 352.0
+        },
+        {
+          "lon": 3.042756465554864,
+          "lat": -0.04545670739492744,
+          "size": 96,
+          "ref_px": 800.0,
+          "ref_py": 384.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "leadenhall_market",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "victorian_arcade_hall"
+      }
+    },
+    {
+      "case_id": "leadenhall_market__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/leadenhall_market.jpg",
+      "start_yaw": 2.7401669256310974,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.7100282297903435,
+          "lat": 0.4484737518624272,
+          "size": 96,
+          "ref_px": 624.0,
+          "ref_py": 112.0
+        },
+        {
+          "lon": -2.963486536007935,
+          "lat": 0.012205165450662766,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 352.0
+        },
+        {
+          "lon": 3.042756465554864,
+          "lat": -0.04545670739492744,
+          "size": 96,
+          "ref_px": 800.0,
+          "ref_py": 384.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "leadenhall_market",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "victorian_arcade_hall"
+      }
+    },
+    {
+      "case_id": "small_cathedral__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/small_cathedral.jpg",
+      "start_yaw": 3.5604716740684323,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.567400447281039,
+          "lat": -0.10814730104860307,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 416.0
+        },
+        {
+          "lon": -2.567400447281039,
+          "lat": 0.22571910851603122,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": 2.8268189693228125,
+          "lat": 0.010834318491849772,
+          "size": 96,
+          "ref_px": 176.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_cathedral",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "cathedral_church"
+      }
+    },
+    {
+      "case_id": "small_cathedral__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/small_cathedral.jpg",
+      "start_yaw": 3.5604716740684323,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.567400447281039,
+          "lat": -0.10814730104860307,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 416.0
+        },
+        {
+          "lon": -2.567400447281039,
+          "lat": 0.22571910851603122,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": 2.8268189693228125,
+          "lat": 0.010834318491849772,
+          "size": 96,
+          "ref_px": 176.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_cathedral",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "cathedral_church"
+      }
+    },
+    {
+      "case_id": "small_cathedral__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/small_cathedral.jpg",
+      "start_yaw": 3.5604716740684323,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.567400447281039,
+          "lat": -0.10814730104860307,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 416.0
+        },
+        {
+          "lon": -2.567400447281039,
+          "lat": 0.22571910851603122,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": 2.8268189693228125,
+          "lat": 0.010834318491849772,
+          "size": 96,
+          "ref_px": 176.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_cathedral",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "cathedral_church"
+      }
+    },
+    {
+      "case_id": "small_cathedral__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/small_cathedral.jpg",
+      "start_yaw": 3.5604716740684323,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.567400447281039,
+          "lat": -0.10814730104860307,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 416.0
+        },
+        {
+          "lon": -2.567400447281039,
+          "lat": 0.22571910851603122,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": 2.8268189693228125,
+          "lat": 0.010834318491849772,
+          "size": 96,
+          "ref_px": 176.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_cathedral",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "cathedral_church"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop"
+      }
+    },
+    {
+      "case_id": "parking_garage__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/parking_garage.jpg",
+      "start_yaw": 6.021385919380437,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.06889078471552247,
+          "lat": -0.04504061792743949,
+          "size": 96,
+          "ref_px": 816.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.22557340504729512,
+          "lat": 0.20255106204355142,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": -0.7230063068090195,
+          "lat": 0.09637030755989227,
+          "size": 96,
+          "ref_px": 384.0,
+          "ref_py": 304.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "parking_garage",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "underground_garage"
+      }
+    },
+    {
+      "case_id": "parking_garage__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/parking_garage.jpg",
+      "start_yaw": 6.021385919380437,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.06889078471552247,
+          "lat": -0.04504061792743949,
+          "size": 96,
+          "ref_px": 816.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.22557340504729512,
+          "lat": 0.20255106204355142,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": -0.7230063068090195,
+          "lat": 0.09637030755989227,
+          "size": 96,
+          "ref_px": 384.0,
+          "ref_py": 304.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "parking_garage",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "underground_garage"
+      }
+    },
+    {
+      "case_id": "parking_garage__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/parking_garage.jpg",
+      "start_yaw": 6.021385919380437,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.06889078471552247,
+          "lat": -0.04504061792743949,
+          "size": 96,
+          "ref_px": 816.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.22557340504729512,
+          "lat": 0.20255106204355142,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": -0.7230063068090195,
+          "lat": 0.09637030755989227,
+          "size": 96,
+          "ref_px": 384.0,
+          "ref_py": 304.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "parking_garage",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "underground_garage"
+      }
+    },
+    {
+      "case_id": "parking_garage__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/parking_garage.jpg",
+      "start_yaw": 6.021385919380437,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.06889078471552247,
+          "lat": -0.04504061792743949,
+          "size": 96,
+          "ref_px": 816.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.22557340504729512,
+          "lat": 0.20255106204355142,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": -0.7230063068090195,
+          "lat": 0.09637030755989227,
+          "size": 96,
+          "ref_px": 384.0,
+          "ref_py": 304.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "parking_garage",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "underground_garage"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall"
+      }
+    },
+    {
+      "case_id": "kiara_interior__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge"
+      }
+    },
+    {
+      "case_id": "kiara_interior__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge"
+      }
+    },
+    {
+      "case_id": "kiara_interior__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge"
+      }
+    },
+    {
+      "case_id": "kiara_interior__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge"
+      }
+    },
+    {
+      "case_id": "braustuble_alley__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/braustuble_alley.jpg",
+      "start_yaw": 2.199114857512855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.710469492162902,
+          "lat": 0.06690064430178853,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.636653839084884,
+          "lat": 0.3379909107177989,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 1.5194203714100223,
+          "lat": 0.011345279186415012,
+          "size": 96,
+          "ref_px": 224.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "braustuble_alley",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "historic_urban_alley"
+      }
+    },
+    {
+      "case_id": "braustuble_alley__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/braustuble_alley.jpg",
+      "start_yaw": 2.199114857512855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.710469492162902,
+          "lat": 0.06690064430178853,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.636653839084884,
+          "lat": 0.3379909107177989,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 1.5194203714100223,
+          "lat": 0.011345279186415012,
+          "size": 96,
+          "ref_px": 224.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "braustuble_alley",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "historic_urban_alley"
+      }
+    },
+    {
+      "case_id": "braustuble_alley__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/braustuble_alley.jpg",
+      "start_yaw": 2.199114857512855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.710469492162902,
+          "lat": 0.06690064430178853,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.636653839084884,
+          "lat": 0.3379909107177989,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 1.5194203714100223,
+          "lat": 0.011345279186415012,
+          "size": 96,
+          "ref_px": 224.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "braustuble_alley",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "historic_urban_alley"
+      }
+    },
+    {
+      "case_id": "braustuble_alley__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/braustuble_alley.jpg",
+      "start_yaw": 2.199114857512855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.710469492162902,
+          "lat": 0.06690064430178853,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.636653839084884,
+          "lat": 0.3379909107177989,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 1.5194203714100223,
+          "lat": 0.011345279186415012,
+          "size": 96,
+          "ref_px": 224.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "braustuble_alley",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "historic_urban_alley"
+      }
+    },
+    {
+      "case_id": "quattro_canti__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza"
+      }
+    },
+    {
+      "case_id": "quattro_canti__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza"
+      }
+    },
+    {
+      "case_id": "quattro_canti__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza"
+      }
+    },
+    {
+      "case_id": "quattro_canti__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__drift",
+      "protocol": "drift",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial"
+      }
+    },
+    {
+      "case_id": "subway_entrance__drift",
+      "protocol": "drift",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit"
+      }
+    },
+    {
+      "case_id": "small_cathedral__drift",
+      "protocol": "drift",
+      "pano": "data/panos/small_cathedral.jpg",
+      "start_yaw": 3.5604716740684323,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.567400447281039,
+          "lat": -0.10814730104860307,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 416.0
+        },
+        {
+          "lon": -2.567400447281039,
+          "lat": 0.22571910851603122,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 240.0
+        },
+        {
+          "lon": 2.8268189693228125,
+          "lat": 0.010834318491849772,
+          "size": 96,
+          "ref_px": 176.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "small_cathedral",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "cathedral_church"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__drift",
+      "protocol": "drift",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__drift",
+      "protocol": "drift",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall"
+      }
+    },
+    {
+      "case_id": "braustuble_alley__drift",
+      "protocol": "drift",
+      "pano": "data/panos/braustuble_alley.jpg",
+      "start_yaw": 2.199114857512855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.710469492162902,
+          "lat": 0.06690064430178853,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.636653839084884,
+          "lat": 0.3379909107177989,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 160.0
+        },
+        {
+          "lon": 1.5194203714100223,
+          "lat": 0.011345279186415012,
+          "size": 96,
+          "ref_px": 224.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "braustuble_alley",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "historic_urban_alley"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial",
+        "group": "abandoned_bakery__cf"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial",
+        "group": "abandoned_bakery__cf"
+      }
+    },
+    {
+      "case_id": "abandoned_bakery__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/abandoned_bakery.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.43753898157202875,
+          "lat": -0.07123195371905396,
+          "size": 96,
+          "ref_px": 880.0,
+          "ref_py": 400.0
+        },
+        {
+          "lon": 0.7173225375292357,
+          "lat": -0.035894386540070336,
+          "size": 96,
+          "ref_px": 1088.0,
+          "ref_py": 384.0
+        },
+        {
+          "lon": 0.12480183783605436,
+          "lat": 0.01447318874082422,
+          "size": 96,
+          "ref_px": 704.0,
+          "ref_py": 352.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "abandoned_bakery",
+        "split": "core",
+        "environment": "indoor",
+        "setting": "abandoned_industrial",
+        "group": "abandoned_bakery__cf"
+      }
+    },
+    {
+      "case_id": "hotel_room__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom",
+        "group": "hotel_room__cf"
+      }
+    },
+    {
+      "case_id": "hotel_room__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom",
+        "group": "hotel_room__cf"
+      }
+    },
+    {
+      "case_id": "hotel_room__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/hotel_room.jpg",
+      "start_yaw": 4.9218284906240095,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.6335405006677401,
+          "lat": -0.19332698477457297,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 464.0
+        },
+        {
+          "lon": -0.8500021819055305,
+          "lat": -0.3989111369042652,
+          "size": 96,
+          "ref_px": 928.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": -1.2982276327086684,
+          "lat": -0.37116138926273023,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 560.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hotel_room",
+        "split": "ood",
+        "environment": "indoor",
+        "setting": "hotel_bedroom",
+        "group": "hotel_room__cf"
+      }
+    },
+    {
+      "case_id": "subway_entrance__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit",
+        "group": "subway_entrance__cf"
+      }
+    },
+    {
+      "case_id": "subway_entrance__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit",
+        "group": "subway_entrance__cf"
+      }
+    },
+    {
+      "case_id": "subway_entrance__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/subway_entrance.jpg",
+      "start_yaw": 1.9198621771937625,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 2.4993940227343168,
+          "lat": 0.11584073367529997,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 288.0
+        },
+        {
+          "lon": 1.6767760116835422,
+          "lat": 0.07443179760394802,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 320.0
+        },
+        {
+          "lon": 2.7190387309977053,
+          "lat": -0.14079122230172914,
+          "size": 96,
+          "ref_px": 1168.0,
+          "ref_py": 464.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "subway_entrance",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "corridor_transit",
+        "group": "subway_entrance__cf"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum",
+        "group": "hall_of_mammals__cf"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum",
+        "group": "hall_of_mammals__cf"
+      }
+    },
+    {
+      "case_id": "hall_of_mammals__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/hall_of_mammals.jpg",
+      "start_yaw": 4.380776422505767,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -1.7470956988437043,
+          "lat": -0.28506425036517036,
+          "size": 96,
+          "ref_px": 720.0,
+          "ref_py": 512.0
+        },
+        {
+          "lon": -1.8392797008269106,
+          "lat": 0.04558534036463862,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": -2.652965957191912,
+          "lat": 0.25531620282333667,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 176.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "hall_of_mammals",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "natural_history_museum",
+        "group": "hall_of_mammals__cf"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop",
+        "group": "carpentry_shop_02__cf"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop",
+        "group": "carpentry_shop_02__cf"
+      }
+    },
+    {
+      "case_id": "carpentry_shop_02__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/carpentry_shop_02.jpg",
+      "start_yaw": 5.201081170943102,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -0.48109459643421254,
+          "lat": -0.1909492281685904,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -0.8965682785667394,
+          "lat": -0.22640321956664225,
+          "size": 96,
+          "ref_px": 736.0,
+          "ref_py": 480.0
+        },
+        {
+          "lon": -1.7983210986956544,
+          "lat": -0.17497987789471534,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 480.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "carpentry_shop_02",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "woodworking_workshop",
+        "group": "carpentry_shop_02__cf"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall",
+        "group": "warm_restaurant__cf"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall",
+        "group": "warm_restaurant__cf"
+      }
+    },
+    {
+      "case_id": "warm_restaurant__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/warm_restaurant.jpg",
+      "start_yaw": 0.5585053606381855,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.14843725341042865,
+          "lat": 0.18256414429420992,
+          "size": 96,
+          "ref_px": 416.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 1.093213414167911,
+          "lat": 0.03930769625284527,
+          "size": 96,
+          "ref_px": 944.0,
+          "ref_py": 336.0
+        },
+        {
+          "lon": 0.43561886380879,
+          "lat": 0.22671150326502487,
+          "size": 96,
+          "ref_px": 576.0,
+          "ref_py": 240.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "warm_restaurant",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "restaurant_dining_hall",
+        "group": "warm_restaurant__cf"
+      }
+    },
+    {
+      "case_id": "kiara_interior__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge",
+        "group": "kiara_interior__cf"
+      }
+    },
+    {
+      "case_id": "kiara_interior__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge",
+        "group": "kiara_interior__cf"
+      }
+    },
+    {
+      "case_id": "kiara_interior__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/kiara_interior.jpg",
+      "start_yaw": 1.3788101090755203,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6625931466163507,
+          "lat": 0.15069565623802028,
+          "size": 96,
+          "ref_px": 192.0,
+          "ref_py": 256.0
+        },
+        {
+          "lon": 0.868935944567171,
+          "lat": 0.14746397957389482,
+          "size": 96,
+          "ref_px": 352.0,
+          "ref_py": 272.0
+        },
+        {
+          "lon": 1.1357239435653,
+          "lat": 0.13416941524561013,
+          "size": 96,
+          "ref_px": 512.0,
+          "ref_py": 288.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "kiara_interior",
+        "split": "v03_core",
+        "environment": "indoor",
+        "setting": "kitchen_lounge",
+        "group": "kiara_interior__cf"
+      }
+    },
+    {
+      "case_id": "quattro_canti__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza",
+        "group": "quattro_canti__cf"
+      }
+    },
+    {
+      "case_id": "quattro_canti__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza",
+        "group": "quattro_canti__cf"
+      }
+    },
+    {
+      "case_id": "quattro_canti__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/quattro_canti.jpg",
+      "start_yaw": 3.01941960595019,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": -2.776392908382952,
+          "lat": 0.22878695922449999,
+          "size": 96,
+          "ref_px": 912.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 3.1134747873708726,
+          "lat": 0.3414186267427366,
+          "size": 96,
+          "ref_px": 688.0,
+          "ref_py": 176.0
+        },
+        {
+          "lon": 2.747235921838027,
+          "lat": 0.27654996938029197,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 208.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "quattro_canti",
+        "split": "v03_core",
+        "environment": "outdoor",
+        "setting": "baroque_urban_plaza",
+        "group": "quattro_canti__cf"
+      }
+    }
+  ]
+}

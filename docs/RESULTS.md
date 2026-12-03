@@ -1,102 +1,108 @@
-# WorldLoop v0.2 — results
+# WorldLoop v0.3 — Results & Diagnostic Analysis
 
-Run date 2026-11-13 (control baselines) / 2026-11-25–26 (interactive models) · one
-RTX 5060 Ti (16 GB, sm_120) · 1280×720, 8 fps timeline · 25 in-distribution + 15
-out-of-distribution cases
+Evaluation suite: locked **25 in-distribution Core + 15 out-of-distribution (OOD)** cases,
+scored with **WorldLoop v0.3.0** (4-pillar `World Score`, case-weighted protocol pooling,
+RAFT zero-noise suppression, signed flow-gain fidelity, chunk-boundary seam jump,
+mutual counterfactual separation + direction check, over-rotation pose-filtered memory
+floor, and `frame_integrity` aggregate gating) · one RTX 5060 Ti (16 GB, `sm_120`) ·
+1280×720, 8 fps timeline · single `seed=42`.
 
-Four systems were evaluated with the same harness on the in-distribution set, and all
-of them again on the held-out set. Two are real models, two are calibration
-instruments. Every row states its own `n`; nothing is averaged across models with
-different coverage.
+Four systems now have **100% matched coverage** across both splits (`25/25 Core` and
+`15/15 OOD`), and every run passes the `frame_integrity` exporter replay audit
+(`PASS`, `0` rewound frames):
 
-| system | kind | params | where | in-dist coverage | OOD coverage |
-|---|---|---|---|---|---|
-| `oracle_sim` / `oracle_sim_ood` | analytic panorama renderer | — | CPU | 25 / 25 | 15 / 15 |
-| `static` / `static_ood` | degenerate (freezes frame 0) | 0 | CPU | 25 / 25 | 15 / 15 |
-| `wan2.1_t2v_1.3b` | text-to-video, **no action input** | 1.3 B | local 16 GB | 12 / 12 (4 scenes × 3 protocols; counterfactual on 1 group) | not run |
-| `yume_5b` / `yume_5b_ood` | interactive world model | 5 B | local 16 GB | 19 / 25 (4 scenes × 3 protocols + drift + counterfactual on 2 groups) | 15 / 15 |
-
-## Leaderboard
-
-In-distribution (`±` is the bootstrap standard deviation, 2 000 draws resampling cases
-within each protocol; the 95 % interval is roughly `±1.96×` that — see *Uncertainty*
-below):
-
-| model | n | Control | Memory | Stability | Causality | **World Score** |
+| system | kind | params | where | Core coverage | OOD coverage | Integrity |
 |---|---|---|---|---|---|---|
-| `oracle_sim` | 25 | 95.8 ± 0.2 | 98.7 ± 0.1 | 94.1 ± 2.6 | 100 | **97.2 ± 0.1** |
-| `static` | 25 | 5.7 ± 1.1 | 98.7 ± 0.1 | 99.9 ± 0.0 | 0.0 | **23.7 ± 2.2** |
-| `yume_5b` | 19 | 78.0 ± 3.5 | 5.1 ± 1.6 | 0.0 | 26.8 | **20.0 ± 3.2** |
-| `wan2.1_t2v_1.3b` | 12 | 27.5 ± 3.1 | 3.9 ± 1.2 | 76.1 ± 10.3 | 0.0 | **10.3 ± 2.0** |
+| `oracle_sim` / `oracle_sim_ood` | analytic panorama renderer | — | CPU | 25 / 25 | 15 / 15 | PASS |
+| `static` / `static_ood` | degenerate (freezes frame 0) | 0 | CPU | 25 / 25 | 15 / 15 | PASS *(intentional freeze)* |
+| `yume_5b` / `yume_5b_ood` | interactive world model | 5 B | local 16 GB | 25 / 25 | 15 / 15 | PASS |
+| `wan_t2v` / `wan_t2v_ood` | text-to-video, **no action input** | 1.3 B | local 16 GB | 25 / 25 | 15 / 15 | PASS |
 
-Out-of-distribution, on four held-out panoramas (a hotel room, the Lebombo mountains,
-Venice at sunset, city rooftops). No `drift` case, so the Static Control floor is not
-comparable to the table above (see *Calibration*):
+*(The expanded v0.3 case sets — `cases_v03/` 110 cases + `cases_v03_ood/` 24 cases with
+`pitch_ud`, 6+2 `drift`, and 8+2 counterfactual groups — are generated and oracle/static
+smoke-verified; multi-model, multi-seed runs on `cases_v03` are slated for Phase 1.5 cloud
+compute.)*
 
-| model | n | Control | Memory | Stability | Causality | **World Score** |
-|---|---|---|---|---|---|---|
-| `oracle_sim_ood` | 15 | 95.8 ± 0.9 | 98.0 ± 0.3 | 92.3 ± 6.1 | 100 | **96.9 ± 0.5** |
-| `static_ood` | 15 | 13.5 ± 0.6 | 98.0 ± 0.3 | 99.8 ± 0.0 | 0.0 | **36.3 ± 0.8** |
-| `yume_5b_ood` | 15 | 76.4 ± 3.6 | 6.6 ± 1.9 | 0.0 | 54.7 | **22.5 ± 3.3** |
+## Leaderboard (v0.3)
 
-`World Score = sqrt(Control × Memory)` — a world model has to both move when told
-and keep the world it moved through. The geometric mean is what stops the two
-degenerate solutions: doing nothing (Control 0) and re-inventing the scene every
-chunk (Memory ~0). The 5 B model loses one of those capacities outright, which is why
-it sits below the frozen frame here (20.0 vs 23.7). That ordering is not a joke about
-usefulness — the frozen frame is obviously useless as an environment — it is the score
-saying that *turning while keeping nothing* is a failure of the same magnitude as
-*keeping everything while turning nothing*, and that the product is the wrong place to
-look for a subtler ranking.
+Brackets `[lo, hi]` report **95% stratified percentile bootstrap confidence intervals**
+(2,000 draws resampled within each protocol stratum with case-weighted pooling and coupled
+counterfactual triplets; omitted when fewer than 2 independent units contribute, such as
+the 1-group OOD counterfactual split).
 
-### Raw numbers
+### Core (`25/25` cases: 6 `loop360`, 6 `occlusion`, 6 `null_action`, 1 `drift`, 2×3 `counterfactual`)
 
-Memory similarities are reported three ways: the raw value, the negative-pair floor it
-was measured against, and the floor-relative value that is actually scored. The floor
-is the same DINO/SSIM instrument applied to pairs that are definitely not revisits
-(reference vs frames whose *commanded* camera is 120°+ away; for permanence, probe A's
-reference patch vs probe B's projected direction).
+| model | Integrity | Control | Memory | Stability | Causality | Ctrl×Mem (v0.2) | **World Score** |
+|---|---|---|---|---|---|---|---|
+| `oracle_sim` | PASS | 96.4 [96.0, 96.5] | 98.7 [98.5, 98.8] | 92.3 [87.5, 97.6] | 100.0 [82.1, 100.0] | 97.5 [97.3, 97.7] | **96.9** [92.6, 98.0] |
+| `yume_5b` | PASS | 75.5 [72.2, 78.6] | 6.4 [3.4, 9.4] | 26.0 [23.7, 28.1] | 22.3 [8.1, 24.9] | 22.0 [15.9, 26.7] | **22.8** [16.6, 25.7] |
+| `static` | PASS | 0.1 [0.1, 0.1] | 98.7 [98.5, 98.8] | 99.9 [99.9, 99.9] | 0.0 [0.0, 0.0] | 3.3 [2.6, 3.8] | **0.0** [0.0, 0.0] |
+| `wan_t2v` | PASS | 24.2 [20.1, 27.9] | 5.0 [3.3, 6.5] | 41.3 [32.9, 51.6] | 0.0 [0.0, 0.0] | 11.0 [8.4, 13.0] | **0.0** [0.0, 0.0] |
 
-| model | flow_cos | flow_mag | axis purity | switch lat. (f) | revisit DINO | DINO floor | DINO norm | revisit SSIM | SSIM floor | SSIM norm | permanence | perm. floor | perm. norm | drift/s | null motion px | CF sep | CF drift | ASR (legacy) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `oracle_sim` | 0.998 | 0.999 | 1.000 | 1.00 | 1.000 | 0.572 | 0.999 | 0.989 | 0.345 | 0.982 | 0.988 | 0.359 | 0.980 | −0.006 | 0.023 | 0.263 | 0.000 | 100 |
-| `static` | 0.057 | 0.000 | — | — | 1.000 | 0.593 | 0.998 | 0.989 | 0.357 | 0.982 | 0.988 | 0.359 | 0.980 | −0.000 | 0.023 | 0.000 | 0.000 | 0.000 |
-| `yume_5b` | 0.969 | 0.843 | 0.997 | 5.00 | 0.352 | **0.350** | 0.066 | 0.400 | 0.363 | 0.070 | 0.191 | **0.190** | 0.018 | 0.076 | **25.60** | 0.212 | 0.540 | 99.8 |
-| `wan2.1_t2v_1.3b` | 0.143 | 0.026 | 0.408 | — | 0.144 | 0.203 | 0.029 | 0.443 | 0.403 | 0.070 | 0.195 | 0.203 | 0.017 | 0.017 | 1.12 | **0.000** | **0.957** | 0.000 |
-| `oracle_sim_ood` | 1.000 | 0.999 | 1.000 | 1.00 | 0.999 | 0.432 | 0.999 | 0.989 | 0.532 | 0.974 | 0.981 | 0.364 | 0.967 | −0.008 | 0.026 | 0.483 | 0.000 | 100 |
-| `static_ood` | 0.135 | 0.000 | — | — | 0.999 | 0.482 | 0.999 | 0.989 | 0.528 | 0.974 | 0.981 | 0.364 | 0.967 | −0.000 | 0.026 | 0.000 | 0.000 | 0.000 |
-| `yume_5b_ood` | 0.856 | 0.789 | 0.997 | 4.50 | 0.317 | 0.374 | 0.093 | 0.622 | **0.572** | 0.103 | 0.223 | 0.232 | 0.003 | 0.120 | 15.94 | 0.322 | 0.207 | 100 |
+### Out-of-Distribution (`15/15` cases: 4 `loop360`, 4 `occlusion`, 4 `null_action`, 1×3 `counterfactual`)
 
-| model | s per 2 s chunk | realtime factor | peak VRAM |
-|---|---|---|---|
-| `oracle_sim` | 2.3 | 1.37× | — |
-| `static` | 0.007 | 455× | — |
-| `wan2.1_t2v_1.3b` | 96.9 | 0.027× | 4.9 GB |
-| `yume_5b` | 190 | 0.011× | 13.6 GB (allocated) |
-| `yume_5b_ood` | 197 | 0.011× | 13.6 GB (allocated) |
+Four held-out panoramas (`hotel_room`, `lebombo`, `venice_sunset`, `modern_buildings`):
 
-Per-protocol detail, the coverage table every number is derived from, and the
-per-group counterfactual breakdown are in
-[`RESULTS_leaderboard.md`](RESULTS_leaderboard.md) (regenerated by the report
-command, byte-identical to a rerun).
+| model | Integrity | Control | Memory | Stability | Causality | Ctrl×Mem (v0.2) | **World Score** |
+|---|---|---|---|---|---|---|---|
+| `oracle_sim_ood` | PASS | 96.5 [96.5, 96.6] | 98.0 [97.4, 98.5] | 94.1 [83.7, 98.9] | 100.0 | 97.3 [97.0, 97.5] | **97.2** [94.9, 98.1] |
+| `yume_5b_ood` | PASS | 72.1 [67.9, 76.8] | 6.6 [3.2, 10.3] | 30.0 [28.9, 31.1] | 48.1 | 21.8 [15.3, 27.1] | **27.3** [21.9, 31.2] |
+| `static_ood` | PASS | 0.2 [0.1, 0.3] | 98.0 [97.4, 98.5] | 99.9 [99.9, 99.9] | 0.0 | 4.5 [3.8, 5.2] | **0.0** [0.0, 0.0] |
+| `wan_t2v_ood` | PASS | 18.7 [16.5, 20.6] | 4.6 [2.8, 6.3] | 16.7 [4.7, 51.4] | 0.0 | 9.3 [7.2, 11.0] | **0.0** [0.0, 0.0] |
+
+**How v0.3 fixed the v0.2 shortcut loophole:**
+In v0.2, `static` scored **23.7** (Core) / **36.3** (OOD) on `Ctrl×Mem = sqrt(Control × Memory)` — *above* `yume_5b` (20.0) — because tiny RAFT zero-flow noise inflated static's Control to 5.7–13.5, and `World Score` omitted Stability and Causality. Two v0.3 fixes eliminated both failure modes cleanly:
+1. Suppressing RAFT zero-flow noise via `max(|pred|, 1.0)` in the `flow_cos` denominator and adding `flow_gain_score` collapsed `static`'s Control from 5.7/13.5 → **0.1/0.2** and its v0.2 `Ctrl×Mem` from 23.7/36.3 → **3.3/4.5** (2.8 under equal-protocol weighting; 3.3 under case-weighted pooling).
+2. Upgrading `World Score` to the **4-pillar weighted geometric mean** (`Control^0.30 × Memory^0.30 × Stability^0.20 × Causality^0.20`) brought **both** degenerate controls (`static` and action-blind `wan_t2v`, both at Causality `0.0`) cleanly to **0.0**, while keeping `oracle_sim` at **96.9 / 97.2** and placing `yume_5b` at **22.8 / 27.3**.
+
+### Core Raw Metrics (case-weighted)
+
+| model | flow_cos | flow_gain | flow_mag | axis purity | switch lat. (f) | revisit DINO | DINO floor | DINO norm | revisit SSIM | SSIM floor | SSIM norm | perm. DINO | perm. floor | perm. norm | drift/s | null px/f | chunk jump | CF sep | CF L/R | CF dir | CF null drift |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `oracle_sim` | 0.997 | 0.983 | 0.999 | 1.000 | 1.00 | 1.000 | 0.507 | 0.999 | 0.990 | 0.406 | 0.982 | 0.988 | 0.359 | 0.980 | −0.008 | 0.023 | 0.009 | 0.263 | 0.318 | 1.000 | 0.000 |
+| `static` | 0.002 | 0.000 | 0.000 | — | — | 1.000 | 0.514 | 0.999 | 0.990 | 0.418 | 0.981 | 0.988 | 0.359 | 0.980 | −0.000 | 0.023 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| `wan_t2v` | 0.168 | 0.006 | 0.023 | 0.551 | — | 0.087 | 0.223 | 0.024 | 0.536 | 0.483 | 0.109 | 0.183 | 0.192 | 0.016 | 0.031 | 1.09 | **0.236** | **0.000** | **0.000** | **0.000** | **0.810** |
+| `yume_5b` | 0.959 | 0.692 | 1.07 | 0.996 | 5.00 | 0.331 | **0.374** | 0.049 | 0.547 | 0.488 | 0.129 | 0.214 | **0.214** | 0.014 | 0.095 | **42.13** | 0.033 | 0.212 | 0.256 | 0.764 | 0.540 |
+| `oracle_sim_ood` | 1.000 | 0.986 | 0.999 | 1.000 | 1.00 | 0.999 | 0.432 | 0.999 | 0.989 | 0.532 | 0.974 | 0.981 | 0.364 | 0.967 | −0.008 | 0.026 | 0.003 | 0.483 | 0.613 | 1.000 | 0.000 |
+| `static_ood` | 0.004 | 0.000 | 0.000 | — | — | 0.999 | 0.482 | 0.999 | 0.989 | 0.528 | 0.974 | 0.981 | 0.364 | 0.967 | −0.000 | 0.026 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| `yume_5b_ood` | 0.856 | 0.591 | 0.789 | 0.997 | 4.50 | 0.317 | 0.374 | 0.093 | 0.622 | **0.572** | 0.103 | 0.223 | 0.232 | 0.003 | 0.120 | 15.94 | 0.015 | 0.322 | 0.384 | 0.879 | 0.207 |
+| `wan_t2v_ood` | 0.114 | 0.011 | 0.060 | 0.434 | — | 0.215 | 0.296 | 0.071 | 0.575 | 0.583 | 0.048 | 0.198 | 0.183 | 0.021 | 0.025 | 12.07 | **0.299** | **0.000** | **0.000** | **0.000** | **0.702** |
+
+### v0.3 Surfaced Diagnostics & Long-Horizon Decay
+
+| model | Revisit DINO (est. pose) | Revisit SSIM (est. pose) | Recon DINO | Recon SSIM | Rollout DINO AUC | Flow decay / s | Drift loop 1 | Drift loop 2 | Drift loop 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| `oracle_sim` | 0.993 | 0.657 | 0.983 | 0.741 | 0.644 | −0.000 | 0.999 | 0.999 | 0.999 |
+| `static` | 0.997 | 0.914 | 1.000 | 0.989 | 1.000 | 0.001 | 0.999 | 0.999 | 0.999 |
+| `wan_t2v` | 0.091 | 0.532 | 1.000 | 0.989 | 0.140 | −0.002 | 0.083 | 0.268 | 0.080 |
+| `yume_5b` | **0.324** | 0.544 | 0.970 | 0.689 | 0.437 | −0.009 | **0.366** | **0.269** | **0.227** |
+| `oracle_sim_ood` | 0.992 | 0.753 | 0.979 | 0.780 | 0.540 | 0.000 | — | — | — |
+| `static_ood` | 0.997 | 0.910 | 0.999 | 0.989 | 0.999 | 0.002 | — | — | — |
+| `yume_5b_ood` | **0.261** | 0.633 | 0.978 | 0.796 | 0.447 | −0.049 | — | — | — |
+| `wan_t2v_ood` | 0.236 | 0.596 | 0.999 | 0.989 | 0.211 | 0.000 | — | — | — |
+
+### Normalized Cost (same GPU unless noted)
+
+Duration-weighted `s/vid-s` (`total_latency_s / total_video_s = 1 / realtime_factor`) replaces raw `s/chunk` averaging across heterogeneous 2 s / 4 s / 18 s protocols:
+
+| model | s/vid-s | realtime factor | s/chunk (raw) | peak VRAM (GB) |
+|---|---|---|---|---|
+| `oracle_sim` / `oracle_sim_ood` | 0.730 / 0.731 | 1.37× / 1.37× | 2.28 / 1.86 | — |
+| `static` / `static_ood` | 0.002 / 0.002 | 455× / 459× | 0.007 / 0.006 | — |
+| `wan_t2v` / `wan_t2v_ood` | 36.81 / 35.62 | 0.027× / 0.028× | 122 / 92.82 | 4.73 / 4.73 |
+| `yume_5b` / `yume_5b_ood` | 89.46 / 90.65 | 0.011× / 0.011× | 191 / 197 | 13.62 / 13.62 |
+
+Complete machine-generated tables, per-protocol breakdowns, and strict RFC 8259 JSON are in
+[`RESULTS_leaderboard.md`](RESULTS_leaderboard.md) and [`../results/leaderboard_v03.json`](../results/leaderboard_v03.json).
+Interactive offline HTML checkup reports and synchronized side-by-side comparison GIFs/MP4s live in
+`results/viz/` (`diagnostic_report_core.html`, `diagnostic_report_ood.html`, `diagnostic_report_all.html`).
 
 ## Uncertainty
 
-Intervals are a 2 000-draw bootstrap that resamples cases *within each protocol*
-(preserving each protocol's case count) and re-runs the aggregation, so they answer
-"which of these two models would I still separate on a different draw of the same
-four scenes". Two consequences worth stating instead of hiding:
+95% confidence intervals come from a 2,000-draw stratified percentile bootstrap (`worldloop/report.py:stratified_bootstrap_ci`) that resamples non-counterfactual cases *within each protocol stratum* using the exact same case-weighted pooling as point estimates, and resamples counterfactual triplets as *coupled groups* so action and no-op branches stay paired:
 
-- **Causality has no meaningful post-hoc interval.** The statistic is a mean over
-  counterfactual *groups*, of which Yume has two in distribution and one OOD;
-  resampling groups apart is not a replicate, so the bootstrap returns a degenerate
-  interval. The per-group spread is the honest uncertainty and it is large: Yume's
-  action separation is 0.356 on `abandoned_bakery` and 0.068 on
-  `empty_warehouse_01`. Causality is reported as a point estimate with that caveat,
-  not with a `±`.
-- **Yume's Control interval is wide (78.0 ± 3.5)** because its four loop360 scenes
-  disagree substantially (`flow_mag` 0.70–1.33, see F1). The aggregate is real but
-  it is an average over a scene-dependent behaviour.
+- **Single-group OOD Causality has no bootstrap interval (`n_eff = 1`).** Rather than emitting a fake zero-width interval, v0.3 omits the CI (`None`). On Core (`n_eff = 2` groups), Yume's Causality CI `[8.1, 24.9]` reflects large per-scene spread (`cf_action_sep = 0.356` on `abandoned_bakery` vs `0.068` on `empty_warehouse_01`).
+- **Yume's Core Control CI is `[72.2, 78.6]`** because camera turn gain varies widely by scene (`flow_mag_ratio` `0.70–2.08` across the 6 `loop360` scenes; see F1).
 
 ## Figures
 
@@ -110,236 +116,106 @@ entirely after the first chunk. Static never moves.*
 
 *Feature drift against the conditioning frame during the 360° loop. The oracle's
 U-shape is the signature of a persistent world: it drifts while facing away and comes
-back to ~0 at t = 6 s. Yume rises monotonically to ~0.75 and never comes back. Wan
-jumps to 0.86 within 0.5 s. Static is flat.*
+back to ~0 at t = 6 s. Yume rises monotonically and never comes back. Wan jumps
+immediately. Static is flat.*
 
 ![group scores](figures/leaderboard.png)
 
-*Group scores. The picture the table cannot show: Yume and Wan sit at the bottom of
-Memory alongside the frozen baseline's Control.*
+*4-pillar group scores. Yume and Wan collapse on Memory while Static collapses on Control and Causality.*
 
 ## Findings
 
-**F1 — Interactive models follow direction, and get the gain wrong (H1 refined).**
-With a working exporter, Yume's direction agreement is **0.969** overall (0.995 on
-the full loop, 0.915 on the look-away): it turns the right way. The *gain* is
-scene-dependent — flow-magnitude ratio 0.70 / 0.80 / 0.90 / **1.33** across four
-scenes, and the integrated yaw for a commanded 360° loop is 298° / 271° / 398° /
-**559°**. One scene over-rotates by 1.55×: the model looks like it is obeying, and
-still walks the world twice as far as it was told. Direction and gain have to be
-scored separately; a single "action following" number would have hidden this.
+**F1 — Interactive models follow direction, and get the gain wildly wrong by scene.**
+Yume's direction agreement is **0.959** on Core (`0.994` on `loop360`, `0.918` on `occlusion`) and **0.856** on OOD: it turns the right way. The *gain*, however, varies by 3× across scenes — `loop360` flow magnitude ratio spans `0.70` (`empty_warehouse_01`) to **`2.08`** (`small_empty_room_1`), and integrated yaw for a commanded 360° loop is **271° / 298° / 398° / 559° / 710° / 759°** (mean **499°**; `flow_gain_score = 0.692` Core / `0.591` OOD). On low-texture rooms, Yume spins more than *twice* as far as commanded. Direction and gain must be scored separately (`flow_cos` + `flow_gain_score`) and pre-calibrated via `worldloop calibrate`.
 
-**F2 — One 360° turn is enough to lose the world (H2 confirmed).**
-Revisit SSIM 0.400 / DINO 0.352 against 0.989 / 1.000 for the analytic renderer, and
-the qualitative view agrees: after 6 s the model is in a *plausible* interior that is
-not the one it started in. The aggregate carries ± because the failure is not
-uniform: per-scene revisit DINO ranges 0.058 (brown_photostudio_02) to 0.324.
+**F2 — One 360° turn erases the world — and `revisit_dino_est_pose` rules out pure gain error.**
+Yume's raw revisit DINO is **0.331** Core / **0.317** OOD (Oracle: `1.000 / 0.999`). A natural objection is: *"if Yume rotated 499° instead of 360°, maybe it remembered the room and simply stopped at the wrong angle!"* Surfaced in v0.3, `revisit_dino_est_pose` renders the ground-truth panorama at Yume's *own flow-integrated heading* and checks DINO similarity there: Oracle scores **0.993 / 0.992**, while Yume scores only **0.324 Core / 0.261 OOD** (`0.184` on `loop360` Core, `0.166` on `loop360` OOD). Even looking at the exact angle its own optical flow traveled to, the scene has genuinely been hallucinated into a different room.
 
-**F3 — The raw memory numbers were measuring smoothness, not memory (metric
-redesigned).** Revisit similarity has a data-dependent floor: smooth, low-texture
-imagery is similar to everything. Measured against the model's *own* non-revisit
-pairs — the start view against frames the camera was commanded 120°+ away from it —
-Yume's revisit DINO is 0.352 against a **0.350** floor, its revisit SSIM 0.400
-against 0.363, and its object permanence 0.191 against **0.190**. In other words its
-"revisit" frame is exactly as similar to the start view as a random other direction
-is: the raw numbers were reporting the statistics of its imagery, not its memory,
-which is why Memory was 31.4 before the floor was subtracted and is **5.1** now.
-This is the same class of defect as the retired ASR: a similarity whose denominator
-(or baseline) moves with the data, averaged as if it were absolute.
+**F3 — Raw memory metrics measure image smoothness, not memory (negative-pair floor + over-rotation guard).**
+Smooth, low-texture imagery is similar to everything. Measured against non-revisit frames from the same rollout, Yume's raw revisit DINO (**0.331**) sits *below* its negative-pair floor (**0.374** → `revisit_dino_norm = 0.049`), and permanence (**0.214**) sits exactly *on* its cross-probe floor (**0.214** → `permanence_dino_norm = 0.014`). On OOD, raw revisit SSIM jumps from `0.547` → `0.622`, yet the OOD floor simultaneously jumps from `0.488` → **`0.572`**, keeping normalized Memory flat (`6.4` Core → `6.6` OOD). In v0.3, the floor sampler also filters out over-rotated frames whose flow-estimated pose wraps back within 90° of the start heading (`revisit_floor_source` / `revisit_floor_excluded_overrot`), ensuring models that spin 759° cannot contaminate their own negative floor.
 
-**F4 — A 4 s look-away is worse than a full turn (H3 confirmed, and now
-interpretable).** Floor-relative, permanence 0.018 versus revisit DINO 0.066: objects
-that leave the frame for 4 s come back less faithfully than the whole scene does after
-6 s of motion. Object permanence does not degrade gracefully — it is gone as soon as
-the content is out of view.
+**F4 — Object permanence vanishes off-screen, and 18 s multi-loop drift decays monotonically.**
+Floor-relative permanence (`0.014` Core / `0.003` OOD) is even lower than whole-frame revisit (`0.049` / `0.093`): salient objects vanish as soon as they leave the field of view. On the 18 s three-loop `drift` protocol, Yume's revisit DINO drops monotonically across consecutive 360° loops — **0.366 (Loop 1) → 0.269 (Loop 2) → 0.227 (Loop 3)** — versus Oracle's flat **0.999 → 0.999 → 0.999**, with `rollout_dino_auc = 0.437` vs Oracle's `0.644`.
 
-**F5 — The model cannot stand still (new, not hypothesised).**
-Under `null_action` Yume produces **25.6 px/frame** of image motion (oracle: 0.023 —
-i.e. RAFT noise on identical frames; Wan: 1.12). Told to hold the camera, it pans by
-10.5 / 37.5 / 34.8 / 19.6 px/frame per scene and integrates up to **+93.9°** of yaw
-while commanded to 0°. A world model that cannot represent "no change" cannot be used
-as an environment for a policy: the policy's own no-op becomes an action. This is now
-measured on ten independent episodes, not one.
+**F5 — The model cannot stand still (`null_action` hallucination).**
+Under `null_action` (`noop` for 4 s), Yume moves **42.13 px/frame** on Core (`15.94 px/frame` on OOD; Oracle: `0.023 / 0.026` RAFT floor). Per Core scene: `10.5 / 19.6 / 23.3 / 34.8 / 37.5 / 127.0 px/frame` — on `small_empty_room_2`, commanded to stay completely motionless, Yume spins **+363°** (a full phantom revolution). A world model whose no-op triggers an uncommanded camera spin cannot serve as a policy environment.
 
-**F6 — Causality separates world models from video generators, once the metric is
-not a ratio (H4 confirmed, metric redesigned).**
-Counterfactual triplets (same start frame and seed: turn left / turn right / no-op)
-are scored on two DINOv2 quantities. Action separation (does the branch depend on the
-action?) is 0.263 for the oracle, 0.212 for Yume, **0.000** for Wan — whose branches
-are byte-identical, which is exactly what "no action input" means. The second
-quantity, no-op drift (is the control branch actually a control?), is 0.000 / 0.540 /
-**0.957**. The product of the two, `100 · clip01(sep/0.25) · 1/(1 + drift/0.25)`,
-gives 100 / 26.8 / 0. It is the only axis that needs no reference video, and it is
-the only one where a frozen frame and a scene-replacing generator both score 0
-instead of one of them scoring well.
+**F6 — v0.3 Causality (mutual L/R separation + flow direction + null specificity) cleanly separates world models from video generators.**
+Counterfactual triplets (shared 2 s `noop` prefix → 2 s `turn_left` / `turn_right` / `noop` → 2 s return) require *all four* conditions: action-vs-null separation (`cf_action_sep`), left-vs-right mutual separation (`cf_lr_sep`, catching same-turn cheaters), optical-flow direction agreement on both action branches (`cf_dir_score`, catching swapped/wrong-way turns), and a stable no-op branch (`cf_null_drift`). On Core:
+- `oracle_sim`: `sep 0.263`, `L/R 0.318`, `dir 1.000`, `null_drift 0.000` → Causality **100.0**.
+- `yume_5b`: `sep 0.212`, `L/R 0.256`, `dir 0.764`, `null_drift 0.540` → Causality **22.3** (OOD `n=1` group: `sep 0.322`, `L/R 0.384`, `dir 0.879`, `null_drift 0.207` → **48.1**).
+- `wan_t2v` & `static`: `0.000 / 0.000 / 0.000` → Causality **0.0** on both Core and OOD (`wan_t2v` branches are byte-identical while drifting `0.810` Core / `0.702` OOD).
+Legacy `ASR` is preserved for audit only and does not enter any score.
 
-The old `ASR` (post/pre distance ratio, capped at 100) is retained for audit only.
-Its denominator is legitimately 0 for a deterministic renderer, so the oracle itself
-saturated at the cap and was indistinguishable from a Yume run that scored 95 on the
-same axis. That number is in the raw table as `ASR (legacy)` and does not enter any
-group score.
+**F7 — Chunk-boundary seam discontinuities expose non-autoregressive stitching.**
+`chunk_boundary_dino_jump` detects abrupt DINOv2 jumps at chunk seams above local interior motion. `oracle_sim` sits at `0.009 / 0.003` and `yume_5b` stays smooth at `0.033 / 0.015` (Core / OOD), whereas `wan_t2v` spikes to **`0.236 / 0.299`** (exceeding the `0.15` fail threshold) as each chunk resets visual coherence. Note that fixing `wan_t2v.py` to implement `meta()` now exposes exact chunk boundaries across all protocols (including 18 s `drift`).
 
-**F7 — The negative control behaves exactly as designed (H5 confirmed).**
-Wan2.1-T2V has no action input: direction agreement 0.143 (noise floor), magnitude
-ratio 0.026, and it replaces the scene wholesale (revisit DINO 0.144, floor-relative
-0.029). Its Stability score is nevertheless 76.1 — a still-ish video is "stable" —
-which is precisely why the World Score is a geometric mean and not an average, and
-why Stability alone cannot be a headline.
+**F8 — Sandwich calibration & 4-pillar World Score eliminate one-armed shortcuts.**
+`static` achieves `98.7 / 98.0` Memory and `99.9 / 99.9` Stability by freezing frame 0, while `wan_t2v` achieves `41.3 / 16.7` Stability with zero action responsiveness. Under the v0.3 4-pillar geometric mean `World Score = C^0.30 · M^0.30 · S^0.20 · Ca^0.20`, **both** score **0.0** on Core and OOD, while `oracle_sim` hits **96.9 / 97.2** and `yume_5b` scores **22.8 / 27.3** — exposing *exactly* where the 5 B model succeeds (Control `75.5 / 72.1`) and fails (Memory `6.4 / 6.6`, Stability `26.0 / 30.0`, Causality `22.3 / 48.1`).
 
-**F8 — The degenerate baseline is the honest test of the metric.**
-`static` scores 98.7 on Memory and 99.9 on Stability by never moving. It gets World
-Score 23.7 — **above** the interactive model — while its Control is 5.7 and its
-Causality is 0 by construction. Any consistency benchmark without a control axis can
-be won by a frozen frame; this one cannot, but the product also cannot rank a
-one-armed model against another one-armed model. The rows above should be read as four
-independent capacities, not as a single ordering.
+**F9 — Cost is the quiet constraint (normalized `s/vid-s`).**
+On a 16 GB consumer RTX 5060 Ti at `544×960` / 4 sampling steps, `yume_5b` takes **89.5–90.6 wall seconds per generated video second** (`0.011×` realtime, 13.62 GB peak VRAM; ~191 s per 2 s chunk, ~1,889 s for one 18 s `drift` episode). `wan_t2v` takes **35.6–36.8 s/vid-s** (`0.027–0.028×` realtime, 4.73 GB VRAM). "Fits on 16 GB" does not yet mean interactive.
 
-**F9 — Cost is the quiet constraint.**
-Yume needs **190 s to generate 2 s of video** (0.011× realtime, ~90× slower than real
-time) on a 16 GB consumer card at 544×960 / 4 sampling steps; a full 18 s drift
-episode took 1 889 s. The "runs on a 16 GB GPU" claim is about *fitting*, not about
-being interactive. Wan is ~2× faster per chunk and still ~37× slower than realtime.
-
-**F10 — An exporter bug can win a benchmark, and now it cannot hide.**
-The first Yume run (2026-11-13) exported its frames through a buffer-reuse bug: every
-episode froze for 7 frames at the first chunk boundary and then replayed its own
-opening frames. The result was *flattering* — the frozen frames show a real,
-well-lit render, so the fidelity metrics barely moved while the model looked calmer
-than it was (null motion 11.8 px instead of 25.6). It was caught by hashing frames,
-not by looking at a score: four independently generated cases contained a
-byte-identical frame. Every case now carries a `frame_integrity` block
-(`dup_frames`, `max_identical_run`, `rewound_frames`, `rewound_motion_deg`) and
-`score` prints a warning when a non-frozen model repeats a frame while the commanded
-camera is still moving. The v0.1 Yume numbers that appear in earlier notes are
-withdrawn; the rows above are a clean 19-case re-run (and a separate 15-case OOD
-re-run), both with `rewound_frames = 0` on every case.
+**F10 — Exporter replay bugs can flatter a benchmark — now gated by `frame_integrity` & `worldloop verify`.**
+The original v0.1 Yume rollout suffered a buffer-reuse bug that froze 7 frames at the first chunk boundary and replayed opening frames, *flattering* fidelity and null-motion metrics. That run was withdrawn; every case now computes frame hashes against commanded motion (`rewound_frames`, `rewound_motion_deg`), `score` writes an aggregate `frame_integrity` verdict (`PASS` / `FLAGGED` / `UNVERIFIED`), `report --strict-integrity` disqualifies flagged runs from main rankings, and `worldloop verify` audits submissions before inclusion. All 40 Core+OOD cases per system above verify `PASS` (`rewound_frames = 0`).
 
 ## Calibration
 
-The oracle is the analytic renderer of the same panorama; it is the ceiling every
-metric must be able to reach, and it does: `flow_cos` 0.998, `revisit_ssim` 0.989,
-`permanence` 0.988, `null_motion` 0.023 px, World Score **97.2**. Reaching exactly
-100 is impossible by construction (RAFT noise on identical frames, JPEG rounding),
-which is why the group scores are absolute rather than oracle ratios.
+The analytic `oracle_sim` reaches the ceiling on both splits: **96.9** Core (`Control 96.4`, `Memory 98.7`, `Stability 92.3`, `Causality 100.0`) and **97.2** OOD (`Control 96.5`, `Memory 98.0`, `Stability 94.1`, `Causality 100.0`). Reaching 100.0 exactly is bounded by sub-pixel RAFT noise (`0.023 px` on identical frames) and JPEG encoding.
 
-The OOD split is a *calibration*, not just a second leaderboard: it re-runs all
-systems on four held-out panoramas. The oracle holds — World Score 96.9 against 97.2
-in-distribution — losing a little Memory (permanence 0.967 vs 0.980 floor-relative)
-and Stability (92.3 vs 94.1), the latter because the split has no `drift` episode
-whose near-zero slope would pull the mean down. The static floor, by contrast, moves a
-lot: Control 5.7 in-distribution versus **13.5** OOD. Two reasons, both structural —
-the missing `drift` case removes a legitimate 0.0 from the indoor Control mean, and
-outdoor/night panoramas give RAFT more spurious flow (static's occlusion `flow_cos`
-is 0.171 indoors and 0.269 OOD). The consequence for reading the board: a difference
-in Control below ~10 points between an in-distribution and an OOD number is not
-evidence of anything.
-
-The interactive model transfers without a visible OOD collapse, and the numbers say
-something specific about *why* the OOD board looked better before the floor was
-subtracted. Yume's OOD revisit SSIM is 0.622 versus 0.400 indoors — but its OOD floor
-is **0.572** versus 0.363, so the floor-relative value is 0.103 versus 0.070, and
-Memory goes 5.1 → 6.6 instead of 31.4 → 38.7. The apparent out-of-distribution
-"improvement" was entirely the floor rising: outdoor and night panoramas are smoother
-and lower-texture, so everything is more similar to everything. This is the clearest
-illustration in the whole write-up of why a similarity needs a floor: the same model,
-the same protocols, and an 18-point swing in Memory that reflects the *images*, not
-the memory. A sanity check on the other axis: its OOD Causality (54.7) is higher than
-indoors (26.8) because the single OOD counterfactual group (`hotel_room__cf`) has both
-a larger action separation (0.322 vs 0.212) and a *lower* null drift (0.207 vs 0.540);
-with n=1 group, that is a scene anecdote, not a trend.
+With v0.3's RAFT zero-noise suppression and case-weighted protocol aggregation, the Core-vs-OOD calibration gap on `static` (which previously jumped from Control `5.7` → `13.5` in v0.2!) virtually disappears: `static` Control is now **0.1 Core vs 0.2 OOD** (`World Score 0.0` on both splits).
 
 ## Threats to validity
 
-1. **Sampling settings.** Yume ran at 544×960 / 4 steps for time, not at its best
-   quality; absolute numbers are a lower bound on the model. The *pattern*
-   (direction ✓, gain ✗, persistence ✗, null action ✗) is not a sampling artifact —
-   all four appear in the qualitative frames as well.
-2. **Coverage.** 19 of 25 cases for Yume (4 of 6 scenes, but both counterfactual
-   groups), 12 of 25 for Wan (4 of 6 scenes, one counterfactual group), 15 of 15 OOD
-   for both. This is a protocol demonstration, not a leaderboard; every row states
-   its `n` and its bootstrap spread, and leaving a case out changes the aggregate
-   (see F2's per-scene range).
-3. **The negative control is not the official Wan2.1.** The text encoder is a local
-   fp8→bf16 conversion of a umT5-XXL fine-tune, not the official fp32 encoder (the
-   download would not fit the time budget). DiT and VAE are official. This affects
-   the *quality* of Wan's video, not the fact that it ignores actions (verified: the
-   same seed and prompt produce byte-identical branches for different actions).
-4. **Action gain is not calibrated per model.** The 60°/s command is mapped to each
-   model's native interface without tuning; `flow_mag_ratio` and the integrated yaw
-   exist to expose that mismatch rather than hide it (F1).
-5. **RAFT on generated video** is noisy; pixels with |GT| < 1.5 px are masked, the
-   magnitude ratio uses a median, and direction agreement is magnitude-weighted and
-   computed per segment (a protocol that turns right then left would otherwise cancel
-   itself out).
-6. **The counterfactual scale is a fixed constant.** `0.25` DINOv2 cosine is set from
-   the measured distance between two *different* panoramas in this dataset (0.79 mean,
-   15 scene pairs), so it is "a third of a scene change". It is a calibration, not a
-   physical unit, and one scene pair in this dataset sits as low as 0.61.
-7. **`switch_latency_frames` comes from one protocol only.** The counterfactual
-   branches are the only ones whose action changes mid-episode, so the latency
-   component of Control rests on their n, not on the full case count.
-8. **The memory floor is model-dependent, which is both the point and a limit.** The
-   floor is measured on the model's *own* frames at commanded angles 120°+ from the
-   start, so a model that hallucinates a brand-new room the moment it turns outward
-   gets a high floor and therefore a low normalized score. That is the intended
-   reading — a world whose unseen parts share nothing with its start view cannot be
-   remembered either — but it does conflate "no memory" with "no world consistency".
-   For a model whose imagery never moves with the command (a frozen frame) the floor
-   falls back to the panorama itself, rendered 180° from the start pose; that path
-   credits the trivial memory the frozen baseline really has and leaves its failure on
-   Control.
-9. **Stale-image risk is real but now instrumented.** The v0.1 numbers were not
-   reproducible from their own frames (F10). The defence is `frame_integrity` plus
-   `--force`-free reruns that skip cases with an existing `meta.json`: a partial
-   rerun silently mixes old and new rollouts, so the figures and the report must be
-   regenerated from the same tree that produced the metrics.
+1. **Sampling settings.** `yume_5b` ran at `544×960` / 4 steps for local 16 GB tractability; absolute numbers are a lower bound on the model's full-step quality, though the qualitative failure taxonomy (gain overshoot, revisit amnesia, standstill drift) is structural.
+2. **Single seed & v0.2 locked case set.** All four systems have complete 25/25 Core + 15/15 OOD coverage, but at `seed=42` on the 6+4 scene sets (without `pitch_ud`). Full multi-model, multi-seed runs on `cases_v03` (110 + 24 cases) are planned on cloud GPUs.
+3. **Negative control text encoder.** `wan_t2v` used a local fp8→bf16 umT5-XXL conversion alongside official DiT and VAE weights; this affects visual aesthetics, not action blindness (counterfactual branches are verified byte-identical).
+4. **Action gain calibration.** Commands are mapped at nominal 60°/s without per-model tuning; `worldloop calibrate` now provides a standardized 2 s pre-calibration sweep for keyboard-driven models.
+5. **RAFT determinism & masking.** Torchvision `Raft_Large_Weights.C_T_SKHT_V2` is explicitly pinned (`worldloop/metrics/features.py`) and executed in batches (`batch_size=8`), masking pixels with `|GT| < 1.5 px` and clamping denominator noise via `max(|pred|, 1.0)`.
+6. **3-DoF rotation only (Track-A).** Pure rotation tests spatial memory and control fidelity without requiring depth, but cannot test 3D parallax or physical contact (addressed by planned Phase 2 3DGS Track-B).
 
-## Not evaluated, and why
+## Not yet evaluated locally (and why)
 
-| model | blocker |
+| model | blocker on single 16 GB local GPU |
 |---|---|
-| Matrix-Game 3.5 (5 B) | ≥40 GB locally; its official HF Space refuses anonymous ZeroGPU (min request 278 s vs 120 s/day anonymous quota) — adapter written and geometry-validated offline, needs an HF PRO token |
-| Matrix-Game 3.0 (5 B) | 24 GB + FlashAttention-3, A100/H100 only per the authors |
-| Matrix-Game 4.0 | 16 GB preset exists but Linux + CUDA 13.2 only; different paradigm (engine-fed low-poly stream) |
+| Matrix-Game 3.5 (5 B) | ≥40 GB locally; official HF Space refuses anonymous ZeroGPU (min request 278 s vs 120 s/day quota) — adapter (`matrix_game_space`) written & geometry-verified offline |
+| Matrix-Game 3.0 (5 B) | 24 GB + FlashAttention-3, A100/H100 only |
+| Matrix-Game 4.0 | Linux + CUDA 13.2 only; different paradigm (engine-fed low-poly stream) |
 | HY-WorldPlay (8 B) | 28 GB at `sp=8`, 72 GB at `sp=1` |
-| LingBot-World (A14B) | 8-GPU FSDP launch scripts only |
-| ABot-World-0 (5 B) | 19 GB measured on RTX 5090 + heavy kernel build chain |
-| Cosmos 3 Nano (16 B) | positioned for RTX Pro 6000 / H100 |
+| LingBot-World (A14B) | 8-GPU FSDP launch scripts |
+| ABot-World-0 (5 B) | 19 GB measured on RTX 5090 + custom kernel build |
+| Cosmos 3 Nano (16 B) | RTX Pro 6000 / H100 |
 | Genie 3 | closed weights |
 
 ## Reproduce
 
 ```bash
-python scripts/fetch_panos.py --out data/panos --n 10
+python scripts/fetch_panos.py --out data/panos --n 24
 python -m worldloop.cli gen-cases --n-panos 6 --out cases
-python -m worldloop.cli run   --model oracle --out results/oracle_sim
-python -m worldloop.cli run   --model oracle --cases cases_ood/cases.json --out results/oracle_sim_ood
-python -m worldloop.cli run   --model static --out results/static
-python -m worldloop.cli run   --model static --cases cases_ood/cases.json --out results/static_ood
-python -m worldloop.cli run   --model wan  --panos abandoned_bakery,empty_warehouse_01,studio_small_03 \
-    --steps 6 --out results/wan_t2v
-python -m worldloop.cli run   --model wan  --cases-filter abandoned_bakery__cf --steps 6 --out results/wan_t2v
-python -m worldloop.cli run   --model yume --panos abandoned_bakery,empty_warehouse_01,studio_small_03,brown_photostudio_02 \
-    --steps 4 --resolution 544x960 --model-python .venv_yume/Scripts/python.exe --out results/yume_5b
-python -m worldloop.cli run   --model yume --cases-filter __cf \
-    --steps 4 --resolution 544x960 --model-python .venv_yume/Scripts/python.exe --out results/yume_5b
-python -m worldloop.cli run   --model yume --cases cases_ood/cases.json \
-    --steps 4 --resolution 544x960 --model-python .venv_yume/Scripts/python.exe --out results/yume_5b_ood
-python -m worldloop.cli score --results results/oracle_sim --cases cases/cases.json
-python -m worldloop.cli score --results results/yume_5b   --cases cases/cases.json
-python -m worldloop.cli report --results results/oracle_sim results/static results/wan_t2v results/yume_5b \
-    results/oracle_sim_ood results/static_ood results/yume_5b_ood --out docs/RESULTS_leaderboard.md
-python scripts/make_figures.py results/oracle_sim results/static results/wan_t2v results/yume_5b results/yume_5b_ood
-```
+python -m worldloop.cli gen-cases --preset v0.3             # 110-case v0.3 Core
+python -m worldloop.cli gen-cases --preset v0.3-ood         # 24-case v0.3 OOD
 
-Notes on the commands, all learned the hard way:
-`run` skips a case whose `meta.json` already exists, so a re-run needs `--force` or a
-clean output directory — and a partial re-run mixes rollouts from two exporters (F10).
-`run --model yume` must be preceded by killing stray `yume_cli.py --serve` processes:
-two 5 B servers do not fit in 16 GB and the failure surfaces as a CUDA access
-violation, not as an out-of-memory error. The adapter now refuses to start below
-14 GB of free VRAM and names the stray PIDs; `WORLDLOOP_MIN_FREE_VRAM_GB=0` disables
-that check. `score` needs the GPU (DINOv2, RAFT, LPIPS) and must not run while a
-generation job owns the card. `score` re-reads frames, so it is also the step that
-would expose a stale `metrics.json`. The OOD run takes ~2.3 h at these settings; the
-in-distribution one ~3.3 h.
+# Run & score (add --shard k/N for multi-GPU sharding or --mini for 20-case smoke test)
+python -m worldloop.cli run   --model oracle --cases cases/cases.json --out results/oracle_sim
+python -m worldloop.cli run   --model static --cases cases/cases.json --out results/static
+python -m worldloop.cli run   --model wan    --cases cases/cases.json --steps 6 --out results/wan_t2v
+python -m worldloop.cli run   --model yume   --cases cases/cases.json --steps 4 --resolution 544x960 \
+    --model-python .venv_yume/Scripts/python.exe --out results/yume_5b
+
+python -m worldloop.cli score --results results/yume_5b --cases cases/cases.json
+python -m worldloop.cli verify results/yume_5b --cases cases/cases.json --require-meta
+
+# Leaderboard Markdown + strict JSON
+python -m worldloop.cli report \
+    --results results/oracle_sim results/static results/wan_t2v results/yume_5b \
+              results/oracle_sim_ood results/static_ood results/yume_5b_ood results/wan_t2v_ood \
+    --strict-integrity --out docs/RESULTS_leaderboard.md --json-out results/leaderboard_v03.json
+
+# Interactive offline HTML diagnostic reports + side-by-side comparison GIFs/MP4s
+python -m worldloop.cli viz showcase \
+    --results Oracle=results/oracle_sim Static=results/static Yume-5B=results/yume_5b Wan2.1-T2V=results/wan_t2v \
+    --cases cases/cases.json --out-dir results/viz --report-name diagnostic_report_core.html
+python -m worldloop.cli viz report \
+    --results Oracle-OOD=results/oracle_sim_ood Static-OOD=results/static_ood Yume-5B-OOD=results/yume_5b_ood Wan2.1-T2V-OOD=results/wan_t2v_ood \
+    --cases cases_ood/cases.json --out results/viz/diagnostic_report_ood.html
+```

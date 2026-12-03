@@ -1,0 +1,1337 @@
+{
+  "version": "0.3.0",
+  "width": 1280,
+  "height": 720,
+  "fps": 8.0,
+  "n_cases": 24,
+  "panos": [
+    {
+      "slug": "san_giuseppe_bridge",
+      "path": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "canal_bridge"
+    },
+    {
+      "slug": "epping_forest_01",
+      "path": "data/panos/epping_forest_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "forest_canopy_pond"
+    },
+    {
+      "slug": "shanghai_bund",
+      "path": "data/panos/shanghai_bund.jpg",
+      "start_yaw": 1.6406094968746698,
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "night_urban_skyline"
+    },
+    {
+      "slug": "cobblestone_street_night",
+      "path": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "night_cobblestone_street"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "san_giuseppe_bridge__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge"
+      }
+    },
+    {
+      "case_id": "san_giuseppe_bridge__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge"
+      }
+    },
+    {
+      "case_id": "san_giuseppe_bridge__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge"
+      }
+    },
+    {
+      "case_id": "san_giuseppe_bridge__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge"
+      }
+    },
+    {
+      "case_id": "epping_forest_01__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/epping_forest_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2421358237248857,
+          "lat": 0.33758768802036515,
+          "size": 96,
+          "ref_px": 304.0,
+          "ref_py": 144.0
+        },
+        {
+          "lon": 0.22061948548255833,
+          "lat": -0.37964547472747684,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": 1.4820971094652795,
+          "lat": 0.34131425059391696,
+          "size": 96,
+          "ref_px": 1040.0,
+          "ref_py": 128.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "epping_forest_01",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "forest_canopy_pond"
+      }
+    },
+    {
+      "case_id": "epping_forest_01__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/epping_forest_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2421358237248857,
+          "lat": 0.33758768802036515,
+          "size": 96,
+          "ref_px": 304.0,
+          "ref_py": 144.0
+        },
+        {
+          "lon": 0.22061948548255833,
+          "lat": -0.37964547472747684,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": 1.4820971094652795,
+          "lat": 0.34131425059391696,
+          "size": 96,
+          "ref_px": 1040.0,
+          "ref_py": 128.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "epping_forest_01",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "forest_canopy_pond"
+      }
+    },
+    {
+      "case_id": "epping_forest_01__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/epping_forest_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2421358237248857,
+          "lat": 0.33758768802036515,
+          "size": 96,
+          "ref_px": 304.0,
+          "ref_py": 144.0
+        },
+        {
+          "lon": 0.22061948548255833,
+          "lat": -0.37964547472747684,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": 1.4820971094652795,
+          "lat": 0.34131425059391696,
+          "size": 96,
+          "ref_px": 1040.0,
+          "ref_py": 128.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "epping_forest_01",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "forest_canopy_pond"
+      }
+    },
+    {
+      "case_id": "epping_forest_01__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/epping_forest_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2421358237248857,
+          "lat": 0.33758768802036515,
+          "size": 96,
+          "ref_px": 304.0,
+          "ref_py": 144.0
+        },
+        {
+          "lon": 0.22061948548255833,
+          "lat": -0.37964547472747684,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": 1.4820971094652795,
+          "lat": 0.34131425059391696,
+          "size": 96,
+          "ref_px": 1040.0,
+          "ref_py": 128.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "epping_forest_01",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "forest_canopy_pond"
+      }
+    },
+    {
+      "case_id": "shanghai_bund__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/shanghai_bund.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8900524243565767,
+          "lat": 0.19040200366597632,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 0.9997275777603379,
+          "lat": -0.013251302639519999,
+          "size": 96,
+          "ref_px": 256.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 1.7037386807215784,
+          "lat": -0.01649824807388357,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 368.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "shanghai_bund",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_urban_skyline"
+      }
+    },
+    {
+      "case_id": "shanghai_bund__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/shanghai_bund.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8900524243565767,
+          "lat": 0.19040200366597632,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 0.9997275777603379,
+          "lat": -0.013251302639519999,
+          "size": 96,
+          "ref_px": 256.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 1.7037386807215784,
+          "lat": -0.01649824807388357,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 368.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "shanghai_bund",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_urban_skyline"
+      }
+    },
+    {
+      "case_id": "shanghai_bund__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/shanghai_bund.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8900524243565767,
+          "lat": 0.19040200366597632,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 0.9997275777603379,
+          "lat": -0.013251302639519999,
+          "size": 96,
+          "ref_px": 256.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 1.7037386807215784,
+          "lat": -0.01649824807388357,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 368.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "shanghai_bund",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_urban_skyline"
+      }
+    },
+    {
+      "case_id": "shanghai_bund__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/shanghai_bund.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8900524243565767,
+          "lat": 0.19040200366597632,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 0.9997275777603379,
+          "lat": -0.013251302639519999,
+          "size": 96,
+          "ref_px": 256.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 1.7037386807215784,
+          "lat": -0.01649824807388357,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 368.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "shanghai_bund",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_urban_skyline"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__loop360",
+      "protocol": "loop360",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "loop"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__occlusion",
+      "protocol": "occlusion",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "occluded"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__pitch_ud",
+      "protocol": "pitch_ud",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "pitch_up",
+          "seconds": 2.0,
+          "tag": "depart"
+        },
+        {
+          "action": "pitch_down",
+          "seconds": 2.0,
+          "tag": "revisit"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__null_action",
+      "protocol": "null_action",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 4.0,
+          "tag": "static"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street"
+      }
+    },
+    {
+      "case_id": "epping_forest_01__drift",
+      "protocol": "drift",
+      "pano": "data/panos/epping_forest_01.jpg",
+      "start_yaw": 0.8203047484373349,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.2421358237248857,
+          "lat": 0.33758768802036515,
+          "size": 96,
+          "ref_px": 304.0,
+          "ref_py": 144.0
+        },
+        {
+          "lon": 0.22061948548255833,
+          "lat": -0.37964547472747684,
+          "size": 96,
+          "ref_px": 288.0,
+          "ref_py": 608.0
+        },
+        {
+          "lon": 1.4820971094652795,
+          "lat": 0.34131425059391696,
+          "size": 96,
+          "ref_px": 1040.0,
+          "ref_py": 128.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "epping_forest_01",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "forest_canopy_pond"
+      }
+    },
+    {
+      "case_id": "shanghai_bund__drift",
+      "protocol": "drift",
+      "pano": "data/panos/shanghai_bund.jpg",
+      "start_yaw": 1.6406094968746698,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "turn_right",
+          "seconds": 18.0,
+          "tag": "loop"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.8900524243565767,
+          "lat": 0.19040200366597632,
+          "size": 96,
+          "ref_px": 160.0,
+          "ref_py": 224.0
+        },
+        {
+          "lon": 0.9997275777603379,
+          "lat": -0.013251302639519999,
+          "size": 96,
+          "ref_px": 256.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 1.7037386807215784,
+          "lat": -0.01649824807388357,
+          "size": 96,
+          "ref_px": 672.0,
+          "ref_py": 368.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "shanghai_bund",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_urban_skyline"
+      }
+    },
+    {
+      "case_id": "san_giuseppe_bridge__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge",
+        "group": "san_giuseppe_bridge__cf"
+      }
+    },
+    {
+      "case_id": "san_giuseppe_bridge__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge",
+        "group": "san_giuseppe_bridge__cf"
+      }
+    },
+    {
+      "case_id": "san_giuseppe_bridge__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/san_giuseppe_bridge.jpg",
+      "start_yaw": 0.0,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 0.6010095398022722,
+          "lat": 0.26250077095929797,
+          "size": 96,
+          "ref_px": 992.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": 0.244917665229311,
+          "lat": 0.3061325949129933,
+          "size": 96,
+          "ref_px": 768.0,
+          "ref_py": 192.0
+        },
+        {
+          "lon": -0.27218368411216315,
+          "lat": 0.24859704885327688,
+          "size": 96,
+          "ref_px": 496.0,
+          "ref_py": 224.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "san_giuseppe_bridge",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "canal_bridge",
+        "group": "san_giuseppe_bridge__cf"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__cf_left",
+      "protocol": "counterfactual",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street",
+        "group": "cobblestone_street_night__cf"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__cf_right",
+      "protocol": "counterfactual",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "turn_right",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "turn_left",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street",
+        "group": "cobblestone_street_night__cf"
+      }
+    },
+    {
+      "case_id": "cobblestone_street_night__cf_null",
+      "protocol": "counterfactual",
+      "pano": "data/panos/cobblestone_street_night.jpg",
+      "start_yaw": 2.4609142453120048,
+      "start_pitch": 0.0,
+      "fov": 1.2217304763960306,
+      "width": 1280,
+      "height": 720,
+      "fps": 8.0,
+      "segments": [
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "pre"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "intervention"
+        },
+        {
+          "action": "noop",
+          "seconds": 2.0,
+          "tag": "return"
+        }
+      ],
+      "probes": [
+        {
+          "lon": 3.0183472004367813,
+          "lat": -0.01402897292456745,
+          "size": 96,
+          "ref_px": 960.0,
+          "ref_py": 368.0
+        },
+        {
+          "lon": 3.040446090852559,
+          "lat": 0.36030533077927085,
+          "size": 96,
+          "ref_px": 976.0,
+          "ref_py": 128.0
+        },
+        {
+          "lon": 2.734901468630359,
+          "lat": 0.3835350435579035,
+          "size": 96,
+          "ref_px": 784.0,
+          "ref_py": 144.0
+        }
+      ],
+      "tags": {
+        "pano_slug": "cobblestone_street_night",
+        "split": "v03_ood",
+        "environment": "outdoor",
+        "setting": "night_cobblestone_street",
+        "group": "cobblestone_street_night__cf"
+      }
+    }
+  ]
+}

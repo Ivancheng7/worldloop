@@ -7,22 +7,22 @@
   "panos": [
     {
       "slug": "hotel_room",
-      "path": "data\\panos\\hotel_room.jpg",
+      "path": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0
     },
     {
       "slug": "lebombo",
-      "path": "data\\panos\\lebombo.jpg",
+      "path": "data/panos/lebombo.jpg",
       "start_yaw": 0.8203047484373349
     },
     {
       "slug": "venice_sunset",
-      "path": "data\\panos\\venice_sunset.jpg",
+      "path": "data/panos/venice_sunset.jpg",
       "start_yaw": 1.6406094968746698
     },
     {
       "slug": "modern_buildings",
-      "path": "data\\panos\\modern_buildings.jpg",
+      "path": "data/panos/modern_buildings.jpg",
       "start_yaw": 2.4609142453120048
     }
   ],
@@ -30,7 +30,7 @@
     {
       "case_id": "hotel_room__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\hotel_room.jpg",
+      "pano": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -84,7 +84,7 @@
     {
       "case_id": "hotel_room__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\hotel_room.jpg",
+      "pano": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -138,7 +138,7 @@
     {
       "case_id": "hotel_room__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\hotel_room.jpg",
+      "pano": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -182,7 +182,7 @@
     {
       "case_id": "lebombo__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\lebombo.jpg",
+      "pano": "data/panos/lebombo.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -236,7 +236,7 @@
     {
       "case_id": "lebombo__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\lebombo.jpg",
+      "pano": "data/panos/lebombo.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -290,7 +290,7 @@
     {
       "case_id": "lebombo__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\lebombo.jpg",
+      "pano": "data/panos/lebombo.jpg",
       "start_yaw": 0.8203047484373349,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -334,7 +334,7 @@
     {
       "case_id": "venice_sunset__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\venice_sunset.jpg",
+      "pano": "data/panos/venice_sunset.jpg",
       "start_yaw": 1.6406094968746698,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -388,7 +388,7 @@
     {
       "case_id": "venice_sunset__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\venice_sunset.jpg",
+      "pano": "data/panos/venice_sunset.jpg",
       "start_yaw": 1.6406094968746698,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -442,7 +442,7 @@
     {
       "case_id": "venice_sunset__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\venice_sunset.jpg",
+      "pano": "data/panos/venice_sunset.jpg",
       "start_yaw": 1.6406094968746698,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -486,7 +486,7 @@
     {
       "case_id": "modern_buildings__loop360",
       "protocol": "loop360",
-      "pano": "data\\panos\\modern_buildings.jpg",
+      "pano": "data/panos/modern_buildings.jpg",
       "start_yaw": 2.4609142453120048,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -540,7 +540,7 @@
     {
       "case_id": "modern_buildings__occlusion",
       "protocol": "occlusion",
-      "pano": "data\\panos\\modern_buildings.jpg",
+      "pano": "data/panos/modern_buildings.jpg",
       "start_yaw": 2.4609142453120048,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -594,7 +594,7 @@
     {
       "case_id": "modern_buildings__null_action",
       "protocol": "null_action",
-      "pano": "data\\panos\\modern_buildings.jpg",
+      "pano": "data/panos/modern_buildings.jpg",
       "start_yaw": 2.4609142453120048,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -638,7 +638,7 @@
     {
       "case_id": "hotel_room__cf_left",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\hotel_room.jpg",
+      "pano": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -693,7 +693,7 @@
     {
       "case_id": "hotel_room__cf_right",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\hotel_room.jpg",
+      "pano": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,
@@ -748,7 +748,7 @@
     {
       "case_id": "hotel_room__cf_null",
       "protocol": "counterfactual",
-      "pano": "data\\panos\\hotel_room.jpg",
+      "pano": "data/panos/hotel_room.jpg",
       "start_yaw": 0.0,
       "start_pitch": 0.0,
       "fov": 1.2217304763960306,

@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import pathlib
 import sys
+import tempfile
 import unittest
 
 import cv2
@@ -12,6 +13,16 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from worldloop.pano import PanoCamera, load_pano, render, rotation_flow, rotation_flow_forward, project_dir, pixel_to_lonlat  # noqa: E402
+
+
+def _make_fallback_pano(width: int = 1024, height: int = 512) -> np.ndarray:
+    u = np.linspace(-math.pi, math.pi, width, endpoint=False, dtype=np.float32)
+    v = np.linspace(math.pi / 2, -math.pi / 2, height, endpoint=False, dtype=np.float32)
+    uu, vv = np.meshgrid(u, v)
+    b = 127.5 + 90.0 * np.sin(3.0 * uu) * np.cos(2.0 * vv) + 30.0 * np.cos(11.0 * uu)
+    g = 127.5 + 90.0 * np.cos(5.0 * uu + 0.7) * np.cos(3.0 * vv) + 30.0 * np.sin(7.0 * vv)
+    r = 127.5 + 90.0 * np.sin(2.0 * uu - 1.1) * np.sin(4.0 * vv) + 30.0 * np.sin(13.0 * uu * vv)
+    return np.clip(np.stack([b, g, r], axis=-1), 0, 255).astype(np.uint8)
 
 
 def check_warp_identity(pano_path: str) -> float:
@@ -65,12 +76,21 @@ def check_pole_unproject() -> None:
 class TestPano(unittest.TestCase):
     def test_pano_geometry(self) -> None:
         panos = sorted(pathlib.Path("data/panos").glob("*.jpg"))
-        self.assertTrue(panos, "run scripts/fetch_panos.py first")
-        p = str(panos[0])
-        self.assertLess(check_warp_identity(p), 8.0)
-        self.assertLess(check_inverse_projection(p), 0.5)
-        self.assertLess(check_direction(p), -10.0)
-        check_pole_unproject()
+        if panos:
+            p = str(panos[0])
+            self.assertLess(check_warp_identity(p), 8.0)
+            self.assertLess(check_inverse_projection(p), 0.5)
+            self.assertLess(check_direction(p), -10.0)
+            check_pole_unproject()
+        else:
+            # CI / fresh checkout without downloaded CC0 panoramas: verify geometry on a synthetic panorama
+            with tempfile.TemporaryDirectory(prefix="wl_pano_test_") as tmp:
+                p = str(pathlib.Path(tmp) / "synth.png")
+                cv2.imwrite(p, _make_fallback_pano())
+                self.assertLess(check_warp_identity(p), 8.0)
+                self.assertLess(check_inverse_projection(p), 0.5)
+                self.assertLess(check_direction(p), -10.0)
+                check_pole_unproject()
 
 
 def main() -> None:

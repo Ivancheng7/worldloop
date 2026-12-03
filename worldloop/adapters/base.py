@@ -56,6 +56,16 @@ class ClosedLoopModel(abc.ABC):
     def close(self) -> None:  # pragma: no cover - optional
         pass
 
+    def meta(self) -> dict:
+        """Adapter provenance and chunking metadata persisted into ``meta.json``."""
+        return {
+            "adapter_class": type(self).__name__,
+            "name": self.name,
+            "native_fps": float(self.native_fps),
+            "min_chunk_seconds": float(self.min_chunk_seconds),
+            "intentional_freeze": bool(self.intentional_freeze),
+        }
+
     # -- helpers ---------------------------------------------------------
     def _time(self):
         return time.perf_counter()
@@ -77,11 +87,21 @@ class ClosedLoopModel(abc.ABC):
         lat = np.array([r.latency_s for r in self.records], dtype=np.float64)
         dur = np.array([r.seconds for r in self.records], dtype=np.float64)
         vram = [r.peak_vram_gb for r in self.records if r.peak_vram_gb is not None]
+        total_lat = float(lat.sum())
+        total_dur = float(dur.sum())
+        per_step_s_per_vid = lat / np.maximum(dur, 1e-6)
+        s_per_vid = float(total_lat / total_dur) if total_dur > 0.0 else None
+        rtf = float(total_dur / max(total_lat, 1e-6)) if total_dur > 0.0 else 0.0
         return {
             "n_steps": len(self.records),
+            "total_latency_s": total_lat,
+            "total_video_s": total_dur,
+            "chunk_duration_s_mean": float(dur.mean()),
             "latency_s_mean": float(lat.mean()),
             "latency_s_p50": float(np.percentile(lat, 50)),
             "latency_s_p95": float(np.percentile(lat, 95)),
-            "realtime_factor": float((dur / np.maximum(lat, 1e-6)).mean()),
+            "s_per_video_s": s_per_vid,
+            "s_per_video_s_p95": float(np.percentile(per_step_s_per_vid, 95)),
+            "realtime_factor": rtf,
             "peak_vram_gb": float(max(vram)) if vram else None,
         }

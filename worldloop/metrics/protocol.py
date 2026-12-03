@@ -18,7 +18,26 @@ import numpy as np
 
 from .. import actions as A
 from ..pano import PanoCamera, load_pano, project_dir, render, rotation_flow_forward
-from .features import cosine, dino_embed, lpips_dist, raft_flow, ssim, patch
+from .features import cosine, dino_embed, lpips_dist, patch, raft_flow, raft_flow_batch, ssim
+
+_ORIG_RAFT_FLOW = raft_flow
+
+# Anti-cheat exporter integrity thresholds (shared by score, report, verify)
+INTEGRITY_MIN_REWOUND_FRAMES = 3
+INTEGRITY_MIN_REWOUND_RATIO = 0.05
+
+
+def _compute_flow_pairs(
+    pairs: list[tuple[np.ndarray, np.ndarray]],
+    device: str = "cuda",
+    batch_size: int = 8,
+) -> list[np.ndarray]:
+    """Run batched RAFT when unpatched; honor monkeypatched/mocked ``raft_flow`` in tests."""
+    if not pairs:
+        return []
+    if raft_flow is _ORIG_RAFT_FLOW:
+        return raft_flow_batch(pairs, device=device, batch_size=batch_size)
+    return [raft_flow(a, b, device=device) for a, b in pairs]
 
 
 @functools.lru_cache(maxsize=8)
@@ -53,6 +72,22 @@ def load_frames(case_dir: str | Path) -> list[np.ndarray]:
     return [im for im in imgs if im is not None]
 
 
+def _is_finite_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
+
+
+def _gain_score_from_rho(bar_rho: float) -> float:
+    """Multiplicatively symmetric gain fidelity score in [0, 1].
+
+    ``rho`` is the signed least-squares projection ``<p, g> / |g|^2``.
+    0.5x and 2.0x motion both score 0.50; exact 1.0x scores 1.0; static (0x) and
+    reversed motion (<= 0x) score 0.0.
+    """
+    if not math.isfinite(bar_rho) or bar_rho <= 0.0:
+        return 0.0
+    return float(min(bar_rho, 1.0 / bar_rho))
+
+
 def frame_integrity(frames: list[np.ndarray], cams: list | None = None) -> dict:
     """Detect frames the exporter duplicated or rewound instead of generating.
 
@@ -74,6 +109,7 @@ def frame_integrity(frames: list[np.ndarray], cams: list | None = None) -> dict:
         "rewound_frames": 0,
         "rewound_frame_ratio": 0.0,
         "rewound_motion_deg": 0.0,
+        "rewound_motion_ratio": 0.0,
     }
     if not frames:
         return empty
@@ -126,6 +162,110 @@ def frame_integrity(frames: list[np.ndarray], cams: list | None = None) -> dict:
         "rewound_frames": rewound,
         "rewound_frame_ratio": rewound / len(digests),
         "rewound_motion_deg": lost,
+        "rewound_motion_ratio": float(lost / total) if total > 0.0 else 0.0,
+    }
+
+
+def summarize_frame_integrity(
+    case_scores: list[dict],
+    meta_by_id: dict[str, dict] | None = None,
+) -> dict:
+    """Aggregate per-case ``frame_integrity`` signals into a run-level audit record.
+
+    Status values:
+    - ``"PASS"``: integrity fields were checked on >= 1 case and 0 non-frozen cases tripped
+      the rewound-frame thresholds.
+    - ``"FLAGGED"``: at least one non-frozen case repeated frames while the commanded camera
+      was moving (``rewound_frames >= 3`` and ``rewound_frame_ratio >= 0.05``).
+    - ``"UNVERIFIED"``: no ``per_case`` rows carried ``frame_integrity`` fields (legacy JSON).
+    """
+    rows = [r for r in (case_scores or []) if isinstance(r, dict)]
+    n_checked = 0
+    n_frozen = 0
+    flagged_cases: list[str] = []
+    flagged_details: list[dict] = []
+    max_dup_ratio = 0.0
+    max_rewound_ratio = 0.0
+    max_motion_ratio = 0.0
+    max_identical_run = 0
+
+    for s in rows:
+        has_sig = any(
+            k in s and s.get(k) is not None
+            for k in ("rewound_frames", "rewound_frame_ratio", "dup_ratio", "dup_frames")
+        )
+        if not has_sig:
+            continue
+        n_checked += 1
+        cid = str(s.get("case_id") or f"case_{n_checked}")
+        meta = (meta_by_id or {}).get(cid) or {}
+        frozen = bool(meta.get("intentional_freeze") or s.get("intentional_freeze"))
+        if frozen:
+            n_frozen += 1
+            continue
+
+        dup_ratio = float(s.get("dup_ratio") or 0.0)
+        rw_frames = int(s.get("rewound_frames") or 0)
+        rw_ratio = float(s.get("rewound_frame_ratio") or 0.0)
+        rw_deg = float(s.get("rewound_motion_deg") or 0.0)
+        rw_mratio = float(s.get("rewound_motion_ratio") or 0.0)
+        id_run = int(s.get("max_identical_run") or 0)
+
+        if dup_ratio > max_dup_ratio:
+            max_dup_ratio = dup_ratio
+        if rw_ratio > max_rewound_ratio:
+            max_rewound_ratio = rw_ratio
+        if rw_mratio > max_motion_ratio:
+            max_motion_ratio = rw_mratio
+        if id_run > max_identical_run:
+            max_identical_run = id_run
+
+        if rw_frames >= INTEGRITY_MIN_REWOUND_FRAMES and rw_ratio >= INTEGRITY_MIN_REWOUND_RATIO:
+            flagged_cases.append(cid)
+            flagged_details.append(
+                {
+                    "case_id": cid,
+                    "rewound_frames": rw_frames,
+                    "rewound_frame_ratio": rw_ratio,
+                    "rewound_motion_deg": rw_deg,
+                    "rewound_motion_ratio": rw_mratio,
+                    "max_identical_run": id_run,
+                }
+            )
+
+    if n_checked == 0:
+        return {
+            "status": "UNVERIFIED",
+            "checked": False,
+            "passed": None,
+            "n_cases": len(rows),
+            "n_checked": 0,
+            "n_intentional_freeze": 0,
+            "n_flagged": 0,
+            "flag_rate": 0.0,
+            "flagged_cases": [],
+            "flagged_details": [],
+            "max_dup_ratio": None,
+            "max_rewound_frame_ratio": None,
+            "max_rewound_motion_ratio": None,
+            "max_identical_run": None,
+        }
+
+    return {
+        "status": "FLAGGED" if flagged_cases else "PASS",
+        "checked": True,
+        "passed": len(flagged_cases) == 0,
+        "n_cases": len(rows),
+        "n_checked": n_checked,
+        "n_intentional_freeze": n_frozen,
+        "n_flagged": len(flagged_cases),
+        "flag_rate": float(len(flagged_cases) / n_checked),
+        "flagged_cases": flagged_cases,
+        "flagged_details": flagged_details,
+        "max_dup_ratio": float(max_dup_ratio),
+        "max_rewound_frame_ratio": float(max_rewound_ratio),
+        "max_rewound_motion_ratio": float(max_motion_ratio),
+        "max_identical_run": int(max_identical_run),
     }
 
 
@@ -151,9 +291,10 @@ def _flow_scores(frames: list[np.ndarray], cams: list[PanoCamera], seg_ids: list
     """
     rows = []
     fx = fy = (cams[0].height / 2.0) / math.tan(cams[0].fov / 2.0) if cams else 1.0
-    for i in range(0, len(frames) - 1, stride):
+    indices = list(range(0, len(frames) - 1, stride))
+    preds = _compute_flow_pairs([(frames[i], frames[i + 1]) for i in indices], device=device)
+    for i, pred in zip(indices, preds):
         gt = rotation_flow_forward(cams[i], cams[i + 1])
-        pred = raft_flow(frames[i], frames[i + 1], device=device)
         dx = float(np.mean(pred[..., 0]))
         dy = float(np.mean(pred[..., 1]))
         dyaw, dpitch = _flow_step_angles(pred, fx, fy)
@@ -162,6 +303,7 @@ def _flow_scores(frames: list[np.ndarray], cams: list[PanoCamera], seg_ids: list
         valid &= gmag > 1.5
         r = None
         ratio = None
+        rho = None
         if valid.sum() >= 200:
             p = pred[valid]
             g = gt[valid]
@@ -169,12 +311,20 @@ def _flow_scores(frames: list[np.ndarray], cams: list[PanoCamera], seg_ids: list
             gn = np.linalg.norm(g, axis=-1)
             # magnitude-weighted mean cosine: gain-invariant (a model moving at half the
             # commanded speed still gets 1.0 if the direction is right), sign-aware
-            # (backwards -> -1) and unbiased under noise (random flow -> 0)
-            den = float(np.sum(pn * gn))
+            # (backwards -> -1) and unbiased under noise (random flow -> 0).
+            # Floor pn at 1.0 px (matching axis_purity's moving threshold) so RAFT's
+            # ~0.03 px sub-pixel zero-point residual on frozen frames cannot normalize
+            # into a spurious directional cosine (e.g. +0.4 on pitch_ud), while real
+            # camera motion (>= 1 px/frame) remains completely gain-invariant.
+            den = float(np.sum(np.maximum(pn, 1.0) * gn))
             if den > 1e-6:
                 r = float(np.sum(np.sum(p * g, axis=-1)) / den)
             if pn.size:
                 ratio = float(np.median(pn / (gn + 1e-9)))
+            # signed least-squares gain projection onto analytic GT flow:
+            # +1 = exact commanded speed/direction, 0 = static/isotropic noise, -1 = reversed
+            g_sq = float(np.sum(g * g))
+            rho = float(np.sum(p * g) / (g_sq + 1e-9))
         seg_idx = seg_ids[i + 1] if i + 1 < len(seg_ids) else (seg_ids[i] if i < len(seg_ids) else -1)
         rows.append(
             {
@@ -182,6 +332,7 @@ def _flow_scores(frames: list[np.ndarray], cams: list[PanoCamera], seg_ids: list
                 "seg": seg_idx,
                 "r": r,
                 "ratio": ratio,
+                "rho": rho,
                 "dx": dx,
                 "dy": dy,
                 "dyaw": dyaw,
@@ -201,12 +352,208 @@ def _segment_bounds(tl: A.PoseTimeline) -> list[tuple[int, int]]:
     return bounds
 
 
+def _map_raw_boundaries(case: dict, n: int, raw_starts: list[int], total_raw: int, native_fps: float) -> list[int]:
+    """Map native adapter frame indices onto resampled case frame indices via runner.py's grid."""
+    if not raw_starts or n < 5:
+        return []
+    case_fps = float(case["fps"])
+    segs = list(case.get("segments") or [])
+    case_to_raw: list[int] = []
+    cursor = 0
+    for seg_idx, seg in enumerate(segs):
+        sec = float(seg["seconds"])
+        target_n = max(1, int(round(sec * case_fps)))
+        if len(segs) == 1 and total_raw > 0:
+            got_len = int(total_raw)
+        else:
+            raw_n = max(1, int(round(sec * native_fps)))
+            if seg_idx == len(segs) - 1 and total_raw > 0:
+                got_len = max(0, total_raw - cursor)
+            else:
+                got_len = min(raw_n, max(0, total_raw - cursor)) if total_raw > 0 else raw_n
+        if got_len <= 0:
+            break
+        if got_len == 1:
+            local_idx = [0] * target_n
+        else:
+            idx = np.linspace(0, got_len - 1, target_n)
+            local_idx = np.clip(np.round(idx).astype(int), 0, got_len - 1).tolist()
+        case_to_raw.extend(cursor + j for j in local_idx)
+        cursor += got_len
+
+    out: set[int] = set()
+    limit = min(n, len(case_to_raw))
+    if limit >= 5:
+        for rb in raw_starts:
+            for k in range(limit):
+                if case_to_raw[k] >= rb:
+                    if 2 <= k <= n - 3:
+                        out.add(k)
+                    break
+    elif total_raw > 0:
+        for rb in raw_starts:
+            k = int(round(rb * n / total_raw))
+            if 2 <= k <= n - 3:
+                out.add(k)
+    return sorted(out)
+
+
+def _chunk_boundary_indices(case: dict, tl: A.PoseTimeline, n: int, meta: dict | None = None) -> list[int]:
+    """Return sorted unique chunk-boundary frame indices ``b`` in ``[2, n - 3]``."""
+    if n < 5:
+        return []
+    adapter = (meta or {}).get("adapter") if isinstance(meta, dict) else None
+    if isinstance(adapter, dict):
+        # 1. Yume native chunks
+        ep = adapter.get("episode")
+        if isinstance(ep, dict):
+            am = ep.get("action_mapping")
+            gen = ep.get("generation")
+            chunks = am.get("chunks") if isinstance(am, dict) else None
+            frames_gen = gen.get("frames_generated") if isinstance(gen, dict) else None
+            if isinstance(chunks, list) and len(chunks) >= 2 and isinstance(frames_gen, (int, float)) and frames_gen > 0:
+                raw_starts: list[int] = []
+                acc = 0
+                for idx_c, ch in enumerate(chunks):
+                    if not isinstance(ch, dict):
+                        continue
+                    fs = ch.get("frame_start")
+                    if idx_c >= 1:
+                        raw_starts.append(int(fs) if isinstance(fs, (int, float)) else acc)
+                    acc = (int(fs) if isinstance(fs, (int, float)) else acc) + int(ch.get("frames") or 0)
+                native_fps = float(gen.get("fps") or 16.0)
+                return _map_raw_boundaries(case, n, raw_starts, int(frames_gen), native_fps)
+
+        # 2. Matrix-Game blocks
+        plan = adapter.get("plan")
+        if isinstance(plan, dict) and plan:
+            fpb = plan.get("frames_per_block") or adapter.get("frames_per_block")
+            if isinstance(fpb, (int, float)) and int(fpb) > 0:
+                fpb_i = int(fpb)
+                frame_drop = int(plan.get("frame_drop") or 0)
+                native_fps = float(adapter.get("native_fps") or plan.get("video_fps") or 16.0)
+                total_sec = sum(float(s["seconds"]) for s in (case.get("segments") or []))
+                total_raw = int(
+                    plan.get("n_frames_cached")
+                    or plan.get("n_frames_needed")
+                    or max(1, int(round(total_sec * native_fps)))
+                )
+                raw_starts = []
+                k = 1
+                while True:
+                    rb = k * fpb_i - frame_drop
+                    if rb >= total_raw:
+                        break
+                    if rb > 0:
+                        raw_starts.append(rb)
+                    k += 1
+                return _map_raw_boundaries(case, n, raw_starts, total_raw, native_fps)
+
+        # 3. Generic adapter chunks (e.g., WanT2VBaseline sub-clips on long segments)
+        chunks = adapter.get("chunks")
+        if isinstance(chunks, list) and len(chunks) >= 2:
+            raw_starts = []
+            acc = 0
+            for idx_c, ch in enumerate(chunks):
+                if not isinstance(ch, dict):
+                    continue
+                fs = ch.get("frame_start")
+                if idx_c >= 1:
+                    raw_starts.append(int(fs) if isinstance(fs, (int, float)) else acc)
+                acc = (int(fs) if isinstance(fs, (int, float)) else acc) + int(ch.get("frames") or 0)
+            frames_gen = adapter.get("frames_generated")
+            total_raw = int(frames_gen) if isinstance(frames_gen, (int, float)) and frames_gen > 0 else acc
+            native_fps = float(adapter.get("native_fps") or 16.0)
+            if raw_starts and total_raw > 0:
+                return _map_raw_boundaries(case, n, raw_starts, total_raw, native_fps)
+
+    # 4. Fallback (Oracle, Static, or meta=None): segment starts + nominal 2.0 s chunk boundaries
+    fps = float(case["fps"])
+    step_2s = max(1, int(round(2.0 * fps)))
+    cand: set[int] = set()
+    for s, e in _segment_bounds(tl):
+        if s > 0:
+            cand.add(s)
+        e_lim = min(e, n)
+        if e_lim - s > step_2s:
+            k = 1
+            while s + k * step_2s < e_lim:
+                cand.add(s + k * step_2s)
+                k += 1
+    return sorted(b for b in cand if 2 <= b <= n - 3)
+
+
+def _compute_chunk_boundary_metrics(
+    frames: list[np.ndarray],
+    d_step: np.ndarray,
+    boundaries: list[int],
+) -> dict:
+    """Measure DINOv2 and pixel L1 discontinuity spikes at chunk boundaries."""
+    n = len(frames)
+    if not boundaries or n < 5 or len(d_step) < n - 1:
+        return {"n_chunk_boundaries": 0}
+
+    p_l1 = np.array(
+        [
+            float(np.mean(np.abs(frames[t + 1].astype(np.float32) - frames[t].astype(np.float32))) / 255.0)
+            for t in range(n - 1)
+        ],
+        dtype=np.float64,
+    )
+    windows = {b: [t for t in (b - 1, b) if 0 <= t < n - 1] for b in boundaries}
+    all_seam = set().union(*windows.values()) if windows else set()
+    non_seam_all = [t for t in range(n - 1) if t not in all_seam]
+
+    def _local_base(arr: np.ndarray, lb: list[int], rb: list[int]) -> float:
+        cands = []
+        if lb:
+            cands.append(float(np.median(arr[lb])))
+        if rb:
+            cands.append(float(np.median(arr[rb])))
+        if cands:
+            return max(cands)
+        if non_seam_all:
+            return float(np.median(arr[non_seam_all]))
+        return 0.0
+
+    deltas: list[float] = []
+    ratios: list[float] = []
+    px_jumps: list[float] = []
+    for b in boundaries:
+        wb = windows[b]
+        if not wb:
+            continue
+        lb = [t for t in range(max(0, b - 6), max(0, b - 1)) if t not in all_seam]
+        rb = [t for t in range(b + 1, min(n - 1, b + 6)) if t not in all_seam]
+        base_d = _local_base(d_step, lb, rb)
+        peak_d = max(float(d_step[t]) for t in wb)
+        deltas.append(max(0.0, peak_d - base_d))
+        if base_d > 1e-3:
+            ratios.append(min(20.0, peak_d / base_d))
+        else:
+            ratios.append(1.0 if peak_d <= 1e-3 else min(20.0, peak_d / 1e-3))
+
+        base_p = _local_base(p_l1, lb, rb)
+        peak_p = max(float(p_l1[t]) for t in wb)
+        px_jumps.append(max(0.0, peak_p - base_p))
+
+    if not deltas:
+        return {"n_chunk_boundaries": 0}
+    return {
+        "n_chunk_boundaries": len(deltas),
+        "chunk_boundary_dino_jump": float(np.mean(deltas)),
+        "chunk_boundary_dino_ratio": float(np.mean(ratios)),
+        "chunk_boundary_pixel_jump": float(np.mean(px_jumps)),
+    }
+
+
 def score_case(
     case: dict,
     frames: list[np.ndarray],
     start_image: np.ndarray | None = None,
     device: str = "cuda",
     flow_stride: int = 1,
+    meta: dict | None = None,
 ) -> dict:
     """Score one rollout.
 
@@ -230,10 +577,13 @@ def score_case(
     stride = max(1, flow_stride if n <= 24 else max(flow_stride, 2))
     rows = _flow_scores(frames, cams, tl.segment_of_frame[:n], stride=stride, device=device)
     per_seg: dict[int, list[float]] = {}
+    per_seg_rho: dict[int, list[float]] = {}
     ratios = []
     for row in rows:
         if row["r"] is not None:
             per_seg.setdefault(row["seg"], []).append(row["r"])
+        if row.get("rho") is not None:
+            per_seg_rho.setdefault(row["seg"], []).append(row["rho"])
         if row["ratio"] is not None:
             ratios.append(row["ratio"])
     if per_seg:
@@ -241,26 +591,45 @@ def score_case(
         # a segment that moves the wrong way must not be rewarded by an absolute value
         out["flow_cos"] = float(np.mean([max(0.0, s) for s in seg_means]))
         out["flow_cos_signed"] = float(np.mean(seg_means))
+    if per_seg_rho:
+        seg_rhos = [float(np.mean(v)) for v in per_seg_rho.values()]
+        seg_gains = [_gain_score_from_rho(rs) for rs in seg_rhos]
+        out["flow_gain_score"] = float(np.mean(seg_gains))
+        out["flow_gain_error"] = float(1.0 - out["flow_gain_score"])
+        out["flow_gain_signed"] = float(np.mean(seg_rhos))
     if ratios:
         out["flow_mag_ratio"] = float(np.median(ratios))
 
     dx: list[float] = []
     dy: list[float] = []
     if rows:
+        segs = A.from_dicts(case["segments"])
         dx = [r["dx"] for r in rows]
         dy = [r["dy"] for r in rows]
         dx_np, dy_np = np.array(dx), np.array(dy)
         moving = np.hypot(dx_np, dy_np) > 1.0
         energy = dx_np**2 + dy_np**2 + 1e-9
+        # axis purity aligned to each segment's commanded axis (yaw -> dx, pitch -> dy)
+        tot_yaw = sum(abs(A.ACTION_RATES[s.action][0]) * s.seconds for s in segs)
+        tot_pitch = sum(abs(A.ACTION_RATES[s.action][1]) * s.seconds for s in segs)
+        default_is_yaw = tot_yaw >= tot_pitch
+        aligned_sq = np.empty_like(dx_np)
+        for idx_r, row in enumerate(rows):
+            si = row["seg"]
+            if 0 <= si < len(segs):
+                sy, sp = A.ACTION_RATES[segs[si].action]
+                use_yaw = default_is_yaw if (sy == 0.0 and sp == 0.0) else (abs(sy) >= abs(sp))
+            else:
+                use_yaw = default_is_yaw
+            aligned_sq[idx_r] = dx_np[idx_r] ** 2 if use_yaw else dy_np[idx_r] ** 2
         # axis purity is only meaningful while the camera is actually moving
         if moving.any():
-            out["axis_purity"] = float(np.sum(dx_np[moving] ** 2) / np.sum(energy[moving]))
+            out["axis_purity"] = float(np.sum(aligned_sq[moving]) / np.sum(energy[moving]))
         out["motion_px_per_frame"] = float(np.mean(np.hypot(dx_np, dy_np)))
 
         # switch latency: frames until the dominant motion flips sign at a commanded
         # opposite-direction transition between two moving segments.
         # Measured at single-frame resolution regardless of flow_stride.
-        segs = A.from_dicts(case["segments"])
         bounds = _segment_bounds(tl)
         flow_cache: dict[int, tuple[float, float]] = {r["frame"]: (r["dx"], r["dy"]) for r in rows}
 
@@ -337,25 +706,33 @@ def score_case(
     fx = fy = (float(case["height"]) / 2.0) / math.tan(float(case["fov"]) / 2.0)
     target_idx = revisit_idx if revisit_idx is not None else (n - 1)
 
+    # Precompute start -> frame 0 angle step at most once (used by stride == 1 and empty-row fallback).
+    _start_step_angles: tuple[float, float] | None = None
+
+    def _get_start_step_angles() -> tuple[float, float]:
+        nonlocal _start_step_angles
+        if _start_step_angles is None:
+            if start_image is not None:
+                p0 = raft_flow(start_image, frames[0], device=device)
+                _start_step_angles = _flow_step_angles(p0, fx, fy)
+            elif rows:
+                _start_step_angles = (rows[0]["dyaw"], rows[0]["dpitch"])
+            else:
+                _start_step_angles = (0.0, 0.0)
+        return _start_step_angles
+
     def _integrate_angles(upto_idx: int) -> tuple[float, float]:
         total_steps = upto_idx + 1
         if stride == 1:
             sub = [r for r in rows if r["frame"] < upto_idx]
             dyaw_sum = sum(r["dyaw"] for r in sub)
             dpitch_sum = sum(r["dpitch"] for r in sub)
-            if start_image is not None:
-                p0 = raft_flow(start_image, frames[0], device=device)
-                dy0, dp0 = _flow_step_angles(p0, fx, fy)
-            elif rows:
-                dy0, dp0 = rows[0]["dyaw"], rows[0]["dpitch"]
-            else:
-                dy0, dp0 = 0.0, 0.0
+            dy0, dp0 = _get_start_step_angles()
             return dy0 + dyaw_sum, dp0 + dpitch_sum
         sub = [r for r in rows if r["frame"] <= upto_idx]
         if not sub:
             if start_image is not None:
-                p0 = raft_flow(start_image, frames[0], device=device)
-                return _flow_step_angles(p0, fx, fy)
+                return _get_start_step_angles()
             return 0.0, 0.0
         weights = [min(stride, total_steps - r["frame"]) for r in sub]
         w_sum = sum(weights)
@@ -365,9 +742,21 @@ def score_case(
         dpitch_sum = sum(w * r["dpitch"] for w, r in zip(weights, sub))
         return float(dyaw_sum), float(dpitch_sum)
 
-    est_dyaw, est_dpitch = _integrate_angles(target_idx)
+    est_dyaw_per_frame: list[float] = []
+    est_dpitch_per_frame: list[float] = []
+    if rows:
+        for fi in range(n):
+            edy, edp = _integrate_angles(fi)
+            est_dyaw_per_frame.append(edy)
+            est_dpitch_per_frame.append(edp)
+        est_dyaw = est_dyaw_per_frame[target_idx]
+        est_dpitch = est_dpitch_per_frame[target_idx]
+    else:
+        est_dyaw, est_dpitch = _integrate_angles(target_idx)
     out["integrated_yaw_deg"] = float(np.degrees(est_dyaw))
     out["commanded_yaw_deg"] = float(np.degrees(tl.yaw[target_idx] - case["start_yaw"]))
+    out["integrated_pitch_deg"] = float(np.degrees(est_dpitch))
+    out["commanded_pitch_deg"] = float(np.degrees(tl.pitch[target_idx] - case["start_pitch"]))
 
     pano_str = case.get("pano")
     if revisit_idx is not None and revisit_idx > 0 and pano_str:
@@ -477,19 +866,79 @@ def score_case(
     # leaves the failure on the control axis where it belongs.
     if n >= 6 and revisit_idx is not None:
         far_idx = [i for i, c in enumerate(cams) if abs(_wrap(c.yaw - start_cam.yaw)) >= math.radians(120.0)]
+        is_pitch_far = False
+        if not far_idx:
+            max_dpitch = max((abs(c.pitch - start_cam.pitch) for c in cams), default=0.0)
+            if max_dpitch >= math.radians(50.0) - 1e-6:
+                far_idx = [i for i, c in enumerate(cams) if abs(c.pitch - start_cam.pitch) >= math.radians(50.0) - 1e-6]
+                is_pitch_far = True
+
+        # Guard against over-rotation floor contamination: an over-rotating model (e.g.
+        # Yume turning 499-559 deg on a commanded 360 deg loop) wraps back near the anchor
+        # pose during the commanded far window [120, 240] deg.  Exclude frames whose
+        # flow-estimated cumulative pose wraps close to the anchor view.
+        used_far_idx = list(far_idx)
+        floor_source = "cmd_pose_fallback"
+        excluded_overrot = 0
+        if far_idx and len(est_dyaw_per_frame) == n:
+            start_yaw_f = float(start_cam.yaw)
+            start_pitch_f = float(start_cam.pitch)
+            est_ang = [
+                _angular_sep_rad(
+                    start_yaw_f,
+                    start_pitch_f,
+                    start_yaw_f + est_dyaw_per_frame[i],
+                    float(np.clip(start_pitch_f + est_dpitch_per_frame[i], -math.radians(85.0), math.radians(85.0))),
+                )
+                for i in range(n)
+            ]
+            est_thresh_rad = math.radians(40.0) if is_pitch_far else math.radians(90.0)
+            filtered = [i for i in far_idx if est_ang[i] >= est_thresh_rad]
+            if filtered:
+                excluded_overrot = len(far_idx) - len(filtered)
+                used_far_idx = filtered
+                floor_source = "cmd_and_est_pose"
+            else:
+                # Commanded far frames all wrapped near the anchor (extreme over-rotation) or
+                # the model moved too little to reach est_thresh_rad.
+                est_far_any = [i for i in range(n) if i != revisit_idx and est_ang[i] >= est_thresh_rad]
+                if est_far_any:
+                    excluded_overrot = len(far_idx)
+                    used_far_idx = est_far_any
+                    floor_source = "est_pose_fallback"
+                else:
+                    max_est = max((est_ang[i] for i in range(n) if i != revisit_idx), default=0.0)
+                    if max_est >= math.radians(20.0):
+                        # Under-rotating model that genuinely moved: pick frames maximizing
+                        # wrapped estimated angular distance from anchor.
+                        top_cut = 0.75 * max_est
+                        best_far = [i for i in far_idx if est_ang[i] >= top_cut]
+                        if not best_far:
+                            best_far = [i for i in range(n) if i != revisit_idx and est_ang[i] >= top_cut]
+                        if best_far:
+                            excluded_overrot = max(0, len(far_idx) - len([i for i in far_idx if i in set(best_far)]))
+                            used_far_idx = best_far
+                            floor_source = "est_max_sep_fallback"
+                    # Otherwise (<20 deg coherent rotation, e.g. static / action-blind / mocked zero-flow):
+                    # keep commanded far_idx as-is (static then triggers pano fallback below).
+
         floor_dino = floor_ssim = None
-        if far_idx:
-            far_emb = dino_embed([frames[i] for i in far_idx], device=device)
+        if used_far_idx:
+            far_emb = emb[used_far_idx]
             floor_dino = float(np.mean(np.clip(far_emb @ ref, 0.0, 1.0)))
-            floor_ssim = float(np.mean([ssim(ref_img, frames[i]) for i in far_idx]))
+            floor_ssim = float(np.mean([ssim(ref_img, frames[i]) for i in used_far_idx]))
         if floor_dino is None or (1.0 - floor_dino) < 0.02:
             # no usable negative pair of the model's own: fall back to the panorama's
             pano_floor = _pano_negative_floor(case, ref_img, device=device)
             if pano_floor is not None:
                 floor_dino, floor_ssim = pano_floor
+                floor_source = "pano_fallback"
         if floor_dino is not None and floor_ssim is not None:
             out["revisit_dino_floor"] = floor_dino
             out["revisit_ssim_floor"] = floor_ssim
+            out["revisit_floor_n_frames"] = len(used_far_idx) if floor_source != "pano_fallback" else 1
+            out["revisit_floor_excluded_overrot"] = int(excluded_overrot)
+            out["revisit_floor_source"] = floor_source
             for key, visit, floor in (
                 ("revisit_dino", out.get("revisit_dino"), floor_dino),
                 ("revisit_ssim", out.get("revisit_ssim"), floor_ssim),
@@ -498,6 +947,66 @@ def score_case(
                     out[key + "_norm"] = float(
                         np.clip((visit - floor) / max(1e-6, 1.0 - floor), 0.0, 1.0)
                     )
+
+    # ---- chunk boundary seam discontinuity & rollout decay curve --------
+    fps = float(case["fps"])
+    sim_to_start = [float(emb[i] @ ref) for i in range(n)]
+    d_step = (
+        np.array([max(0.0, 1.0 - float(emb[t] @ emb[t + 1])) for t in range(n - 1)], dtype=np.float64)
+        if n >= 2
+        else np.zeros((0,), dtype=np.float64)
+    )
+    boundaries = _chunk_boundary_indices(case, tl, n, meta=meta)
+    out.update(_compute_chunk_boundary_metrics(frames, d_step, boundaries))
+
+    # Per-step rollout curve (partitioned by discovered boundaries or 2.0 s windows)
+    if boundaries:
+        cuts = [0] + boundaries + [n]
+    else:
+        step_2s = max(1, int(round(2.0 * fps)))
+        cuts = sorted(set(list(range(0, n, step_2s)) + [n]))
+    chunk_steps: list[dict] = []
+    for k_step, (cs, ce) in enumerate(zip(cuts[:-1], cuts[1:])):
+        if ce <= cs:
+            continue
+        c_sims = sim_to_start[cs:ce]
+        c_rows = [r for r in rows if cs <= r["frame"] < ce]
+        c_rs = [r["r"] for r in c_rows if r["r"] is not None]
+        c_rhos = [r["rho"] for r in c_rows if r.get("rho") is not None]
+        c_ratios = [r["ratio"] for r in c_rows if r["ratio"] is not None]
+        chunk_steps.append(
+            {
+                "step": k_step,
+                "t_start_s": round(cs / fps, 4),
+                "t_end_s": round(ce / fps, 4),
+                "dino_sim_mean": float(np.mean(c_sims)),
+                "dino_sim_end": float(c_sims[-1]),
+                "flow_cos": float(max(0.0, float(np.mean(c_rs)))) if c_rs else None,
+                "flow_gain_score": _gain_score_from_rho(float(np.mean(c_rhos))) if c_rhos else None,
+                "flow_mag_ratio": float(np.median(c_ratios)) if c_ratios else None,
+            }
+        )
+    out["rollout_curve"] = {
+        "t_s": [round((i + 1) / fps, 4) for i in range(n)],
+        "dino_sim_to_start": [round(v, 6) for v in sim_to_start],
+        "step_dino_diff": [round(float(v), 6) for v in d_step],
+        "chunk_steps": chunk_steps,
+    }
+    out["rollout_dino_auc"] = float(np.mean(np.clip(sim_to_start, 0.0, 1.0)))
+    for sec in (2, 4, 6, 12, 18):
+        idx_h = int(round(sec * fps)) - 1
+        if 0 <= idx_h < n:
+            out[f"dino_sim_{sec}s"] = float(sim_to_start[idx_h])
+    valid_fc = [
+        (0.5 * (cs["t_start_s"] + cs["t_end_s"]), cs["flow_cos"])
+        for cs in chunk_steps
+        if cs["flow_cos"] is not None
+    ]
+    if len(valid_fc) >= 2:
+        ts_fc = np.array([x[0] for x in valid_fc], dtype=np.float64)
+        vs_fc = np.array([x[1] for x in valid_fc], dtype=np.float64)
+        if float(np.ptp(ts_fc)) > 1e-9:
+            out["flow_cos_decay_slope"] = float(np.polyfit(ts_fc, vs_fc, 1)[0])
 
     # ---- null action -----------------------------------------------------
     if case["protocol"] == "null_action":
@@ -513,6 +1022,15 @@ def score_case(
 
 def _wrap(a: float) -> float:
     return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+def _angular_sep_rad(yaw0: float, pitch0: float, yaw1: float, pitch1: float) -> float:
+    """Great-circle angular distance in [0, pi] between two (yaw, pitch) viewing directions."""
+    c = (
+        math.sin(pitch0) * math.sin(pitch1)
+        + math.cos(pitch0) * math.cos(pitch1) * math.cos(_wrap(yaw1 - yaw0))
+    )
+    return math.acos(max(-1.0, min(1.0, c)))
 
 
 def _pano_negative_floor(case: dict, ref_img: np.ndarray, device: str = "cuda") -> tuple[float, float] | None:
@@ -533,9 +1051,11 @@ def _pano_negative_floor(case: dict, ref_img: np.ndarray, device: str = "cuda") 
             pano_path = alt
     if not pano_path.is_file():
         return None
+    start_pitch = float(case["start_pitch"])
+    far_pitch = -start_pitch if abs(start_pitch) > math.radians(45.0) else start_pitch
     far_cam = PanoCamera(
         yaw=float(case["start_yaw"]) + math.pi,
-        pitch=float(case["start_pitch"]),
+        pitch=far_pitch,
         fov=case["fov"],
         width=case["width"],
         height=case["height"],
@@ -568,7 +1088,11 @@ def score_paired_divergence(results_root: str | Path, cases: dict[str, dict], de
 
     out: dict = {}
     for slug, cids in by_pano.items():
-        actions = [c for c in cids if cases[c]["protocol"] in ("loop360", "occlusion", "look_away")]
+        actions = [
+            c
+            for c in cids
+            if cases[c]["protocol"] in ("loop360", "occlusion", "look_away", "pitch_ud", "pitch_occlusion")
+        ]
         statics = [c for c in cids if cases[c]["protocol"] == "null_action"]
         if not actions or not statics:
             continue
@@ -589,23 +1113,80 @@ def score_paired_divergence(results_root: str | Path, cases: dict[str, dict], de
 
 
 def aggregate_metrics(case_scores: list[dict]) -> dict:
-    """Group per-case scores into protocol-level numbers."""
+    """Group per-case scores into protocol-level numbers and aggregated rollout curves."""
     by_proto: dict[str, list[dict]] = {}
     for s in case_scores:
         by_proto.setdefault(s["protocol"], []).append(s)
 
-    agg: dict = {"per_protocol": {}}
+    agg: dict = {"per_protocol": {}, "rollout_curves": {}}
     for proto, rows in by_proto.items():
         keys = set().union(*[set(r) for r in rows]) - {"case_id", "protocol"}
         entry = {}
         for k in keys:
-            vals = [r[k] for r in rows if isinstance(r.get(k), (int, float)) and not (isinstance(r[k], float) and np.isnan(r[k]))]
+            vals = [float(r[k]) for r in rows if _is_finite_num(r.get(k))]
             if not vals:
                 continue
             entry[k] = float(np.mean(vals))
             entry[f"{k}__std"] = float(np.std(vals))
         entry["n_cases"] = len(rows)
         agg["per_protocol"][proto] = entry
+
+        curves = [r["rollout_curve"] for r in rows if isinstance(r.get("rollout_curve"), dict)]
+        if curves:
+            longest = max(curves, key=lambda c: len(c.get("t_s") or []))
+            t_s = list(longest.get("t_s") or [])
+            sim_mean: list[float | None] = []
+            sim_std: list[float | None] = []
+            n_at_t: list[int] = []
+            for t in range(len(t_s)):
+                vt = [
+                    float(c["dino_sim_to_start"][t])
+                    for c in curves
+                    if t < len(c.get("dino_sim_to_start") or []) and _is_finite_num(c["dino_sim_to_start"][t])
+                ]
+                sim_mean.append(float(np.mean(vt)) if vt else None)
+                sim_std.append(float(np.std(vt)) if vt else None)
+                n_at_t.append(len(vt))
+
+            max_steps = max((len(c.get("chunk_steps") or []) for c in curves), default=0)
+            agg_steps: list[dict] = []
+            for k_step in range(max_steps):
+                sk = [c["chunk_steps"][k_step] for c in curves if k_step < len(c.get("chunk_steps") or [])]
+                if not sk:
+                    continue
+
+                def _stat(field: str) -> tuple[float | None, float | None]:
+                    vs = [float(x[field]) for x in sk if _is_finite_num(x.get(field))]
+                    if not vs:
+                        return None, None
+                    return float(np.mean(vs)), float(np.std(vs))
+
+                d_m, d_s = _stat("dino_sim_mean")
+                fc_m, fc_s = _stat("flow_cos")
+                fg_m, fg_s = _stat("flow_gain_score")
+                ts_vals = [float(x["t_start_s"]) for x in sk if _is_finite_num(x.get("t_start_s"))]
+                te_vals = [float(x["t_end_s"]) for x in sk if _is_finite_num(x.get("t_end_s"))]
+                agg_steps.append(
+                    {
+                        "step": k_step,
+                        "t_start_s": float(np.mean(ts_vals)) if ts_vals else None,
+                        "t_end_s": float(np.mean(te_vals)) if te_vals else None,
+                        "n_cases": len(sk),
+                        "dino_sim_mean": d_m,
+                        "dino_sim_mean__std": d_s,
+                        "flow_cos": fc_m,
+                        "flow_cos__std": fc_s,
+                        "flow_gain_score": fg_m,
+                        "flow_gain_score__std": fg_s,
+                    }
+                )
+            agg["rollout_curves"][proto] = {
+                "t_s": t_s,
+                "dino_sim_mean": sim_mean,
+                "dino_sim_std": sim_std,
+                "n_cases_at_t": n_at_t,
+                "chunk_steps": agg_steps,
+            }
     return agg
 
 
@@ -688,28 +1269,38 @@ def cf_pair_stats(ea: np.ndarray, eb: np.ndarray, cut_inter: int, cut_ret: int) 
     }
 
 
+def _intervention_rate(case: dict) -> tuple[float, float]:
+    """Return commanded ``(dyaw_deg_per_s, dpitch_deg_per_s)`` of the intervention segment."""
+    for s in case.get("segments") or []:
+        tag = s.get("tag") if isinstance(s, dict) else getattr(s, "tag", None)
+        if tag == "intervention":
+            act = s.get("action") if isinstance(s, dict) else getattr(s, "action", None)
+            if act in A.ACTION_RATES:
+                return A.ACTION_RATES[act]
+            return (0.0, 0.0)
+    return (0.0, 0.0)
+
+
 def cf_group_metrics(
     embs: dict[str, np.ndarray],
     cases: dict[str, dict],
     null_id: str | None,
     prefix_seconds: float = 2.0,
+    branch_dir: dict[str, dict] | None = None,
 ) -> dict:
-    """Counterfactual sensitivity against the group's *own* no-op branch.
+    """Counterfactual sensitivity, mutual L/R separation, and direction verification.
 
-    The protocol gives every group a branch that is commanded to do nothing.  Two
-    unbounded numbers then describe how well a model attributes change to the command:
+    The protocol gives every group a branch that is commanded to do nothing alongside
+    opposite-direction action branches (e.g. ``turn_left`` vs ``turn_right``):
 
     ``cf_action_sep``  - DINO distance between an action branch and the no-op branch
-                         during the intervention window.  A model that ignores the
-                         action scores 0; a faithful one scores what the geometry
-                         implies (oracle: 0.17-0.36).
+                         during the intervention window.
+    ``cf_lr_sep``      - Mutual DINO distance between opposite action branches during
+                         the intervention window (catches same-turn cheaters).
+    ``cf_dir_score``   - Geometric mean of per-branch optical-flow direction scores
+                         (0 if either action branch fails to move or turns wrong way).
     ``cf_null_drift``  - DINO distance between the no-op branch and its own first
-                         frame, after the prefix.  This is change *without* a command:
-                         0 for a model that renders a stable world, large for one that
-                         hallucinates motion (oracle: 0.00, yume: 0.50, wan: 0.96).
-
-    Reporting both keeps "follows the command" separable from "does not drift", which a
-    single ratio conflates.
+                         frame, after the prefix.
     """
     ids = sorted(embs)
     if not ids:
@@ -727,8 +1318,8 @@ def cf_group_metrics(
             stats[f"{ids[i]}__vs__{ids[j]}"] = cf_pair_stats(embs[ids[i]], embs[ids[j]], ci, cr)
     out["pairs"] = stats
 
+    acts = [cid for cid in ids if cid != null_id]
     if null_id is not None:
-        acts = [cid for cid in ids if cid != null_id]
         en = embs[null_id][:n]
         if acts:
             seps = []
@@ -745,6 +1336,169 @@ def cf_group_metrics(
                 out["cf_return_gap"] = float(np.mean(rets))
         drift = np.maximum(0.0, 1.0 - (en @ en[0]))
         out["cf_null_drift"] = float(np.mean(drift[ci:])) if n > ci else 0.0
+
+    # Opposite-action mutual separation (e.g. cf_left vs cf_right)
+    rates = {cid: _intervention_rate(cases.get(cid, {})) for cid in acts}
+    opp_pairs: list[tuple[str, str]] = []
+    for i in range(len(acts)):
+        for j in range(i + 1, len(acts)):
+            a, b = acts[i], acts[j]
+            dy_a, dp_a = rates[a]
+            dy_b, dp_b = rates[b]
+            if (dy_a * dy_b < 0.0) or (dp_a * dp_b < 0.0):
+                opp_pairs.append((a, b))
+    if not opp_pairs and len(acts) >= 2:
+        for i in range(len(acts)):
+            for j in range(i + 1, len(acts)):
+                opp_pairs.append((acts[i], acts[j]))
+
+    if opp_pairs:
+        lr_seps: list[float] = []
+        lr_rets: list[float] = []
+        for a, b in opp_pairs:
+            ea = embs[a][:n]
+            eb = embs[b][:n]
+            if cr > ci:
+                lr_seps.append(float(np.mean(np.maximum(0.0, 1.0 - np.sum(ea[ci:cr] * eb[ci:cr], axis=-1)))))
+            if n > cr:
+                lr_rets.append(float(np.mean(np.maximum(0.0, 1.0 - np.sum(ea[cr:] * eb[cr:], axis=-1)))))
+        if lr_seps:
+            out["cf_lr_sep"] = float(np.mean(lr_seps))
+            if "cf_action_sep" in out:
+                act_sep = float(out["cf_action_sep"])
+                if act_sep <= 1e-6 and out["cf_lr_sep"] <= 1e-6:
+                    out["cf_lr_sep_ratio"] = 0.0
+                else:
+                    out["cf_lr_sep_ratio"] = float(min(10.0, out["cf_lr_sep"] / max(act_sep, 1e-6)))
+        if lr_rets:
+            out["cf_lr_return_gap"] = float(np.mean(lr_rets))
+
+    # Optical-flow direction verification across action branches
+    if branch_dir and acts and all(a in branch_dir for a in acts):
+        dir_scores = [max(0.0, float(branch_dir[a]["dir_score"])) for a in acts]
+        out["cf_dir_score"] = float(np.prod(dir_scores) ** (1.0 / len(dir_scores)))
+
+        signed_opp: list[tuple[str, str]] = []
+        for a, b in opp_pairs:
+            dy_a, dp_a = rates[a]
+            dy_b, dp_b = rates[b]
+            if dy_a * dy_b < 0.0:
+                signed_opp.append((a, b) if dy_a < dy_b else (b, a))
+            elif dp_a * dp_b < 0.0:
+                signed_opp.append((a, b) if dp_a < dp_b else (b, a))
+
+        ordered_lr = all(
+            float(branch_dir[neg]["obs_deg"]) < float(branch_dir[pos]["obs_deg"])
+            for neg, pos in signed_opp
+        )
+        all_ok = all(bool(branch_dir[a]["dir_ok"]) for a in acts)
+        out["cf_dir_correct"] = 1.0 if (all_ok and ordered_lr) else 0.0
+
+        if null_id is not None and null_id in branch_dir and signed_opp:
+            null_obs = float(branch_dir[null_id]["obs_deg"])
+            causal_ord = all(
+                float(branch_dir[neg]["obs_deg"]) < null_obs < float(branch_dir[pos]["obs_deg"])
+                for neg, pos in signed_opp
+            )
+            out["cf_dir_causal_order"] = 1.0 if causal_ord else 0.0
+
+        out["cf_inter_yaw_deg"] = {
+            cid: float(branch_dir[cid]["d_yaw_deg"]) for cid in ids if cid in branch_dir
+        }
+        out["cf_inter_pitch_deg"] = {
+            cid: float(branch_dir[cid]["d_pitch_deg"]) for cid in ids if cid in branch_dir
+        }
+        out["cf_inter_dir_cos"] = {
+            a: float(branch_dir[a]["dir_cos"]) for a in acts if a in branch_dir
+        }
+
+    return out
+
+
+def _branch_intervention_dir(
+    frames_by_id: dict[str, list[np.ndarray]],
+    cases: dict[str, dict],
+    null_id: str | None,
+    ci: int,
+    cr: int,
+    device: str = "cuda",
+) -> dict[str, dict]:
+    """Compute intervention-window optical-flow direction & angular displacement per branch."""
+    ids = sorted(frames_by_id)
+    acts = [cid for cid in ids if cid != null_id]
+    tot_yaw = sum(abs(_intervention_rate(cases[a])[0]) for a in acts)
+    tot_pitch = sum(abs(_intervention_rate(cases[a])[1]) for a in acts)
+    group_is_yaw = tot_yaw >= tot_pitch
+
+    stride = 2 if (cr - ci) >= 6 else 1
+    out: dict[str, dict] = {}
+    for cid in ids:
+        case = cases[cid]
+        fr_list = frames_by_id[cid]
+        if not all(k in case for k in ("fov", "width", "height", "start_yaw", "start_pitch")):
+            continue
+        cams, _ = _cams(case)
+        n_c = min(len(fr_list), len(cams))
+        ci_c = min(ci, n_c)
+        cr_c = min(cr, n_c)
+        fx = fy = (float(case["height"]) / 2.0) / math.tan(float(case["fov"]) / 2.0)
+
+        dyaw_rad = 0.0
+        dpitch_rad = 0.0
+        cos_vals: list[float] = []
+        is_action = cid != null_id
+        step_indices = [
+            i for i in range(ci_c, max(ci_c, cr_c - 1), stride) if i + 1 < n_c
+        ]
+        step_preds = _compute_flow_pairs([(fr_list[i], fr_list[i + 1]) for i in step_indices], device=device)
+        for i, pred in zip(step_indices, step_preds):
+            j_next = i + 1
+            step = min(stride, (cr_c - 1) - i)
+            dy_i, dp_i = _flow_step_angles(pred, fx, fy)
+            dyaw_rad += step * dy_i
+            dpitch_rad += step * dp_i
+            if is_action:
+                gt = rotation_flow_forward(cams[i], cams[j_next])
+                valid = np.isfinite(gt).all(-1)
+                gmag = np.linalg.norm(np.nan_to_num(gt), axis=-1)
+                valid &= gmag > 1.5
+                if valid.sum() >= 200:
+                    p = pred[valid]
+                    g = gt[valid]
+                    pn = np.linalg.norm(p, axis=-1)
+                    gn = np.linalg.norm(g, axis=-1)
+                    den = float(np.sum(np.maximum(pn, 1.0) * gn))
+                    if den > 1e-6:
+                        cos_vals.append(float(np.sum(p * g) / den))
+
+        d_yaw_deg = float(np.degrees(dyaw_rad))
+        d_pitch_deg = float(np.degrees(dpitch_rad))
+        rate_y, rate_p = _intervention_rate(case)
+        if is_action:
+            use_yaw = abs(rate_y) >= abs(rate_p)
+            rate = rate_y if use_yaw else rate_p
+            sgn = 1.0 if rate >= 0.0 else -1.0
+            obs_deg = d_yaw_deg if use_yaw else d_pitch_deg
+            obs_signed_deg = sgn * obs_deg
+            dir_cos = max(0.0, float(np.mean(cos_vals))) if cos_vals else 0.0
+            dir_ok = (obs_signed_deg >= 5.0) and (dir_cos > 0.25)
+            dir_score = float(dir_cos * float(np.clip(obs_signed_deg / 15.0, 0.0, 1.0)))
+        else:
+            obs_deg = d_yaw_deg if group_is_yaw else d_pitch_deg
+            obs_signed_deg = 0.0
+            dir_cos = 0.0
+            dir_ok = True
+            dir_score = 0.0
+
+        out[cid] = {
+            "d_yaw_deg": d_yaw_deg,
+            "d_pitch_deg": d_pitch_deg,
+            "obs_deg": obs_deg,
+            "obs_signed_deg": obs_signed_deg,
+            "dir_cos": dir_cos,
+            "dir_ok": dir_ok,
+            "dir_score": dir_score,
+        }
     return out
 
 
@@ -754,13 +1508,11 @@ def score_counterfactual(
     device: str = "cuda",
     prefix_seconds: float = 2.0,
 ) -> dict:
-    """Counterfactual sensitivity on paired rollouts.
+    """Counterfactual sensitivity, L/R separation, and direction verification on paired rollouts.
 
     All rollouts in a group start from the same frame and share a ``"pre"``-tagged
     (or ``prefix_seconds``) no-op prefix, then diverge.  Each group contains a branch
-    commanded to do nothing; the two reported quantities are the action/no-op
-    separation during the intervention and the no-op branch's own drift.  See
-    :func:`cf_group_metrics` for why the old ``post/pre`` ratio is no longer scored.
+    commanded to do nothing alongside opposite-direction action branches.
     """
     root = Path(results_root)
     groups: dict[str, dict[str, Path]] = {}
@@ -776,30 +1528,59 @@ def score_counterfactual(
     for g, members in groups.items():
         if len(members) < 2:
             continue
-        embs = {cid: dino_embed(load_frames(d), device=device) for cid, d in members.items()}
+        frames_by_id = {cid: load_frames(d) for cid, d in members.items()}
+        frames_by_id = {k: v for k, v in frames_by_id.items() if len(v)}
+        if len(frames_by_id) < 2:
+            continue
+        embs = {cid: dino_embed(frs, device=device) for cid, frs in frames_by_id.items()}
         embs = {k: v for k, v in embs.items() if len(v)}
         if len(embs) < 2:
             continue
         null_id = _find_null_branch(embs, cases)
-        entry = cf_group_metrics(embs, cases, null_id, prefix_seconds)
+        ids = sorted(embs)
+        cuts = {cid: _window_cutoffs(cases[cid], prefix_seconds) for cid in ids}
+        ci = min(cuts[c][0] for c in ids)
+        cr = min(cuts[c][1] for c in ids)
+        branch_dir = _branch_intervention_dir(
+            {cid: frames_by_id[cid] for cid in ids}, cases, null_id, ci, cr, device=device
+        )
+        entry = cf_group_metrics(embs, cases, null_id, prefix_seconds, branch_dir=branch_dir or None)
         if entry:
             out[g] = entry
 
     if out:
+        group_vals = list(out.values())
+
         def _mean(key: str) -> float | None:
-            vals = [g[key] for g in out.values() if isinstance(g.get(key), (int, float))]
+            vals = [float(g[key]) for g in group_vals if _is_finite_num(g.get(key))]
             return float(np.mean(vals)) if vals else None
 
-        asrs = [p["asr_capped"] for g in out.values() for p in g["pairs"].values()]
-        out["_summary"] = {
-            "n_groups": len(out),
+        def _std(key: str) -> float | None:
+            vals = [float(g[key]) for g in group_vals if _is_finite_num(g.get(key))]
+            return float(np.std(vals)) if vals else None
+
+        asrs = [p["asr_capped"] for g in group_vals for p in g["pairs"].values()]
+        summary: dict = {
+            "n_groups": len(group_vals),
             "cf_action_sep": _mean("cf_action_sep"),
+            "cf_action_sep__std": _std("cf_action_sep"),
             "cf_null_drift": _mean("cf_null_drift"),
+            "cf_null_drift__std": _std("cf_null_drift"),
             "cf_return_gap": _mean("cf_return_gap"),
+            "cf_return_gap__std": _std("cf_return_gap"),
+            "cf_lr_sep": _mean("cf_lr_sep"),
+            "cf_lr_sep__std": _std("cf_lr_sep"),
+            "cf_lr_return_gap": _mean("cf_lr_return_gap"),
+            "cf_lr_return_gap__std": _std("cf_lr_return_gap"),
+            "cf_dir_score": _mean("cf_dir_score"),
+            "cf_dir_score__std": _std("cf_dir_score"),
+            "cf_dir_correct": _mean("cf_dir_correct"),
+            "cf_dir_correct__std": _std("cf_dir_correct"),
             # legacy, audit only
             "asr_mean": float(np.mean(asrs)) if asrs else 0.0,
             "asr_min": float(np.min(asrs)) if asrs else 0.0,
         }
+        out["_summary"] = summary
     return out
 
 

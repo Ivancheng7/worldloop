@@ -2,72 +2,436 @@
   "panoramas": [
     {
       "slug": "abandoned_bakery",
-      "path": "data\\panos\\abandoned_bakery.jpg",
+      "path": "data/panos/abandoned_bakery.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/abandoned_bakery.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/abandoned_bakery.jpg",
+      "split": "core",
+      "environment": "indoor",
+      "setting": "abandoned_industrial",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "empty_warehouse_01",
-      "path": "data\\panos\\empty_warehouse_01.jpg",
+      "path": "data/panos/empty_warehouse_01.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/empty_warehouse_01.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/empty_warehouse_01.jpg",
+      "split": "core",
+      "environment": "indoor",
+      "setting": "warehouse",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action",
+        "counterfactual"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "small_empty_room_1",
-      "path": "data\\panos\\small_empty_room_1.jpg",
+      "path": "data/panos/small_empty_room_1.jpg",
       "w": 4096,
-      "h": 2048
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/small_empty_room_1.jpg",
+      "split": "core",
+      "environment": "indoor",
+      "setting": "office_room",
+      "lighting": "daylight",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "small_empty_room_2",
-      "path": "data\\panos\\small_empty_room_2.jpg",
+      "path": "data/panos/small_empty_room_2.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/small_empty_room_2.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/small_empty_room_2.jpg",
+      "split": "core",
+      "environment": "indoor",
+      "setting": "office_room",
+      "lighting": "artificial",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "brown_photostudio_02",
-      "path": "data\\panos\\brown_photostudio_02.jpg",
+      "path": "data/panos/brown_photostudio_02.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/brown_photostudio_02.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/brown_photostudio_02.jpg",
+      "split": "core",
+      "environment": "indoor",
+      "setting": "studio_loft",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "studio_small_03",
-      "path": "data\\panos\\studio_small_03.jpg",
+      "path": "data/panos/studio_small_03.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/studio_small_03.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/studio_small_03.jpg",
+      "split": "core",
+      "environment": "indoor",
+      "setting": "photo_studio",
+      "lighting": "artificial",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "hotel_room",
-      "path": "data\\panos\\hotel_room.jpg",
+      "path": "data/panos/hotel_room.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/hotel_room.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/hotel_room.jpg",
+      "split": "ood",
+      "environment": "indoor",
+      "setting": "hotel_bedroom",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action",
+        "counterfactual"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "lebombo",
-      "path": "data\\panos\\lebombo.jpg",
+      "path": "data/panos/lebombo.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lebombo.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lebombo.jpg",
+      "split": "ood",
+      "environment": "indoor",
+      "setting": "modern_house",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "venice_sunset",
-      "path": "data\\panos\\venice_sunset.jpg",
+      "path": "data/panos/venice_sunset.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/venice_sunset.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/venice_sunset.jpg",
+      "split": "ood",
+      "environment": "outdoor",
+      "setting": "waterfront_town",
+      "lighting": "sunset",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
     },
     {
       "slug": "modern_buildings",
-      "path": "data\\panos\\modern_buildings.jpg",
+      "path": "data/panos/modern_buildings.jpg",
       "w": 4096,
       "h": 2048,
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/modern_buildings.jpg"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/modern_buildings.jpg",
+      "split": "ood",
+      "environment": "outdoor",
+      "setting": "urban_riverside",
+      "lighting": "sunset",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "null_action"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "subway_entrance",
+      "path": "data/panos/subway_entrance.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/subway_entrance.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "corridor_transit",
+      "lighting": "artificial",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "leadenhall_market",
+      "path": "data/panos/leadenhall_market.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/leadenhall_market.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "victorian_arcade_hall",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "small_cathedral",
+      "path": "data/panos/small_cathedral.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/small_cathedral.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "cathedral_church",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "hall_of_mammals",
+      "path": "data/panos/hall_of_mammals.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/hall_of_mammals.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "natural_history_museum",
+      "lighting": "artificial",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "carpentry_shop_02",
+      "path": "data/panos/carpentry_shop_02.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/carpentry_shop_02.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "woodworking_workshop",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "parking_garage",
+      "path": "data/panos/parking_garage.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/parking_garage.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "underground_garage",
+      "lighting": "artificial",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "warm_restaurant",
+      "path": "data/panos/warm_restaurant.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/warm_restaurant.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "restaurant_dining_hall",
+      "lighting": "mixed",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "kiara_interior",
+      "path": "data/panos/kiara_interior.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kiara_interior.jpg",
+      "split": "v03_core",
+      "environment": "indoor",
+      "setting": "kitchen_lounge",
+      "lighting": "daylight",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "braustuble_alley",
+      "path": "data/panos/braustuble_alley.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/braustuble_alley.jpg",
+      "split": "v03_core",
+      "environment": "outdoor",
+      "setting": "historic_urban_alley",
+      "lighting": "daylight",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "quattro_canti",
+      "path": "data/panos/quattro_canti.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/quattro_canti.jpg",
+      "split": "v03_core",
+      "environment": "outdoor",
+      "setting": "baroque_urban_plaza",
+      "lighting": "daylight",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "san_giuseppe_bridge",
+      "path": "data/panos/san_giuseppe_bridge.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/san_giuseppe_bridge.jpg",
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "canal_bridge",
+      "lighting": "daylight",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "epping_forest_01",
+      "path": "data/panos/epping_forest_01.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/epping_forest_01.jpg",
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "forest_canopy_pond",
+      "lighting": "daylight",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "shanghai_bund",
+      "path": "data/panos/shanghai_bund.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/shanghai_bund.jpg",
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "night_urban_skyline",
+      "lighting": "night",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "drift"
+      ],
+      "license": "CC0"
+    },
+    {
+      "slug": "cobblestone_street_night",
+      "path": "data/panos/cobblestone_street_night.jpg",
+      "w": 4096,
+      "h": 2048,
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/cobblestone_street_night.jpg",
+      "split": "v03_ood",
+      "environment": "outdoor",
+      "setting": "night_cobblestone_street",
+      "lighting": "night",
+      "recommended_protocols": [
+        "loop360",
+        "occlusion",
+        "pitch",
+        "counterfactual"
+      ],
+      "license": "CC0"
     }
   ]
 }

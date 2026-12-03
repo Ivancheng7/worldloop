@@ -131,6 +131,8 @@ class WanT2VBaseline(ClosedLoopModel):
         self._last_frame: np.ndarray | None = None
         self.last_frames: list[np.ndarray] = []  # full history, BGR uint8
         self.ignored_actions: list[str] = []  # evidence that action never reaches the model
+        self._clips: list[dict] = []  # generated sub-clip chunk metadata for boundary auditing
+        self._total_raw_frames: int = 0
 
     # ------------------------------------------------------------------ loading
     def _load_pipeline(self):
@@ -209,6 +211,8 @@ class WanT2VBaseline(ClosedLoopModel):
         self._last_frame = np.ascontiguousarray(image.astype(np.uint8)).copy()
         self.last_frames = [self._last_frame.copy()] if self.keep_history else []
         self.ignored_actions = []
+        self._clips = []
+        self._total_raw_frames = 0
         self.records.clear()
 
     def _generate(self, n_frames: int) -> list[np.ndarray]:
@@ -299,9 +303,21 @@ class WanT2VBaseline(ClosedLoopModel):
 
         frames: list[np.ndarray] = []
         prev = self._last_frame
+        step_idx = len(self.ignored_actions) - 1
         for i in range(n_clips):
             k = 4 * (base_k + (1 if i < rem else 0)) + 1
             clip = self._anchor(self._generate(k), prev)
+            self._clips.append(
+                {
+                    "clip": len(self._clips),
+                    "step": step_idx,
+                    "frame_start": self._total_raw_frames,
+                    "frames": len(clip),
+                    "seconds": float(seconds) / n_clips,
+                    "action_ignored": action,
+                }
+            )
+            self._total_raw_frames += len(clip)
             frames.extend(clip)
             prev = clip[-1]
             self._step_index += 1
@@ -326,6 +342,35 @@ class WanT2VBaseline(ClosedLoopModel):
                 flush=True,
             )
         return frames
+
+    def meta(self) -> dict:
+        """Return Wan2.1 chunking, resolution, and provenance metadata for ``meta.json``."""
+        chunk_durs = [float(c["seconds"]) for c in self._clips]
+        return {
+            "adapter_class": type(self).__name__,
+            "name": self.name,
+            "model_id": self.model_id,
+            "native_fps": float(self.native_fps),
+            "min_chunk_seconds": float(self.min_chunk_seconds),
+            "max_frames": int(self.max_frames),
+            "chunk_duration_s": float(np.mean(chunk_durs)) if chunk_durs else float(self.max_frames / self.native_fps),
+            "steps": int(self.steps),
+            "guidance_scale": float(self.guidance_scale),
+            "resolution": f"{self.height}x{self.width}",
+            "out_resolution": f"{self.out_height}x{self.out_width}",
+            "dtype": self.dtype_name,
+            "device": str(self.device),
+            "offload": bool(self.offload),
+            "text_encoder_on_cpu": bool(self.text_encoder_on_cpu),
+            "stitch_frames": int(self.stitch_frames),
+            "color_anchor": bool(self.color_anchor),
+            "seed_stride": int(self.seed_stride),
+            "action_conditioned": False,
+            "n_clips": len(self._clips),
+            "frames_generated": int(self._total_raw_frames),
+            "chunks": list(self._clips),
+            "ignored_actions": list(self.ignored_actions),
+        }
 
     def close(self) -> None:
         # Keep the pipeline cached: the runner builds one adapter per case.
