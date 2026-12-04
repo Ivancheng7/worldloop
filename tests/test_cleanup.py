@@ -33,7 +33,7 @@ from worldloop.adapters.static import StaticModel  # noqa: E402
 from worldloop.adapters.wan_t2v import WanT2VBaseline  # noqa: E402
 from worldloop.metrics import features as F  # noqa: E402
 from worldloop.metrics import protocol as P  # noqa: E402
-from worldloop.pano import PanoCamera, render, rotation_flow_forward  # noqa: E402
+from worldloop.pano import PanoCamera, load_pano, render, rotation_flow_forward  # noqa: E402
 
 
 def _make_pano(width: int = 512, height: int = 256, seed: int = 11) -> np.ndarray:
@@ -624,6 +624,7 @@ class TestCleanupP0P1P2(unittest.TestCase):
     # -------------------------------------------------------------- P2: POSIX paths
     def test_posix_paths_in_generated_and_existing_cases(self) -> None:
         win_style = str(self.panos[0]).replace("/", "\\")
+        self.assertEqual(load_pano(win_style).shape[2], 3)
         case, _ = C.build_case("s0__null", "null_action", win_style, C.PROTOCOLS["null_action"], width=128, height=96, fps=4.0)
         self.assertNotIn("\\", case.pano)
 

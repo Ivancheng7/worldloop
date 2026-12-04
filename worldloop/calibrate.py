@@ -83,14 +83,36 @@ def parse_gain_configs(items: list[str]) -> list[GainConfig]:
     return out
 
 
-def _synthetic_pano(width: int = 1024, height: int = 512) -> np.ndarray:
+def _synthetic_pano(width: int = 1024, height: int = 512, seed: int = 17) -> np.ndarray:
+    """Deterministic richly textured equirectangular panorama for offline oracle checks.
+
+    Combines multi-frequency sinusoids (without a zero-frequency node at the horizon
+    start heading) with high-contrast 2D geometric landmarks so patch-based optical
+    flow estimators (such as OpenCV DIS) do not suffer aperture ambiguity.
+    """
     u = np.linspace(-math.pi, math.pi, width, endpoint=False, dtype=np.float32)
     v = np.linspace(math.pi / 2, -math.pi / 2, height, endpoint=False, dtype=np.float32)
     uu, vv = np.meshgrid(u, v)
-    b = 127.5 + 90.0 * np.sin(3.0 * uu) * np.cos(2.0 * vv) + 30.0 * np.cos(11.0 * uu)
-    g = 127.5 + 90.0 * np.cos(5.0 * uu + 0.7) * np.cos(3.0 * vv) + 30.0 * np.sin(7.0 * vv)
-    r = 127.5 + 90.0 * np.sin(2.0 * uu - 1.1) * np.sin(4.0 * vv) + 30.0 * np.sin(13.0 * uu * vv)
-    return np.clip(np.stack([b, g, r], axis=-1), 0, 255).astype(np.uint8)
+    b = 127.5 + 75.0 * np.sin(3.0 * uu) * np.cos(2.0 * vv) + 25.0 * np.cos(11.0 * uu)
+    g = 127.5 + 75.0 * np.cos(5.0 * uu + 0.7) * np.cos(3.0 * vv) + 25.0 * np.sin(7.0 * vv)
+    r = 127.5 + 75.0 * np.sin(2.0 * uu - 1.1) * np.sin(4.0 * vv) + 25.0 * np.cos(13.0 * uu + 9.0 * vv)
+    pano = np.clip(np.stack([b, g, r], axis=-1), 0, 255).astype(np.uint8)
+    rng = np.random.default_rng(seed)
+    for _ in range(180):
+        cx = int(rng.integers(24, width - 24))
+        cy = int(rng.integers(24, height - 24))
+        rad = int(rng.integers(6, 22))
+        color = tuple(int(c) for c in rng.integers(10, 246, size=3))
+        edge = (255 - color[0], 255 - color[1], 255 - color[2])
+        if rng.random() < 0.5:
+            cv2.circle(pano, (cx, cy), rad, color, -1, lineType=cv2.LINE_AA)
+            cv2.circle(pano, (cx, cy), rad, edge, 2, lineType=cv2.LINE_AA)
+        else:
+            rx = int(rng.integers(6, 22))
+            ry = int(rng.integers(6, 22))
+            cv2.rectangle(pano, (cx - rx, cy - ry), (cx + rx, cy + ry), color, -1)
+            cv2.rectangle(pano, (cx - rx, cy - ry), (cx + rx, cy + ry), edge, 2)
+    return pano
 
 
 @functools.lru_cache(maxsize=1)

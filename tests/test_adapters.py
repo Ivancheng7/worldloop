@@ -695,6 +695,29 @@ def test_calibrate_gain_oracle_check() -> None:
         assert abs(r0["est_deg_per_s"] - 60.0) < 10.0
         assert r0["null_motion_px"] is not None and r0["null_motion_px"] < 0.2
 
+        # When local Poly Haven panos are present, also exercise the synthetic fallback
+        # pano path used on clean/CI checkouts so regressions cannot hide locally.
+        if (ROOT / "data" / "panos" / "abandoned_bakery.jpg").is_file():
+            synth_out = tmp_p / "synth_fallback"
+            with redirect_stdout(io.StringIO()):
+                rc_synth = cg.main(
+                    [
+                        "--oracle-check",
+                        "--no-plot",
+                        "--configs",
+                        "omit",
+                        "--pano",
+                        str(tmp_p / "missing_pano.jpg"),
+                        "--out",
+                        str(synth_out),
+                    ]
+                )
+            assert rc_synth == 0
+            sdata = json.loads((synth_out / "calibration.json").read_text(encoding="utf-8"))
+            sr0 = sdata["results"][0]
+            assert sr0["flow_cos"] > 0.95
+            assert abs(sr0["est_deg_per_s"] - 60.0) < 10.0
+
 
 def test_make_figures_helpers() -> None:
     import scripts.make_figures as mf

@@ -25,6 +25,7 @@ Equirect panorama pixel ``(u, v)`` with ``u in [0, W)`` maps to
 from __future__ import annotations
 
 import math
+import pathlib
 from dataclasses import dataclass
 
 import cv2
@@ -198,8 +199,16 @@ def project_dir(cam: PanoCamera, lon: float, lat: float) -> tuple[float, float, 
     return px, py, bool(inside)
 
 
-def load_pano(path: str) -> np.ndarray:
-    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+def load_pano(path: str | pathlib.Path) -> np.ndarray:
+    raw = str(path)
+    resolved = raw
+    if "\\" in raw and not pathlib.Path(raw).is_file():
+        # Tolerate Windows-style backslash separators on POSIX hosts (e.g. legacy
+        # manifests or cross-platform CLI inputs) without breaking valid POSIX paths.
+        alt = raw.replace("\\", "/")
+        if pathlib.Path(alt).is_file():
+            resolved = alt
+    img = cv2.imread(resolved, cv2.IMREAD_COLOR)
     if img is None:
         raise FileNotFoundError(path)
     return img
