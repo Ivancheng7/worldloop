@@ -27,10 +27,10 @@
 
 | 用途 | 路径 |
 |---|---|
-| 仓库 | `C:\Users\27236\Desktop\vla\third_party\YUME`（`git clone --depth 1`） |
-| 权重 | `C:\Users\27236\Desktop\vla\models\Yume-5B-720P`（32.0GiB，apache-2.0） |
-| 推理 venv | `C:\Users\27236\Desktop\vla\.venv_yume`（Python 3.10.11，**没动**主流程 `.venv`） |
-| 下载 venv | `C:\Users\27236\Desktop\vla\.venv_hf`（huggingface_hub 2.4 + hf-xet 1.8） |
+| 仓库 | `third_party\YUME`（`git clone --depth 1`） |
+| 权重 | `models\Yume-5B-720P`（32.0GiB，apache-2.0） |
+| 推理 venv | `.venv_yume`（Python 3.10.11，**没动**主流程 `.venv`） |
+| 下载 venv | `.venv_hf`（huggingface_hub 2.4 + hf-xet 1.8） |
 | **推理入口** | `third_party\YUME\yume_cli.py` |
 | 自检 | `yume_cli.py --preflight` |
 | VAE 探针 | `third_party\YUME\tools\vae_probe.py` |
@@ -50,7 +50,7 @@ google/umt5-xxl/tokenizer.json            16,837,417 B
 ## 2. 可复现安装命令（已实测成功）
 
 ```powershell
-cd C:\Users\27236\Desktop\vla
+cd <repo-root>
 
 # 仓库
 git clone --depth 1 https://github.com/stdstu12/YUME.git third_party\YUME
@@ -349,7 +349,7 @@ RAM 峰值降到 10.58GB、显卡峰值降到 ~12.4GB，代价是 T5 在 CPU 上
 ## 9. 权重到位后怎么跑（一条命令）
 
 ```powershell
-cd C:\Users\27236\Desktop\vla\third_party\YUME
+cd third_party\YUME
 $env:PYTHONIOENCODING="utf-8"
 
 # 0) 自检（不加载 DiT，几十秒）

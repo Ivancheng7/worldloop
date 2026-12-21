@@ -1,6 +1,6 @@
 # WorldLoop：交互式世界模型的闭环评测与诊断套件（开源项目说明 · 中文）
 
-> 代码：`C:\Users\27236\Desktop\vla`（`worldloop/`）
+> 代码：`<repo-root>`（`worldloop/`）
 > 协议：`docs/PROTOCOL.md`｜数据卡：`docs/DATASET.md`｜结果分析：`docs/RESULTS.md`｜机生榜单：`docs/RESULTS_leaderboard.md`
 > 状态：**v0.3.0**（核心集 **25/25** + OOD **15/15** 四系统全覆盖；升级四支柱 `World Score`、过旋转地板防污染、`frame_integrity` 硬门禁、`worldloop viz` 离线 HTML 体检报告与同屏对比动图、`calibrate`/`verify`/`--shard`/`--mini`、Docker 与 CI）
 

@@ -3,13 +3,13 @@ WorldLoop 补跑脚本（只补缺口，绝不覆盖已有 run）
 
 用法
 ----
-  cd C:\Users\27236\Desktop\vla
+  cd <repo-root>
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_backfill.ps1
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_backfill.ps1 -ScoreOnly
 
 后台启动（不阻塞当前窗口）
 ----
-  Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\Users\27236\Desktop\vla\scripts\run_backfill.ps1' -WindowStyle Hidden
+  Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path (Get-Location) 'scripts\run_backfill.ps1') -WindowStyle Hidden
 
 做什么
 ----
@@ -42,7 +42,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $ProgressPreference    = 'SilentlyContinue'
 
-$root = 'C:\Users\27236\Desktop\vla'
+$root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 $resDir = Join-Path $root 'results'

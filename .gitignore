@@ -46,3 +46,12 @@ third_party/
 !cases_v03/**
 !cases_v03_ood/
 !cases_v03_ood/**
+
+# local-only sibling project, runtime logs & private career/planning docs
+sim2real/
+MUJOCO_LOG.TXT
+docs/RADAR_2026Q4_SIM2REAL_WM.md
+docs/SIM2REAL_JD_MATRIX.md
+docs/SIM2REAL_PORTFOLIO_PLAN.md
+docs/RESUME_SIM2REAL_LOCOMOTION_JD.md
+docs/RESUME_SIM2REAL_SHZ.md

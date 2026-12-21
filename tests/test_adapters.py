@@ -277,10 +277,11 @@ def test_matrix_game_space_geometry_and_rollout() -> None:
 
 def test_wan_t2v_cpu_and_helpers_without_weights() -> None:
     import inspect
+    import re
 
     # 1. Portable DEFAULT_MODEL_ID (no hardcoded user path in source; resolves relative to repo root)
     wan_src = inspect.getsource(wan_mod)
-    assert "27236" not in wan_src and "C:\\Users" not in wan_src
+    assert re.search(r"[A-Za-z]:[/\\]Users[/\\]|/mnt/[a-z]/Users/", wan_src, re.IGNORECASE) is None
     assert pathlib.Path(wan_mod.DEFAULT_MODEL_ID).name == "Wan2.1-T2V-1.3B-Diffusers"
 
     # 2. Fake pipeline returning deterministic float RGB clips in [0, 1]

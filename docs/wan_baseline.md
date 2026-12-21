@@ -11,7 +11,7 @@ high — that is the whole point of the baseline.
 ## Environment (isolated from `.venv`)
 
 ```
-py -3.10 -m venv C:\Users\27236\Desktop\vla\.venv_wan
+py -3.10 -m venv .venv_wan
 .venv_wan\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 .venv_wan\Scripts\python.exe -m pip install diffusers transformers accelerate safetensors imageio imageio-ffmpeg opencv-python-headless
 ```

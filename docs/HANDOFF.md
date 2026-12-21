@@ -1,7 +1,7 @@
 # WorldLoop Handoff — Benchmark 战略定位、现状审计与升级路线图
 
 > **更新日期**：2026-12-01  
-> **工作区**：`c:\Users\27236\Desktop\vla`  
+> **工作区**：`<repo-root>` (`worldloop/`)  
 > **本 Session 性质**：只读代码审计 + 2025–2026 世界模型 Benchmark 生态调研 + 战略规划（**未修改任何源码、数据或实验结果文件**，仅新增本文档）。
 
 ---
